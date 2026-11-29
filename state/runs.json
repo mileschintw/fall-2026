@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-11-29T07:07:57-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "leaderboard 新一輪評分：本組 Tier0 #10；Design Spec 12/4 截止",
+  "output": "digests/2026-11-29.md"
+ },
+ {
   "at": "2026-11-28T18:09:00-08:00",
   "task": "截止提醒",
   "status": "ok",

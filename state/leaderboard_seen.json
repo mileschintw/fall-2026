@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-11-24T23:08:00Z",
- "summary": "19 valid runs from 19 teams; 0 invalid submissions.",
+ "updated_utc": "2026-11-28T20:48:00Z",
+ "summary": "25 valid runs from 21 teams; 0 invalid submissions.",
  "ours": [
   {
    "category": "FP32",
    "tier": "Tier 0: Baseline",
-   "# in tier": "12",
-   "# overall": "12",
+   "# in tier": "10",
+   "# overall": "15",
    "Team": "Project-Team-13",
    "images/s": "18.6",
    "% roofline": "0.83",
@@ -19,7 +19,9 @@
  ],
  "invalid_ours": [],
  "leaders": [
-  "FP32 Tier 0: Baseline：Team-1 18.7 images/s（19 隊）"
+  "FP32 Tier 2: Implicit GEMM：GET-Out-of-Bounds 269.6 images/s（1 隊）",
+  "FP32 Tier 1: Batched GEMM path：Group6 229.7 images/s（4 隊）",
+  "FP32 Tier 0: Baseline：Team-1 18.7 images/s（16 隊）"
  ],
- "saved_at": "2026-11-28T15:07:34+00:00"
+ "saved_at": "2026-11-29T15:07:38+00:00"
 }
