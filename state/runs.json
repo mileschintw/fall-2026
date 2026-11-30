@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-11-30T07:09:07-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "GPU HW3 已評分；今天 DSA 遠距 Zoom；Design Spec 12/4 未交",
+  "output": "digests/2026-11-30.md"
+ },
+ {
   "at": "2026-11-29T21:05:09-08:00",
   "task": "週規劃",
   "status": "new",
