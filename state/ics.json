@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-11-22T21:04:12.514519-08:00",
+ "fetched_at": "2026-11-29T21:04:16.013403-08:00",
  "stats": {
   "GPU": {
-   "raw": 11,
-   "kept": 9
+   "raw": 12,
+   "kept": 11
   },
   "DSA": {
    "raw": 126,
@@ -354,6 +354,15 @@
    "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=11&year=2026#calendar_event_5120547"
   },
   {
+   "course": "GPU",
+   "summary": "Popquiz Lecture 8 11/24 [EE P 524 A]",
+   "start": "2026-11-24T20:15:00-08:00",
+   "all_day": false,
+   "location": null,
+   "kind": "due",
+   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=11&year=2026#assignment_11919521"
+  },
+  {
    "course": "DSA",
    "summary": "EEP 590A: Class Meeting [EE P 590 A]",
    "start": "2026-11-25T16:30:00-08:00",
@@ -388,6 +397,15 @@
    "location": null,
    "kind": "event",
    "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=12&year=2026#calendar_event_5120550"
+  },
+  {
+   "course": "GPU",
+   "summary": "Project - Design Specifications [EE P 524 A]",
+   "start": "2026-12-04T00:00:00-08:00",
+   "all_day": true,
+   "location": null,
+   "kind": "due",
+   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=12&year=2026#assignment_11810630"
   },
   {
    "course": "DSA",
