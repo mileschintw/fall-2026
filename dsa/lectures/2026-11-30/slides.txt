@@ -1,0 +1,200 @@
+=== p1 ===
+
+
+
+ 
+EE   590 a :   C l a ss   outl i n e ,   g r a p h s   1:   w ha t   a   g r a p h   i s , 
+stor i n g   on e ,   a n d   b r ead t h - fi rst   s ea r ch 
+M on da y ,   N ov embe r   30   ·   4 : 30 
+P l a n   a t   a   g l a n ce 
+G r a p h s ,   p a rt   1   o f   2.   V o cab ul a ry ,   two   w a ys   to   stor e   a   g r a p h   a n d   w ha t   each   c osts ,   a n d   b r ead t h - fi rst   s ea r ch   ( BFS ),   w hich
+fi n d s   t he   fe w e st - edge s   p a t h . 
+W ed n e s da y :   de pt h - fi rst   s ea r ch ,   c onn ec t ed   c ompon e nts ,   a n d   D ijk str a ' s   a l g or i t h m   f or   w eigh t ed   s h ort e st   p a t h s .   T he   l a st 
+c l a ss   fi n i s he s   g r a p h s   a n d   r e v ie ws . 
+T he   fi n a l   a s k s   stu de nts   to   tr ace   t he s e   on   p a p e r ,   so   each   c l a ss   e n d s   w i t h   a   pr ac t ice   tr ace   i n   p ai rs . 
+R unn i n g   e x a mpl e   i n   b ot h   c l a ss e s :   s e v e n   S ea ttl e   n eighb or h oo d s   w i t h   ro ad s   be tw ee n   t he m .   T o da y   w e   ig nor e   t he   tr a v e l
+t i m e s ;   W ed n e s da y   t he y   m a tt e r . 
+T r ace s   v i s i t   n eighb ors   i n   a lp habe t ica l   or de r ,   so   e v e ryon e   ge ts   t he   s a m e   a nsw e r .   T he   c o de   sorts   n eighb ors   f or   t he 
+s a m e   r ea son . 
+A ll   c o de   i s   i n   A pp e n di x   A ,   a n d   e v e ry   a nsw e r   he r e   c om e s   f rom   runn i n g   i t . 
+O p e n i n g 
+[ A 6   d u e   S un da y ,   D ece m be r   6.   F i n a l   e x a m   lo gi st ic s .] 
+W h y   g r a p h s   c om e   l a st :   t he y   us e   n ea rly   e v e ryt hi n g   f rom   t he   qu a rt e r .   A   g r a p h   i s   stor ed   a s   a   dic t   o f   dic ts   ( ha s h   t ab l e s ), 
+BFS   us e s   a   qu e u e ,   DFS   us e s   a   st ack   or   r ec urs i on ,   a n d   D ijk str a   us e s   a   hea p ,   t he   up da t ab l e   pr i or i ty   qu e u e   f rom   A 6. 
+W ha t   a   g r a p h   i s 
+E x a mpl e s   fi rst 
+A s k   c l a ss :   t hi n g s   t ha t   a r e   " stu ff   c onn ec t ed   to   stu ff ": 
+R o ad s   be tw ee n   i nt e rs ec t i ons .   F l igh ts   be tw ee n   ai rports ,   w i t h   pr ice s . 
+F r ie n d s   on   a   so cia l   n e twor k   ( b ot h   w a ys );   f ollow e rs   ( on e   w a y ). 
+W eb   p age s   a n d   l i n k s .   C ours e   pr e r e qu i s i t e s . 
+E v e ry   tr ee   t hi s   qu a rt e r ,   i n c lu di n g   t he   fa ult   tr ee ,   i s   a   g r a p h   too :   a   c onn ec t ed   g r a p h   w i t h   no   c y c l e s . 
+T he   runn i n g   e x a mpl e 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   1/7
+
+=== p2 ===
+ 
+7   v e rt ice s ,   9   edge s . 
+V o cab ul a ry   P o i nt   a t   t he   p ic tur e   f or   each : 
+V e rt e x   ( no de ):   a   n eighb or h oo d .   E dge :   a   ro ad   be tw ee n   two   o f   t he m .   V   =   7   v e rt ice s ,   E   =   9   edge s . 
+A djace nt   /   n eighb ors :   j o i n ed   b y   a n   edge .   D owntown ' s   n eighb ors   a r e   B a ll a r d ,   C a p i tol   H i ll ,   F r e mont ,   S o D o   a n d   W e st 
+S ea ttl e . 
+D eg r ee :   num be r   o f   n eighb ors .   D owntown   5,   F r e mont   3,   e v e ryon e   e ls e   2. 
+A s k :   add   up   a ll   t he   deg r ee s .   18   =   2   ×   9,   beca us e   e v e ry   edge   ha s   two   e n d s .   T ha t ' s   a lw a ys   tru e . 
+P a t h :   a   s e qu e n ce   o f   v e rt ice s   j o i n ed   b y   edge s ,   l ike   B a ll a r d ,   F r e mont ,   U   D i str ic t .   I ts   l e n g t h   i s   i ts   num be r   o f   edge s   (2). 
+C y c l e :   a   p a t h   t ha t   c om e s   back   to   w he r e   i t   st a rt ed ,   l ike   D owntown ,   S o D o ,   W e st   S ea ttl e ,   D owntown . 
+C onn ec t ed :   t he r e ' s   a   p a t h   be tw ee n   e v e ry   p ai r   o f   v e rt ice s . 
+U n di r ec t ed   ( ro ad s   b ot h   w a ys )   vs   di r ec t ed   ( on e - w a y :   f ollows ,   pr e r e qu i s i t e s ,   l i n k s ;   d r a wn   w i t h   a rrows ). 
+W eigh t ed :   each   edge   ha s   a   num be r ,   su ch   a s   m i nut e s ,   m i l e s   or   d oll a rs .   W ed n e s da y . 
+S p a rs e   ( fe w   edge s ,   E   c los e   to   V )   vs   de ns e   ( E   c los e   to   V ² ).   M ost   r ea l   g r a p h s   a r e   sp a rs e :   a n   i nt e rs ec t i on   m ee ts   ab out   3 
+or   4   ro ad s ,   not   a   m i ll i on . 
+S tor i n g   a   g r a p h 
+A djace n c y   m a tr i x   A   V   ×   V   t ab l e :   t he   e ntry   i n   row   u ,   c olumn   v   i s   t he   edge ' s   w eigh t ,   or   b l a n k   if   t he r e ' s   no   edge .   W i t h   t he 
+tr a v e l   t i m e s   ( w hich   w e ' ll   us e   W ed n e s da y ): 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   2/7
+
+=== p3 ===
+B a ll a r d   C a p i tol   H i ll   D owntown   F r e mont   S o D o   U   D i str ic t   W e st   S ea ttl e 
+B a ll a r d   25   8 
+C a p i tol   H i ll   9   12 
+D owntown   25   9   15   6   20 
+F r e mont   8   15   10 
+S o D o   6   12 
+U   D i str ic t   12   10 
+W e st   S ea ttl e   20   12 
+A s k :   w h y   i s   i t   symm e tr ic ?   U n di r ec t ed :   each   ro ad   a pp ea rs   tw ice ,   on ce   f rom   each   e n d .   A   di r ec t ed   g r a p h ' s   m a tr i x   n eed n ' t 
+be . 
+49   ce lls   f or   18   e ntr ie s .   M ostly   e mpty . 
+A djace n c y   l i st   F or   each   v e rt e x ,   j ust   i ts   n eighb ors .   I n   P yt h on ,   a   dic t   o f   dic ts :   v e rt e x   to   { n eighb or :   w eigh t }. 
+def   create_graph (): 
+return   {} 
+def   add_vertex ( graph ,   v ): 
+if   v   not   in   graph : 
+graph [ v ]   =   {} 
+def   add_edge ( graph ,   u ,   v ,   weight = 1 ,   directed = False ): 
+add_vertex ( graph ,   u ) 
+add_vertex ( graph ,   v ) 
+graph [ u ][ v ]   =   weight 
+if   not   directed : 
+graph [ v ][ u ]   =   weight   #   undirected:   store   it   both   ways 
+g   =   create_graph () 
+add_edge ( g ,   'Ballard' ,   'Fremont' ,   8 ) 
+add_edge ( g ,   'Ballard' ,   'Downtown' ,   25 ) 
+#   ...   the   other   seven   roads   (Appendix   A) 
+g [ 'Downtown' ]   #   {'Ballard':   25,   'Fremont':   15,   'Capitol   Hill':   9,   'SoDo':   6,   'West   Seattle':   20} 
+'SoDo'   in   g [ 'Downtown' ]   #   True:   is   there   an   edge?   one   dict   lookup 
+W i t h   no   w eigh ts ,   a   dic t   o f   s e ts   wor k s   t he   s a m e   w a y :   {'Ballard':   {'Fremont',   'Downtown'},   ...}   . 
+M on da y ' s   ha s h   t ab l e s   a r e   w h y   t hi s   i s   fa st :   " i s   t he r e   a n   edge ?"   a n d   " add   a n   edge "   a r e   dic t   op e r a t i ons ,   O (1)   on   a v e r age . 
+W ha t   each   c osts   F i ll   i n   w i t h   t he   c l a ss : 
+A djace n c y   m a tr i x   A djace n c y   l i st   ( dic t   o f   dic ts ) 
+S p ace   O ( V ² )   O ( V   +   E ) 
+I s   u – v   a n   edge ?   O (1)   O (1)   a v e r age 
+L i st   u ' s   n eighb ors   O ( V ):   s ca n   a   w h ol e   row   O ( deg r ee   o f   u ) 
+A dd   a n   edge   O (1)   O (1)   a v e r age 
+A   ro ad   m a p   o f   a   big   r egi on :   ab out   a   m i ll i on   i nt e rs ec t i ons ,   each   w i t h   ab out   3   ro ad s .   A   m a tr i x   ha s   10 ¹²   ce lls   ( a   tr i ll i on );   t he 
+l i st   stor e s   ab out   4   m i ll i on   t hi n g s . 
+S o :   l i sts   f or   sp a rs e   g r a p h s ,   w hich   i s   n ea rly   a ll   o f   t he m .   A   m a tr i x   m ake s   s e ns e   w he n   t he   g r a p h   i s   sm a ll   or   de ns e . 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   3/7
+
+=== p4 ===
+ 
+T he   s ea r ch   a l g or i t h ms   t ha t   f ollow   sp e n d   t hei r   t i m e   l i st i n g   n eighb ors ,   w hich   i s   w he r e   t he   l i st   w i ns . 
+B r ead t h - fi rst   s ea r ch 
+T he   idea   " W ha t ' s   t he   fe w e st   num be r   o f   ro ad s   f rom   B a ll a r d   to   e v e ry   ot he r   n eighb or h oo d ?" 
+V i s i t   e v e ryt hi n g   1   edge   a w a y ,   t he n   e v e ryt hi n g   2   edge s   a w a y ,   a n d   so   on ,   l ike   r i ppl e s   f rom   a   ston e . 
+T o   pro ce ss   v e rt ice s   i n   t he   or de r   w e   di s c ov e r   t he m :   a   qu e u e ,   fi rst   i n ,   fi rst   out   ( f rom   t he   st ack s   a n d   qu e u e s   un i t ). 
+A   v i s i t ed   s e t   ( he r e ,   t he   hops   dic t ),   so   w e   n e v e r   add   a   v e rt e x   tw ice .   W i t h out   i t ,   t he   c y c l e s   woul d   loop   f or e v e r . 
+T r ace   a t   t he   b o a r d   F rom   B a ll a r d ,   n eighb ors   i n   a lp habe t ica l   or de r . 
+C a ll   out   each   st e p : 
+S t e p   T ake   f rom   t he 
+qu e u e   N e w   v e rt ice s   f oun d   ( h ops )   Q u e u e   af t e rw a r d 
+st a rt   B a ll a r d   (0)   B a ll a r d 
+1   B a ll a r d   D owntown   (1),   F r e mont   (1)   D owntown ,   F r e mont 
+2   D owntown   C a p i tol   H i ll   (2),   S o D o   (2),   W e st   S ea ttl e 
+(2) 
+F r e mont ,   C a p i tol   H i ll ,   S o D o ,   W e st 
+S ea ttl e 
+3   F r e mont   U   D i str ic t   (2)   C a p i tol   H i ll ,   S o D o ,   W e st   S ea ttl e ,   U 
+D i str ic t 
+4   C a p i tol   H i ll   non e   ( D owntown ,   U   D i str ic t   a lr ead y 
+f oun d )   S o D o ,   W e st   S ea ttl e ,   U   D i str ic t 
+5   S o D o   non e   W e st   S ea ttl e ,   U   D i str ic t 
+6   W e st   S ea ttl e   non e   U   D i str ic t 
+7   U   D i str ic t   non e   ( e mpty ) 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   4/7
+
+=== p5 ===
+E ach   v e rt e x   s h ows   i ts   v i s i t   or de r   a n d   i ts   h ops   f ro m   B alla r d .   T he   or a n ge   edge s   a r e   t he   BF S   tr ee :   t he   edge   each   v e rt e x   w a s 
+fi rst   f oun d   al on g . 
+V i s i t   or de r :   B a ll a r d ,   D owntown ,   F r e mont ,   C a p i tol   H i ll ,   S o D o ,   W e st   S ea ttl e ,   U   D i str ic t .   A ll   t he   1- h op   v e rt ice s   c om e   bef or e
+a ll   t he   2- h op   on e s .   T ha t ' s   t he   r i ppl e . 
+U   D i str ic t   i s   2   h ops ,   b ut   i t ' s   v i s i t ed   l a st .   A s k   w h y :   i t   w a s   f oun d   f rom   F r e mont ,   w hich   w a s   behi n d   D owntown   i n   t he 
+qu e u e . 
+T he   c o de   L i v e - c o de   i t : 
+from   collections   import   deque 
+def   bfs ( graph ,   start ): 
+hops   =   { start :   0 } 
+parent   =   { start :   None } 
+order   =   [] 
+queue   =   deque ([ start ]) 
+while   queue : 
+u   =   queue . popleft () 
+order . append ( u ) 
+for   v   in   sorted ( graph [ u ]):   #   sorted   only   so   traces   are   predictable 
+if   v   not   in   hops :   #   first   time   we   see   v 
+hops [ v ]   =   hops [ u ]   +   1 
+parent [ v ]   =   u 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   5/7
+
+=== p6 ===
+ 
+queue . append ( v ) 
+return   order ,   hops ,   parent 
+deque   beca us e   list.pop(0)   i s   O ( n )   ( i t   s hif ts   e v e ryt hi n g ),   a n d   popleft   i s   O (1).   S a m e   l e sson   a s   t he   A 2   qu e u e . 
+M a r k   a   v e rt e x   w he n   i t ' s   added   to   t he   qu e u e ,   not   w he n   i t ' s   t ake n   out .   O t he rw i s e   a   v e rt e x   ca n   be   added   s e v e r a l   t i m e s . 
+G e tt i n g   t he   p a t h   back   (5   m i n ).   parent   r e m e m be rs   h ow   w e   r eached   each   v e rt e x .   F ollow   i t   back w a r d   f rom   t he   t a r ge t : 
+def   path_to ( parent ,   target ): 
+if   target   not   in   parent : 
+return   None   #   not   reachable 
+path   =   [] 
+while   target   is   not   None : 
+path . append ( target ) 
+target   =   parent [ target ] 
+return   path [:: - 1 ] 
+path_to ( parent ,   'West   Seattle' )   #   ['Ballard',   'Downtown',   'West   Seattle'] 
+C ost 
+E v e ry   v e rt e x   g o e s   i nto   t he   qu e u e   on ce :   O ( V ).   E v e ry   v e rt e x ' s   n eighb or   l i st   i s   r ead   on ce ,   so   e v e ry   edge   i s   loo ked   a t   tw ice 
+( on ce   f rom   each   e n d ):   O ( E ).   T ot a l   O ( V   +   E ) . 
+W i t h   a   m a tr i x ,   l i st i n g   n eighb ors   i s   O ( V )   p e r   v e rt e x ,   so   BFS   bec om e s   O ( V ² ).   O n   t he   ro ad   m a p ,   t ha t ' s   a   tr i ll i on   st e ps 
+agai nst   a   fe w   m i ll i on . 
+BFS   fi n d s   t he   fe w e st   edge s ,   not   t he   s h ort e st   t i m e .   B a ll a r d   to   W e st   S ea ttl e   b y   BFS   i s   2   ro ad s ,   D owntown   t he n   W e st 
+S ea ttl e :   25   +   20   =   45   m i nut e s .   W ed n e s da y   w e ' ll   fi n d   a   41- m i nut e   rout e   w i t h   4   ro ad s . 
+P r ac t ice   a n d   wr a p - up 
+P r ac t ice   tr ace   P ai rs ,   e x a m   styl e .   A   di r ec t ed   g r a p h ;   f ollow   t he   a rrows   only ,   a n d   t ake   n eighb ors   i n   a lp habe t ica l   or de r . 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   6/7
+
+=== p7 ===
+ 
+1.   BFS   f rom   A .   W r i t e   t he   v i s i t   or de r   a n d   each   v e rt e x ' s   h ops . 
+2.   U s e   t he   p a r e nts   to   wr i t e   t he   p a t h   f rom   A   to   G . 
+3.   BFS   f rom   E .   W hich   v e rt ice s   d o   you   r each ,   a n d   w hich   d on ' t   you ,   a n d   w h y ? 
+W r a p - up 
+A   g r a p h   i s   v e rt ice s   a n d   edge s ;   di r ec t ed   or   not ;   w eigh t ed   or   not . 
+S tor e   i t   a s   a n   adjace n c y   l i st   ( dic t   o f   dic ts )   unl e ss   i t ' s   sm a ll   or   de ns e . 
+BFS :   a   qu e u e   a n d   a   v i s i t ed   s e t ,   O ( V   +   E ),   fe w e st   edge s   f rom   t he   st a rt   to   e v e ryt hi n g . 
+W ed n e s da y :   t he   s a m e   s ea r ch   w i t h   a   st ack   i nst ead   o f   a   qu e u e   ( DFS ),   a n d   w i t h   a   hea p   ( D ijk str a ). 
+A nsw e r   ke y 
+D eg r ee s :   B a ll a r d   2,   C a p i tol   H i ll   2,   D owntown   5,   F r e mont   3,   S o D o   2,   U   D i str ic t   2,   W e st   S ea ttl e   2.   S um   18   =   2   ×   9   edge s . 
+BFS   f rom   B a ll a r d :   or de r   B a ll a r d ,   D owntown ,   F r e mont ,   C a p i tol   H i ll ,   S o D o ,   W e st   S ea ttl e ,   U   D i str ic t .   H ops :   B a ll a r d   0; 
+D owntown ,   F r e mont   1;   C a p i tol   H i ll ,   S o D o ,   W e st   S ea ttl e ,   U   D i str ic t   2.   P a t h   to   W e st   S ea ttl e :   B a ll a r d ,   D owntown ,   W e st 
+S ea ttl e   (45   m i nut e s ). 
+P r ac t ice   ( di r ec t ed ),   BFS   f rom   A :   or de r   A ,   B ,   C ,   D ,   E ,   F ,   G .   H ops :   A   0;   B ,   C   1;   D ,   E   2;   F   3;   G   4.   P a t h   to   G :   A ,   B ,   D ,   F ,   G . 
+P r ac t ice ,   BFS   f rom   E :   or de r   E ,   F ,   G ,   C ,   D   ( h ops   0,   1,   2,   3,   4).   A   a n d   B   a r e   not   r eached :   no   a rrows   l ead   i nto   t he m   f rom 
+a nyt hi n g   E   ca n   r each .   I n   a   di r ec t ed   g r a p h ,   bei n g   ab l e   to   ge t   f rom   A   to   E   d o e sn ' t   m ea n   you   ca n   ge t   back . 
+11/30/26, 8:44 PM   EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy 
+fi le:///private/var/folders/zq/tfzltc_11p98vb30yv_k0z0w0000gn/T/183.html   7/7

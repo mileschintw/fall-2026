@@ -19,6 +19,7 @@ Panopto folder：`Autumn 2026 - EE P 590 A Au 26`（`9b12e253-ce65-412c-837a-b4d
 | 2026-11-16（一） | EEP 590A: Class Meeting（Panopto 預設標題；Module 7 Heaps，Class 12） | 67a9552d-b891-4cf3-9627-b50500303882 | 106 min | 622 |
 | 2026-11-18（三） | Heaps, Hashtable Intro [Wed, Class 13] | b6779590-a8a5-4d8b-9d98-b507003b7050 | 108 min | 944 |
 | 2026-11-23（一） | EEP 590A: Class Meeting（Panopto 預設標題；Module 5 Hashtables，Class 14） | a0beb1cc-fc97-40b3-b6b6-b50c00308b12 | 102 min | 1109 |
+| 2026-11-30（一） | Graphs [Mon, Class 15] | 34df1ed6-9179-4f96-9de8-b51300315f01 | 103 min | 845 |
 
 - Class 1 在 Panopto 的 StartTime 是 10/02，應是上傳時間；上課日以 Canvas Module 0 與 BOOTSTRAP 為準（9/30）。
 - 資料夾內另有一支 9 秒的「EEP 590A: Class Meeting」（`0c21a835-…`），是空錄影，忽略。
@@ -29,3 +30,4 @@ Panopto folder：`Autumn 2026 - EE P 590 A Au 26`（`9b12e253-ce65-412c-837a-b4d
 - Class 13（11/18）的字幕從 00:07:27 才開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:47:52 計。錄影掛在 Canvas 的 Module 5: Hashtables 底下。
 - Class 12（11/16）前 52 分鐘：Panopto 沒有字幕但有聲音。11/20 從 Panopto 的 HLS 串流（`DeliveryInfo.aspx` 的 `Streams[0].StreamUrl`）抓前 53 分鐘音訊，用 career-log 的 faster-whisper `large-v3-turbo`（`~/.career-log/speech/venv`，GPU，要把 venv 裡 `nvidia/*/bin` 加進 PATH；直接餵 16 kHz mono 的 numpy array）轉成 `2026-11-16/transcript.whisper.srt`（388 段，00:02:03–00:52:44，53 分鐘音訊跑 71 秒）。音訊檔不入 repo。
 - Class 14（11/23）的字幕從 00:05:08 才開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:47:32 計。11/24 抓取時 Canvas 還沒掛這支錄影。同一次抓取另回傳 11/11 的空錄影 `e0a2fda0-…`（字幕 0 bytes），已丟棄。11/25（三）感恩節停課，老師說不錄補課影片。
+- Class 15（11/30）的字幕從 00:01:10 開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:44:25 計。這天因天氣和交通改成線上上課，12/7 回教室。12/1 抓取時同時回傳 11/11 的空錄影 `e0a2fda0-…`（字幕 0 bytes），已丟棄。講義 `EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy.pdf`（file 156855538）已掛在 Module 8: Graphs。
