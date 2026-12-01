@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-01T07:08:18-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "GPU HW4 已評分；DSA Graphs 錄影+筆記；Devika 週二 OH 沒開；Design Spec 12/4",
+  "output": "digests/2026-12-01.md"
+ },
+ {
   "at": "2026-11-30T18:09:30-08:00",
   "task": "截止提醒",
   "status": "ok",
