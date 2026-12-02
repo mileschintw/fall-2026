@@ -5,7 +5,7 @@
 > 🆕 有新東西　✅ 正常　⏭ 跳過　⚠️ 部分來源失敗／需要重新登入　❌ 失敗
 
 ## 最新狀態
-- 晨報：12/1 二 07:08 🆕 GPU HW4 已評分；DSA Graphs 錄影+筆記；Devika 週二 OH 沒開；Design Spec 12/4 → [2026-12-01.md](2026-12-01.md)
+- 晨報：12/2 三 07:09 🆕 GPU Design Spec 延到 12/6、改 15 pts；L9 講義＋12/1 錄影；Piazza 新 1 篇 → [2026-12-02.md](2026-12-02.md)
 - 週規劃：11/29 日 21:05 🆕 Design Spec 12/4、A6 12/6 都還沒開工；A5 Canvas 仍未交 URL → [2026-11-29-weekly.md](2026-11-29-weekly.md)
 - 截止提醒：12/1 二 18:09 ✅ 沒有新東西 → —
 - 上課筆記：12/1 二 10:12 🆕 DSA 11/30 Class 15 筆記：Graph 詞彙、adjacency matrix/list、BFS → [notes.md](../dsa/lectures/2026-11-30/notes.md)
@@ -15,6 +15,7 @@
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/2 三 07:09 | 晨報 | 🆕 | GPU Design Spec 延到 12/6、改 15 pts；L9 講義＋12/1 錄影；Piazza 新 1 篇 | [2026-12-02.md](2026-12-02.md) |
 | 12/1 二 18:09 | 截止提醒 | ✅ | 沒有新東西 | — |
 | 12/1 二 10:12 | 上課筆記 | 🆕 | DSA 11/30 Class 15 筆記：Graph 詞彙、adjacency matrix/list、BFS | [notes.md](../dsa/lectures/2026-11-30/notes.md) |
 | 12/1 二 08:09 | 截止提醒 | ✅ | 沒有新東西 | — |

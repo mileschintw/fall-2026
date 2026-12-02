@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-02T07:09:09-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "GPU Design Spec 延到 12/6、改 15 pts；L9 講義＋12/1 錄影；Piazza 新 1 篇",
+  "output": "digests/2026-12-02.md"
+ },
+ {
   "at": "2026-12-01T18:09:13-08:00",
   "task": "截止提醒",
   "status": "ok",

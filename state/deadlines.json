@@ -160,12 +160,12 @@
   "course": "GPU",
   "item": "Project Design Spec",
   "kind": "專題",
-  "due": "2026-12-04T23:59:59-08:00",
-  "due_label": "12/4（五） 11:59 PM PST",
-  "points": 21,
+  "due": "2026-12-06T23:59:59-08:00",
+  "due_label": "12/6（日） 11:59 PM PST",
+  "points": 15,
   "status": "未交",
   "done": false,
-  "note": "11/25 晨報：Canvas 發布（id 11810630，due_at 2026-12-05T07:59:59Z，lock 12/15 11:59 PM PST，21 pts）。L7 講義 p53 寫 12/2 11:59 PM，依可信度規則 Canvas due_at > 投影片，改採 12/4；10/6 syllabus 的 12/1 5:59 PM 作廢",
+  "note": "11/25 晨報：Canvas 發布（id 11810630，due_at 2026-12-05T07:59:59Z，lock 12/15 11:59 PM PST，21 pts）。L7 講義 p53 寫 12/2 11:59 PM，依可信度規則 Canvas due_at > 投影片，改採 12/4；10/6 syllabus 的 12/1 5:59 PM 作廢；12/2 晨報：Canvas due_at 改成 2026-12-07T07:59:59Z（12/6 日 11:59 PM PST），points 21→15，lock 改 2026-12-15T07:59:59Z（12/14 11:59 PM PST）",
   "canvas_id": 11810630
  },
  {
