@@ -1,0 +1,1476 @@
+=== p1 ===
+EE P 524 A/B 
+Applied High - Performance 
+GPU Computing 
+LECTURE 9 : Tuesday, December 1, 2026 
+Instructor: Dr. Colin Reinhardt 
+University of Washington   -   Professional Masters Program 
+Autumn 2026
+
+=== p2 ===
+Lecture 9 : Outline 
+ Final Project Updates 
+ Gen2 Tensor Cores for Turing T4 
+ Tensor core instructions and layouts 
+ Simple   singlewarp   case study 
+ Kernel   progession : v1 - v3 
+ Production - scale kernel v5 
+ Adapting for Final Project GEMM
+
+=== p3 ===
+Final Project ResNet18 Updates 
+   LEADERBOARD: updated, now have Tier 0,1,2 submissions 
+   Live Now: 
+   COMBINED:   https://faculty.washington.edu/colinrei/au26 - leaderboard/board.html 
+   BY TIER:   https://faculty.washington.edu/colinrei/au26 - leaderboard/board_by_tier.html 
+   Final Project Presentation Timeslot Signups (FINALIZED) 
+   Final Project Proposals   –   all graded! (also all HWs are graded now) 
+   Design Specification : now due   12/6 Sunday 
+   For Q1 and Q2 do the best you can given what you know now   –   intent is to have you 
+think through the design and testing/evaluation factors. ( pseudocode   rqmt   removed ) 
+   Q3/Q4 Scope revised to focus on establishing baselines with T0 starter kit kernels 
+   These will then be used for reference/baseline in the final report comparing to T1+ 
+   Tiers 1+ : submissions open (until 15 Dec 5 PM) 
+   Cadence for leaderboard updates still being finalized. At least Fri & Sun PM.
+
+=== p4 ===
+Final Project 
+Presentations 
+Schedule
+
+=== p5 ===
+Final Project Design Spec : Requirements 
+1.   Provide a concise summary section for each kernel variant planned for implementation. 
+1.   describe each kernel, input data types, GPU memory resources used, special architectural features and design patterns and tec hni ques (from 
+class) used (for example: naive/global - memory, shared memory, phased - tiled, privatization, coarsening, register tiling, tensor c ores). 
+2.   Provide a Tuning/Optimization matrix (table) showing all the planned test configurations/variations to be 
+evaluated, including (where relevant): 
+1.   grid/block launch configuration sizes 
+2.   tile sizes for various hierarchical tile levels (SMEM, register) 
+3.   Register usage, shared memory sizes 
+4.   Any other configurable kernel parameters (which will depend on the specific kernel algorithm/implementation), such as (possib ly) 
+1.   Other GPU memory locations where coefficients are stored 
+2.   L1/L2 cache usage 
+3.   Provide a table of initial performance timing (baseline) results for the initial T0 starter kernels. 
+1.   Include timed performance results for CPU reference verification versions of each kernel type. 
+2.   For HOST side timing: use windows high performance timer API or   STDlibrary   chrono classes 
+(seehttps://en.cppreference.com/w/cpp/chrono/high_resolution_clock)   toestablish   baseline runtimes for various dataset sizes 
+3.   For GPU device kernel timing use CUDA Event - based timers. 
+4.   Provide Nsight Compute profiling results and analysis for initial T0 starter kernels {conv_direct.cu, conv_im2col.cu} 
+1.   List the primary kernel tuning/optimization guidance items provided by   NSightCompute   for each kernel, and the estimated speedup achievable. 
+2.   Compare any significant timing deviations to the Part #3 timings obtained via host timer API and CUDA Events timers. 
+3.   It is STRONGLY recommended you begin your tuning/optimization efforts by investigating the highest - recommended fixes automatical ly provided 
+by Nsight Compute!
+
+=== p6 ===
+Tensor Core (TC) units 
+From fundamentals 
+Through series of optimizations 
+Toward a production - scale GEMM 
+And supporting ResNet18 computations 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu
+
+=== p7 ===
+Turing T4 GPU   –   (2 nd   Gen) Tensor Cores 
+Tensor cores /SM   8 
+Tensor cores /GPU   320 
+For Gen2 tensor cores 
+mma   instructions are at 
+Warp - level granularity 
+This changes on 
+Hopper (Gen4) 
+And 
+Blackwell (Gen5)
+
+=== p8 ===
+The Foundation: Matrix multiply 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+A   16 rows   ×   8 
+·   B   8   ×   8   = 
+D   16 rows   ×   8 
+D[2][3] = A[2][0]·B[0][3] + … + A[2][7]·B[7][3] 
+One cell = one dot product 
+Row of A times column of B, eight 
+products added up. Every cell of D is 
+computed the same way. 
+128 
+dot products in D 
+1024 
+multiply - adds 
+Big neural networks are mostly this operation, 
+repeated at enormous sizes.
+
+=== p9 ===
+Why GPUs grew a special unit for it 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+An ordinary GPU core 
+d = a   ×   b + c 
+Three numbers in, one number out. One multiply - add per clock. 
+Thousands of these per chip. 
+A tensor core 
+D   = A   ·   B   +   C 
+Small matrix tiles in, a tile out. Hundreds to thousands of multiply - 
+adds per instruction. 
+8 × 
+T4: 65 vs 8 TFLOP/s 
+1024 
+multiply - adds per instruction 
+2017 
+first tensor cores (Volta) 
+The trick inside: every input value feeds many products without being fetched again. Reuse is the whole game   —   keep that word.
+
+=== p10 ===
+TC Instructions are warp instructions 
+A warp: 32 lanes, one instruction at a time 
+lanes 0 … 31   —   colours mark groups of four, which the next slides use 
+•   Thread →   lane : one of 32 that run in lockstep 
+•   Warp: the 32 lanes together   —   the unit that issues a tensor - core instruction 
+•   Block: one or more warps that can share fast on - chip memory 
+•   Grid: many blocks across the whole GPU (several thousand in a real multiply) 
+•   Our first TC program: <<<1, 32>>>   —   one block, one warp, one instruction 
+The same 32 lanes, drawn as 8 groups of 4 
+0   1   2   3 
+4   5   6   7 
+8   9   10   11 
+12   13   14   15 
+16   17   18   19 
+20   21   22   23 
+24   25   26   27 
+28   29   30   31 
+g=0 
+g=1 
+g=2 
+g=3 
+g=4 
+g=5 
+g=6 
+g=7 
+t=0   t=1   t=2   t=3 
+Rows are groups   g   = lane   ÷   4; 
+columns are   t   = lane mod 4. 
+E.g. Lane 13 = row 3, column 1.
+
+=== p11 ===
+The prototypical tensor - core instruction: 
+mma.sync.m16n8k8 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+mma .sync.aligned. m16n8k8 .row.col. f32.f16.f16.f32 
+A 16 × 8 fp16 
+·   B 8 × 8 fp16   + 
+C 16 × 8 fp32 
+= 
+D 16 × 8 fp32 
+Piece   Meaning 
+mma   matrix multiply - 
+accumulate 
+.sync   the whole warp, together 
+m16n8k8   A 16 × 8 · B 8 × 8 → D 16 × 8 
+f32.f16.f16.f32   types of D, A, B, C 
+C and D are the same registers: the instruction adds the new product into whatever is already there. 
+Start them at zero and you get D = A·B.
+
+=== p12 ===
+Deciphering the PTX tensor core instruction 
+GPU Computing · Tensor Cores: Turing → Ampere → Hopper 
+mma .sync.aligned .m16n8k16 .row.col .f32.f16.f16.f32   D,   A, B, C; 
+.sync .aligned   Warp barrier; every lane must arrive and execute this same instruction. 
+Diverged lanes → undefined, not zero. 
+.m16n8k16   A is 16 × 16, B is 16 × 8, C/D are 16 × 8. K is fixed by the dtype   —   16 for fp16, 8 for 
+tf32, 32 for fp8/int8. 
+.row.col   A row - major, B column - major   ⇒   both operands K - contiguous. 
+The only legal combination for m16n8k*. Vestigial but tells you a hardware fact. 
+.f32.f16.f16.f32   Types in operand order D, A, B, C. fp16 inputs, fp32 accumulate = standard 
+mixed precision. D and C may differ.
+
+=== p13 ===
+Numeric formats arrive one generation at a time 
+Format   Exp / Mant bits   First CC   Accumulate   Typical use 
+FP16   5 / 10   7.0 Volta   FP16 or FP32   training, inference 
+INT8 · INT4 · B1   —   7.5 Turing   INT32   quantized inference 
+TF32   8 / 10   8.0 Ampere   FP32   drop - in for FP32 code 
+BF16   8 / 7   8.0 Ampere   FP32   training (fp32 range) 
+FP64   11 / 52   8.0 Ampere   FP64   HPC 
+FP8 E4M3 / E5M2   4/3 · 5/2   8.9 Ada · 9.0 Hopper   FP32 or FP16   LLM training & serving 
+Mixed precision 
+Narrow inputs, wide accumulator. 
+Products of two fp16 values are 
+exact in fp32; 
+the risk is in the long sum over K. 
+Accumulator caveats 
+•   fp16 accumulate: inference only 
+•   Hopper fp8: ~14 - bit internal 
+mantissa; promote to fp32 
+periodically 
+•   CC 8.6 / 8.9: fp32 - accum at half 
+rate, no fp64 TC 
+TF32 is the quiet win: 8 - bit exponent (fp32 range) with a 10 - bit mantissa. 
+Inputs are ordinary fp32 registers whose low 13 mantissa bits are ignored. 
+cuBLAS   and PyTorch can enable it with one flag, 
+giving fp32 code an 8 ×   tensor path on A100 with no code change.
+
+=== p14 ===
+IEEE 754 Float Point Representations: FP32 and FP16 
+GPU Computing · L9 Tensor Cores · supplement: IEEE 754 FP32 and FP16 
+FP32 
+31   30   23   22   0 
+S   exponent (8), bias 127   fraction (23) + hidden 1 = 24 - bit significand 
+1.0 = 0x3F80 0000 
+FP16 
+15   14   10   9   0 
+S   exp (5), bias 15   fraction (10) + hidden 1 = 11 bits 
+1.0 = 0x3C00   1024 = 0x6400 
+65504 = 0x7BFF 
+value   =   (−1)ˢ   ·   2^(e   −   bias)   ·   1.f   e   =   0:   zero   or   subnormal   (0.f   ·   2^(1   −   bias))   e   =   all   ones:   ± ∞   (f   =   0)   or   NaN   (f   ≠   0) 
+FP32 (binary32)   FP16 (binary16) 
+Bits: sign / exponent / fraction   1 / 8 / 23   1 / 5 / 10 
+Significand precision   24 bits ≈ 7.2 decimal digits   11 bits ≈ 3.3 decimal digits 
+Largest finite   3.4028235   ×   10³⁸   65,504 
+Smallest normal   1.1754944   ×   10⁻³⁸ (2⁻¹²⁶)   6.1035   ×   10⁻⁵ (2⁻¹⁴) 
+Smallest subnormal   1.4   ×   10⁻⁴⁵ (2⁻¹⁴⁹)   5.96   ×   10⁻⁸ (2⁻²⁴) 
+Machine epsilon (spacing at 1.0)   2⁻²³ ≈ 1.19   ×   10⁻⁷   2⁻¹⁰ ≈ 9.77   ×   10⁻⁴ 
+Every integer exact up to   2²⁴ = 16,777,216   2¹¹ = 2,048 
+Integer spacing above that   2 to 2²⁵, 4 to 2²⁶, …   2 to 4096, 4 to 8192, … 32 to 65,504 
+Why the harness uses −2..2 
+Products ≤ 4, sums over K = 4608 ≤ 18,432   ≪   2²⁴: 
+every fp32 partial sum is exact, so the tolerance can 
+be zero. 
+Why mma accumulates in fp32 
+11   ×   11 - bit significands = 22 bits: each product is 
+exact in fp32. Rounding starts in the sum over K, 
+never in the multiply.
+
+=== p15 ===
+Coding with FP16 (half) types 
+When working with tensor core instructions, often necessary to convert back and forth between float (FP32) and half (FP16) 
+representations, both on the host and device 
+#include   <cuda_fp16.h> 
+//   ---------------------------------------------------------------------------- 
+// Host & Device helpers   –   work on both! 
+//   ---------------------------------------------------------------------------- 
+// Pack Two adjacent fp16 values into one 32   -   bit register: low half = lower index (little Endian!) 
+__device__   __host__   __   forceinline   __   uint32_t   pack_half2(   const   __half2   h2   ) {   return   * reinterpret_cast   < const   uint32_t   *>(&   h2   );} 
+__device__   __host__   __   forceinline   __   float   lo_half   (   uint32_t   r   ) {   return   __half2float(__   ushort_as_half   ((   unsigned   short   )(   r   & 0xFFFFu)));} 
+__device__   __host__   __   forceinline   __   float   hi_half   (   uint32_t   r   ) {   return   __half2float(__   ushort_as_half   ((   unsigned   short   )(   r   >> 16)));} 
+// ===== Use in Device code 
+uint32_t   a[2]; 
+a[0] = pack_half2(*   reinterpret_cast   < const   __half2   *>(&   A [(g   ) * K + 2 * t]));   // A[g ][2t], A[g ][2t+1] 
+//   ----   unpacked copies, so the Locals window can show the values as decimals   ---- 
+float   a_f   [4] = {   lo_half   (a[0]),   hi_half   (a[0]),   lo_half   (a[1]),   hi_half   (a[1]) }; 
+// ===== ON HOST 
+static   unsigned   short   h2bits(   half   h ) {   return   * reinterpret_cast   < unsigned   short   *>(&   h ); } 
+__half   h2 = __float2half(f2); 
+float   f4 = __half2float(h2); 
+// in memory: 22 11 44 33 = [h2.lo8 h2.hi8 h3.lo8 h3.hi8] = [x.lo8 x.hi8 y.lo8 y.hi8]   -   each 16   -   bit value in little   -   endian order 
+__half2   h2_a =   __half2   (h2, h3); 
+Here are some useful helpers   –   require <cuda_fp16.h>
+
+=== p16 ===
+Inline PTX: how the C++ code issues TC instructions 
+asm volatile( "PTX   instruction   with   %0 %1 …   \ n" 
+:   "=r"(out0), "+f"(inout1)   //   outputs: numbered   first 
+:   "r"(in2),   "l"(ptr),   "n"(IMM)   //   inputs: numbered   next 
+:   "memory" );   // clobbers (optional) 
+ldmatrix   —   four write - only outputs, one input, a shared - window address 
+const   uint32_t   a   =   (uint32_t)__cvta_generic_to_shared(p);   //   32 - bit   .shared   address 
+asm   volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16   {%0,%1,%2,%3},   [%4]; \ n" 
+:   "=r" (r[0]),   "=r"(r[1]),   "=r"(r[2]),   "=r"(r[3])   //   outputs   %0..%3 
+:   "r" (a));   //   input   %4 
+mma.sync   —   four read - write accumulators (C in, D out), three packed - fp16 inputs 
+asm   volatile("mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32   " 
+"{%0,%1,%2,%3},   {%4,%5},   {%6},   {%0,%1,%2,%3}; \ n"   //   D,   A,   B,   then   C   =   D 
+:   "+f" (d[0]),   "+f"(d[1]),   "+f"(d[2]),   "+f"(d[3])   //   C   in,   D   out 
+:   "r" (a[0]),   "r"(a[1]),   "r"(b));   //   packed   fp16   pairs 
+Constraint   Meaning 
+"r"   32 - bit integer register (uint32_t) 
+"l"   64 - bit register (pointer, uint64_t) 
+"f"   /   "d"   fp32 / fp64 register 
+"n"   compile - time immediate 
+=   /   +   write - only / read - and - write 
+volatile   never deleted, duplicated or reordered 
+"memory"   touches memory the compiler can't see 
+Three mistakes that compile 
+•   Generic pointer to a .shared instruction → garbage 
+or illegal address: convert with 
+__cvta_generic_to_shared 
+•   "r" where "f" was meant: the bits are passed as an 
+integer, silently 
+•   No volatile, outputs unused → the statement 
+disappears 
+Adjacent string literals concatenate;   \ n ends the PTX line. Operand numbers count outputs first, then inputs.
+
+=== p17 ===
+Fragment Layouts 
+Extracted from 
+NVIDIA PTX ISA 
+under "Matrix Fragments for mma.m16n8k8," 
+A   fragment   is the piece of a matrix operand that 
+one lane holds in its registers for a single   mma 
+instruction   —   the operand's 16 × 8, 8 × 8 or 16 × 8 
+tile sliced 32 ways. 
+A fragment is a lane - level concept.   The 
+instruction is warp - collective   —   all 32 lanes issue 
+it together and the hardware assembles the full 
+tile from their fragments. No lane has, or needs, 
+the whole operand; each contributes its slice and 
+receives its slice of the result.
+
+=== p18 ===
+Simplest case study: one warp, one instruction 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+Host fills A, B 
+(tagged values) 
+cudaMemcpy 
+to the GPU 
+kernel <<<1, 32>>> 
+one block = one warp 
+Host prints lanes, 
+checks D vs CPU 
+__global__ void   mma_single_warp(const half*   A, const   half* Bt, float*   D)   { 
+int lane =   threadIdx.x;   // 0..31 
+int g   = lane >>   2, t =   lane   & 3;   // which group, which position 
+uint32_t a[2],   b;   // this lane's slice of   A and   of B 
+a[0]   = load_pair(&A[(g   )   * 8   +   2*t]); 
+a[1]   = load_pair(&A[(g   + 8)   * 8   +   2*t]); 
+b   = load_pair(&Bt[g   * 8 +   2*t]); 
+float   d[4]   = {0,   0, 0,   0}; 
+mma_m16n8k8(d,   a, b);   // <<< BREAKPOINT   1 
+D[(g   )   * 8   +   2*t] =   d[0];   ...   // <<< BREAKPOINT   2 
+} 
+Three jobs per lane 
+•   Load my slice of A: 4 numbers 
+•   2 x 32B registers 
+•   Load my slice of B: 2 numbers 
+•   1 x 32B register 
+•   Issue the instruction with everyone else 
+•   Receive my 4 numbers of D and store 
+them 
+•   Which 4? Which 2? That is the next six slides.
+
+=== p19 ===
+Sharing the work: every lane holds a sliver 
+Operand   Numbers   ÷   32 lanes   Per lane   Registers / lane 
+A 16 × 8   128   4   4 fp16 = 2 pairs   2 
+B   8 × 8   64   2   2 fp16 = 1 pair   1 
+D 16 × 8   128   4   4 fp32   4 
+7 per lane 
+a 32 - bit register holding two 16 - bit values 
+high 16   bits:   2nd value   low   16   bits:   1st   value 
+The pair is two neighbours in a row of A (or a column of B). 
+Loading them from memory as one 32 - bit word puts the first in the low half automatically. 
+Why so fast 
+7 registers in, 1024 multiply - adds out. 
+An ordinary core reads 3 registers for 1 
+multiply - add. 
+The next question 
+Which 4 numbers of A does lane 13 hold? 
+Which 2 of B? 
+The answer is a fixed map called the 
+fragment layout   —   and it is the same on 
+every NVIDIA GPU since 2018.
+
+=== p20 ===
+Which sliver? Split the lane number into g and t 
+0   1   2   3 
+4   5   6   7 
+8   9   10   11 
+12   13   14   15 
+16   17   18   19 
+20   21   22   23 
+24   25   26   27 
+28   29   30   31 
+g=0 
+g=1 
+g=2 
+g=3 
+g=4 
+g=5 
+g=6 
+g=7 
+t=0   t=1   t=2   t=3 
+the warp, 8 groups of 4 
+g = lane   >>   2   (0..7)   which   group 
+t =   lane   &   3   (0..3)   which   position 
+Why 8   ×   4? 
+•   A row of A has 8 numbers 
+•   A lane holds 2 of them (one register) 
+•   So 4 lanes cover one row 
+•   32   ÷   4 = 8 rows of lanes 
+•   The warp picture takes the matrix's shape 
+Try it 
+•   lane 13 → g = 3, t = 1 
+•   lane 31 → g = 7, t = 3 
+•   lane 4 → g = 1, t = 0 
+•   Find them on the grid at left
+
+=== p21 ===
+A's layout: g picks the row, t the columns 
+A (16   ×   8)   —   cell = lane that holds it 
+0   0   1   1   2   2   3   3 
+4   4   5   5   6   6   7   7 
+8   8   9   9   10   10   11   11 
+12   12   13   13   14   14   15   15 
+16   16   17   17   18   18   19   19 
+20   20   21   21   22   22   23   23 
+24   24   25   25   26   26   27   27 
+28   28   29   29   30   30   31   31 
+0   0   1   1   2   2   3   3 
+4   4   5   5   6   6   7   7 
+8   8   9   9   10   10   11   11 
+12   12   13   13   14   14   15   15 
+16   16   17   17   18   18   19   19 
+20   20   21   21   22   22   23   23 
+24   24   25   25   26   26   27   27 
+28   28   29   29   30   30   31   31 
+0 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+11 
+12 
+13 
+14 
+15 
+0   1   2   3   4   5   6   7   1   Group g → row g 
+Lanes 4g..4g+3 share row g. Colour = group. 
+2   Lane t → columns 2t, 2t+1 
+Two neighbours → one 32 - bit register: a[0] 
+3   Rows 8 – 15: the same lanes again 
+Row g+8, same columns → the second register: a[1] 
+a[0] = { A[g   ][2t],   A[g   ][2t+1] } 
+a[1] = { A[g+8][2t],   A[g+8][2t+1] } 
+Lane 13 (g=3, t=1): A[3][2], A[3][3], A[11][2], A[11][3]   —   find the four 13s on the grid.
+
+=== p22 ===
+B's layout: the roles flip 
+B (8   ×   8)   —   cell = lane that holds it, coloured by column 
+0   4   8   12   16   20   24   28 
+0   4   8   12   16   20   24   28 
+1   5   9   13   17   21   25   29 
+1   5   9   13   17   21   25   29 
+2   6   10   14   18   22   26   30 
+2   6   10   14   18   22   26   30 
+3   7   11   15   19   23   27   31 
+3   7   11   15   19   23   27   31 
+0 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+0   1   2   3   4   5   6   7 
+rows = k (the summed index), columns = n. 
+Lane 13 holds column 3, rows 2 and 3. 
+b   =   {   B[2t][g],   B[2t+1][g]   } 
+A vs B 
+•   A: g picks the row, t picks a 
+column pair 
+•   B: g picks the column, t picks a 
+row pair 
+•   Both: two neighbours in one 
+register 
+Lane 13 again 
+•   g = 3 → column 3 
+•   t = 1 → rows 2 and 3 
+•   b = { B[2][3], B[3][3] } 
+Why the program stores B as 'Bt' 
+A lane's two B values sit one above the other   —   adjacent along k. 
+Storing B with k as the fast memory index makes that pair one 32 - bit load, like A’s. 
+The array is declared Bt[n][k]; it holds B[k][n]. 
+The math is still D = A·B.
+
+=== p23 ===
+Why those shapes? K   ×   (element width) is constant bits 
+A   bits   /   lane   =   M·K·w   /   32   =   K·w   /   2 
+B   bits   /   lane   =   K·N·w   /   32   =   K·w   /   4 
+C bits   / lane = M·N·w_C   / 32   =   4·w_C 
+with M = 16, N = 8, w = input element bits 
+dtype   w   small K   large K   K · w 
+tf32   32   4   8   128 / 256 
+f16 · bf16   16   8   16   128 / 256 
+fp8 · int8   8   16   32   128 / 256 
+int4   4   32   64   128 / 256 
+b1   1   128   256   128 / 256 
+Consequence: a fixed register size contract 
+•   A fragment = 64 or 128 bits → 2 or 4 registers 
+•   B fragment = 32 or 64 bits → 1 or 2 registers 
+•   C / D = 4   ×   32 - bit → 4 registers, always 
+•   Same footprint across every dtype in the family 
+Why N = 8 and not 16 
+•   fp32 accumulator = exactly 4 registers = same size as 
+the A fragment 
+•   ⇒   C's layout equals A's layout (next slide) 
+•   ⇒   GEMM output → next GEMM's A operand with no 
+SMEM round trip 
+•   This is the register - level trick behind FlashAttention's 
+softmax(QKᵀ)·V
+
+=== p24 ===
+Two numbers, one register: which half is which 
+in memory (address increases to the right) 
+A[g][2t]   low   byte   A[g][2t]   high   byte   A[g][2t+1]   low   byte   A[g][2t+1]   high 
+byte 
+one 32 - bit load 
+in the register (bit 31 on the left, as registers are drawn) 
+bits 31..16 :   A[g][2t+1]   bits 15..0   :   A[g][2t] 
+//   the   same   4   bytes,   viewed   as   one   32 - bit   integer:   no   bytes   move 
+__half2   pair   =   *(const   __half2*)&A[row   *   8   +   2*t];   //   two   neighbours 
+uint32_t   reg   =   *reinterpret_cast<uint32_t*>(&pair); 
+Registers: The rule 
+Lower index → low 16 bits. 
+Higher index → high 16 bits. 
+The instruction expects exactly this. 
+Why the pictures look reversed 
+•   Registers are drawn high - bit - first 
+•   Memory is drawn low - address - first 
+•   Same bytes, opposite reading direction 
+•   Trust the rule, not the pictures
+
+=== p25 ===
+The tag trick: hex that reads as coordinates 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+A[r][c]   = 1024 +   16r + c   →   bits   0x64 r c 
+6400   6401   6402   6403   6404   6405   6406   6407 
+6410   6411   6412   6413   6414   6415   6416   6417 
+6420   6421   6422   6423   6424   6425   6426   6427 
+6430   6431   6432   6433   6434   6435   6436   6437 
+6440   6441   6442   6443   6444   6445   6446   6447 
+6450   6451   6452   6453   6454   6455   6456   6457 
+6460   6461   6462   6463   6464   6465   6466   6467 
+6470   6471   6472   6473   6474   6475   6476   6477 
+6480   6481   6482   6483   6484   6485   6486   6487 
+6490   6491   6492   6493   6494   6495   6496   6497 
+64A0   64A1   64A2   64A3   64A4   64A5   64A6   64A7 
+64B0   64B1   64B2   64B3   64B4   64B5   64B6   64B7 
+64C0   64C1   64C2   64C3   64C4   64C5   64C6   64C7 
+64D0   64D1   64D2   64D3   64D4   64D5   64D6   64D7 
+64E0   64E1   64E2   64E3   64E4   64E5   64E6   64E7 
+64F0   64F1   64F2   64F3   64F4   64F5   64F6   64F7 
+B[k][n]   = 1536 +   16k + n   →   bits   0x66 k n 
+6600   6601   6602   6603   6604   6605   6606   6607 
+6610   6611   6612   6613   6614   6615   6616   6617 
+6620   6621   6622   6623   6624   6625   6626   6627 
+6630   6631   6632   6633   6634   6635   6636   6637 
+6640   6641   6642   6643   6644   6645   6646   6647 
+6650   6651   6652   6653   6654   6655   6656   6657 
+6660   6661   6662   6663   6664   6665   6666   6667 
+6670   6671   6672   6673   6674   6675   6676   6677 
+fp16 numbers in [1024, 2048) have a fixed exponent (0x64..) 
+and the low 10 bits are the offset   — 
+so the hex digits ARE the coordinates. 
+Lane 5 (g=1, t=1) 
+•   a[0] = 0x6413 6412 
+•   A[1][3] high, A[1][2] low 
+•   a[1] = 0x6493 6492 
+•   A[9][3] high, A[9][2] low 
+•   b = 0x6631 6621 
+•   B[3][1] high, B[2][1] low 
+lane   5   g=1   t=1   |   A:   a0=1042   a1=1043   a2=1170   a3=1171   |   Bt   n:   1569   1585   ...   < -   what   the   host   prints
+
+=== p26 ===
+Example: predict lane 13's three registers 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+0   1   2   3 
+4   5   6   7 
+8   9   10   11 
+12   13   14   15 
+16   17   18   19 
+20   21   22   23 
+24   25   26   27 
+28   29   30   31 
+g=0 
+g=1 
+g=2 
+g=3 
+g=4 
+g=5 
+g=6 
+g=7 
+t=0   t=1   t=2   t=3 
+lane 13 highlighted 
+1   Split the lane 
+g   = 13   >> 2   = ?   t = 13 & 3   = ? 
+2   A, first register 
+row g,   columns 2t and   2t+1   →   a[0] = 0x____ ____ 
+3   A, second register 
+row g + 8, same columns   →   a[1] = 0x____   ____ 
+4   B 
+column   g, rows 2t and   2t+1   →   b = 0x____   ____ 
+Remember: lower index → low half. Write the second tag first when you pack. Check with 
+./tc_singlewarp_v1   —   it prints every lane.
+
+=== p27 ===
+The   singlewarp   kernel, line by line 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+Who am I?   lane   =   threadIdx.x;   g   =   lane   >>   2;   t   =   lane   &   3; 
+A, row g   a[0]   =   pack_half2(*(const   __half2*)&A[(g   )   *   8   +   2*t]);   //   A[g][2t],   A[g][2t+1] 
+A, row g+8   a[1]   =   pack_half2(*(const   __half2*)&A[(g   +   8)   *   8   +   2*t]);   //   A[g+8][2t],   A[g+8][2t+1] 
+B, column g   b   =   pack_half2(*(const   __half2*)&Bt[g   *   8   +   2*t]);   //   B[2t][g],   B[2t+1][g] 
+Instruction   asm("mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32   {%0,%1,%2,%3},   {%4,%5},   {%6},   {%0,%1,%2,%3};" 
+:   "+f"(d[0]),   "+f"(d[1]),   "+f"(d[2]),   "+f"(d[3])   :   "r"(a[0]),   "r"(a[1]),   "r"(b)); 
+Store D   D[(g   )*8   +   2*t]   =   d[0];   D[(g   )*8   +   2*t+1]   =   d[1];   //   same   map   as   A 
+D[(g+8)*8   +   2*t]   =   d[2];   D[(g+8)*8   +   2*t+1]   =   d[3]; 
+Orange rows are the layout slides, written as addresses. The rest is ordinary CUDA.
+
+=== p28 ===
+What the unit does with the slivers 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+A: row 1 → lanes 4 – 7 
+B: col 2 → lanes 8 – 11 
+D[1][2] → lane 5 
+32 lanes hand in 
+4 + 2 values each 
+tensor core: 
+128 dot products of length 8, at once 
+32 lanes get back 
+4 results each 
+Sum over k 
+(reduction dimension) 
+D[m][n] = Σ A[m][k]·B[k][n] for k = 0..7. 
+The k index is the one that disappears 
+—   it is summed away inside the unit. 
+No lane sees a whole row or column. The unit does the cross - lane work; that is why mma is a warp instruction.
+
+=== p29 ===
+D comes back in the same layout as A 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+D (16   ×   8)   —   cell = lane that receives it 
+0   0   1   1   2   2   3   3 
+4   4   5   5   6   6   7   7 
+8   8   9   9   10   10   11   11 
+12   12   13   13   14   14   15   15 
+16   16   17   17   18   18   19   19 
+20   20   21   21   22   22   23   23 
+24   24   25   25   26   26   27   27 
+28   28   29   29   30   30   31   31 
+0   0   1   1   2   2   3   3 
+4   4   5   5   6   6   7   7 
+8   8   9   9   10   10   11   11 
+12   12   13   13   14   14   15   15 
+16   16   17   17   18   18   19   19 
+20   20   21   21   22   22   23   23 
+24   24   25   25   26   26   27   27 
+28   28   29   29   30   30   31   31 
+0 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+11 
+12 
+13 
+14 
+15 
+0   1   2   3   4   5   6   7 
+d[0], d[1] = D[g   ][2t], D[g   ][2t+1] 
+d[2], d[3] = D[g+8][2t], D[g+8][2t+1] 
+Why the same map? 
+•   Output of one multiply can be the A input 
+of the next 
+•   No reshuffling between chained products 
+•   The same convention survives on today's 
+newest GPUs 
+See it:   - DB_IDENTITY=1 
+•   B becomes the identity → D = A 
+•   Lane 5 at breakpoint 2: 
+•   d = { 1042, 1043, 1170, 1171 } 
+•   = A[1][2], A[1][3], A[9][2], A[9][3] 
+•   Same cells as a[0], a[1]   —   now as readable 
+floats
+
+=== p30 ===
+In the debugger: what you will see 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+lane   g   t   a[0]   a[1]   b 
+0   0   0   0x64016400   0x64816480   0x66106600 
+1   0   1   0x64036402   0x64836482   0x66306620 
+4   1   0   0x64116410   0x64916490   0x66116601 
+5   1   1   0x64136412   0x64936492   0x66316621 
+13   3   1   0x64336432   0x64B364B2   0x66336623 
+31   7   3   0x64776476   0x64F764F6   0x66776667 
+what the host prints   —   compare with Locals, lane by lane 
+// Disassembly window, optimized build ( - O2   - lineinfo): 
+HMMA.1688.F32 R4,   R8, R10, R4   // D =   R4..R7   A   = R8..R9   B =   R10 
+// the   hardware   names the   fragment   registers for   you 
+Windows to open 
+•   Lanes   —   pick a lane 
+•   Locals   —   a[], b, d[] (hex display) 
+•   Registers   —   raw R0..Rn 
+•   Disassembly   —   the HMMA line 
+Set Two breakpoints 
+•   1: on the mma call   —   inputs loaded, d = 0 
+•   2: on the first store   —   d holds results 
+•   nvcc   - G   - arch=sm_75 tc_singlewarp_v1.cu
+
+=== p31 ===
+Scaling up, step 1: longer K and more tiles per warp 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+D (64 × 64): one warp's 16 × 8 tile, plus a second beside it 
+The layout never changes. Only the loop around the instruction grows: 
+along K to finish each dot product, across tiles to cover more of D. 
+K = 64: eight steps of 8, accumulated into the same d[] 
+k 0 – 7   k 8 – 15   k 16 – 23   k 24 – 31   k 32 – 39   k 40 – 47   k 48 – 55   k 56 – 63 
+each chunk: load this lane's 4 + 2 values, issue one mma, d += product 
+float   d[4]   =   {0,0,0,0}; 
+for   (int   k   =   0;   k   <   K;   k   +=   8)   {   //   walk   K 
+a[0]   =   load_pair(&A[(g   )*K   +   k   +   2*t]); 
+a[1]   =   load_pair(&A[(g+8)*K   +   k   +   2*t]); 
+b   =   load_pair(&Bt[g*K   +   k   +   2*t]); 
+mma_m16n8k8(d,   a,   b);   //   d   +=   A·B 
+} 
+//   two   D   tiles   per   warp   (16x16):   side   by   side   along   N 
+float   acc[2][4]   =   {}; 
+for   (int   k   =   0;   k   <   K;   k   +=   8)   { 
+//   k   +=   8:   the   mma's   K   load   a   (rows   g,   g+8),   b0   (n   0 - 7),   b1   (n   8 - 15) 
+mma_m16n8k8(acc[0],   a,   b0);   //   cols   0 - 7,   same   a 
+mma_m16n8k8(acc[1],   a,   b1);   //   cols   8 - 15,   same   a 
+} 
+Step 1a: 
+warp processes K > 8 
+Step 1b: 
+warp owns several 
+16x8 output D tiles
+
+=== p32 ===
+Scaling up, step 2: warps share one tile. Shared memory 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+Main memory 
+A, B (slow, far) 
+Shared memory 
+tile of A, tile of B 
+Fragments 
+(ldmatrix) 
+mma.sync 
+×   many 
+copy once per block · read by every warp in the block · the instruction is unchanged 
+warp 0 
+16 × 16 
+warp 1 
+16 × 16 
+warp 2 
+16 × 16 
+warp 3 
+16 × 16 
+4 warps, one 32 × 32 block of D 
+Reuse, counted 
+•   Rows 0 – 15 of A: used by warps 0 and 1 
+•   Rows 16 – 31 of A: warps 2 and 3 
+•   Each A value read from main memory 
+once per block instead of once per warp 
+•   128 × 128 blocks: 8 ×   less traffic per 
+operand 
+Two more acceleration tools 
+•   ldmatrix: one instruction fills a fragment 
+from shared memory 
+•   Double - buffering: start the next tile's 
+copy before computing this one 
+•   kernels v3 – v5
+
+=== p33 ===
+The whole picture: 
+from one TC instruction to a full TC multiply 
+GPU Computing · Meet the Tensor Core · tc_singlewarp_v1.cu 
+D: blocks → warps → 16 × 8 tiles → one instruction per K - 
+step 
+block of D   one group of warps, one tile of shared memory 
+warp tile   a few 16 × 8 (or 16 × 16) pieces, accumulators in registers 
+instruction tile   16 × 8 × 8   —   today's program, looped over K 
+2 M 
+instructions for 1024³ 
+65 
+TFLOP/s a T4 can reach 
+Key Learning Points 
+•   A warp instruction on small fixed tiles 
+•   Each lane holds a fixed sliver: g and t say which 
+•   Results come back in A's layout; everything bigger is loops and reuse 
+Next: kernel progression… 
+v1 hand - loaded · 
+v2 shared memory · 
+v3 ldmatrix · 
+v4 prefetch · 
+v5 approaching production GEMM
+
+=== p34 ===
+P A R T   2 
+Five Tensor - Core   K ernel   Progression 
+From the layout turned into addresses, to a production - level GEMM TC kernel.
+
+=== p35 ===
+Five TC kernels   ---   one new idea each 
+Kernel   The one new idea   Runs on T4? 
+v1   mma.sync, fragments loaded by hand from global   The instruction; which lane holds which element   yes 
+v2   the same loads, from a shared tile shared by 4 warps   Cooperative staging; each element reused by 2 warps   yes 
+v3   ldmatrix replaces the hand loads   One instruction fills a fragment; padding   yes 
+v4   v3 + register double - buffering   Overlap global loads with tensor - core math   yes 
+v5   Production - scale GEMM   yes 
+All five solve D[M][N] = A[M][K] · B[K][N], fp16 inputs, fp32 output, with the same host harness. 
+Nothing is tuned in v1 - v4: 32 × 32 tiles, one 16 × 16 output per warp, results written straight from registers. 
+•   kernel fits on one screen   —   that is the design constraint. 
+V5 introduces production - scale optimizations
+
+=== p36 ===
+Reminder: B is stored with k as the fast index (as   Bt , col - major) 
+B, K = 4 rows   ×   N = 3 cols 
+b00   b01   b02 
+b10   b11   b12 
+b20   b21   b22 
+b30   b31   b32 
+highlighted: b00, b10   —   same n, adjacent k 
+(what one lane's B register holds) 
+row - major: address = k·N + n   (n fast) 
+b00   b01   b02   b10   b11   b12   b20   b21   b22   b30   b31   b32 
+b00 and b10 are N = 3 elements apart → two scattered 16 - bit loads per lane 
+column - major: address = n·K + k   (k fast)   ← what the instruction wants 
+b00   b10   b20   b30   b01   b11   b21   b31   b02   b12   b22   b32 
+b00 and b10 are adjacent → one 32 - bit load. Byte - identical to a row - major N × K array: the code's Bt, indexed Bt[n][k] 
+memory address → 
+Why both operands want k fast 
+•   A lane's A pair: A[g][2t], A[g][2t+1]   —   differ in k 
+•   A lane's B pair: B[2t][g], B[2t+1][g]   —   differ in k 
+•   A is M × K: k - fast = row - major. B is K × N: k - fast = column - major 
+•   That is the whole meaning of '.row.col' 
+What 'Bt' means in the code 
+•   A name for column - major B, declared the C way: half Bt[N][K] 
+•   Bt[n][k] holds B[k][n]. The host fills it directly 
+•   No transpose happens, at any point, on either side 
+•   Same layout as nn.Linear weights [out, in]; cuBLAS calls it the TN GEMM
+
+=== p37 ===
+V1 :   one line at a time: layout to addresses 
+Who am I?   lane   =   threadIdx.x;   g   =   lane   >>   2;   t   =   lane   &   3; 
+Which tile?   bm   =   blockIdx.y   *   16;   bn   =   blockIdx.x   *   8;   //   one   warp   per   16 × 8   tile 
+Accumulator   float   acc[4];   //   D[bm+g][bn+2t],   D[bm+g][bn+2t+1],   D[bm+g+8][…],   D[bm+g+8][…+1] 
+A fragment   a[0]   =   pack_half2(*(__half2*)&A[(bm+g   )*K   +   k   +   2*t]);   //   row   g,   cols   2t,2t+1 
+a[1]   =   pack_half2(*(__half2*)&A[(bm+g+8)*K   +   k   +   2*t]);   //   row   g+8 
+B fragment   b   =   pack_half2(*(__half2*)&Bt[(bn+g)*K   +   k   +   2*t]);   //   B[2t..2t+1][g]   =   Bt[g][2t..2t+1] 
+Instruction   mma_m16n8k8(acc,   a,   b);   //   acc   +=   A_slice   ·   B_slice 
+Write D   D[(bm+g   )*N   +   bn+2t]   =   acc[0];   D[(bm+g   )*N   +   bn+2t+1]   =   acc[1]; 
+D[(bm+g+8)*N   +   bn+2t]   =   acc[2];   D[(bm+g+8)*N   +   bn+2t+1]   =   acc[3]; 
+The green rows are the layout slide, transcribed. Everything else is ordinary CUDA.
+
+=== p38 ===
+V1: mma.sync, fragments loaded by hand from global memory 
+__global__   void   gemm_v1_mma_global(const   half*   A,   const   half*   Bt,   float*   D,   ...)   { 
+const   int   lane   =   threadIdx.x,   g   =   lane   >>   2 ,   t   =   lane   &   3 ;   //   1.   who   am   I 
+const   int   bm   =   blockIdx.y   *   16,   bn   =   blockIdx.x   *   8;   //   2.   my   16x8   tile 
+float   acc[4]   =   {0.f,   0.f,   0.f,   0.f};   //   3.   accumulator 
+for   (int   k   =   0;   k   <   K;   k   +=   8)   {   //   4.   walk   K 
+uint32_t   a[2]; 
+a[0]   =   pack_half2(*(const   __half2*)&A[(bm   +   g   )   *   K   +   k   +   2*t]); 
+a[1]   =   pack_half2(*(const   __half2*)&A[(bm   +   g   +   8)   *   K   +   k   +   2*t]); 
+uint32_t   b   =   pack_half2(*(const   __half2*)& Bt[(bn   +   g)   *   K   +   k   +   2*t] ); 
+mma_m16n8k8(acc,   a,   b);   //   5.   the   instruction 
+} 
+float*   d0   =   &D[(bm   +   g   )   *   N   +   bn   +   2*t];   //   6.   C/D   layout   ==   A   layout 
+float*   d1   =   &D[(bm   +   g   +   8)   *   N   +   bn   +   2*t]; 
+d0[0]   =   acc[0];   d0[1]   =   acc[1]; 
+d1[0]   =   acc[2];   d1[1]   =   acc[3]; 
+} 
+//   launch:   grid(N/8,   M/16),   block(32) 
+Per K - step of 8, per lane 
+•   3   ×   32 - bit loads (2 A, 1 B) 
+•   1 mma.sync   —   1024 MACs per warp 
+•   No reuse: deliberately 
+Tests: Break it on purpose 
+•   Drop the   +8   in   a[1] 's row → rows 8 – 15 copy rows 0 – 7: FAIL, half the elements, first at (8, 0) 
+•   Store   acc[0]   into column 2t+1 as well → odd columns wrong: FAIL, half, first at (0, 1) 
+•   Pack A's pair with k+2t+1 first → everything wrong; do the same to B → passes again (consistency, not order)
+
+=== p39 ===
+Don't take the diagram's word for it:   -- probe 
+$   ./tc_intro_v4   -- probe 
+lane   0   g=0   t=0   |   a[0]=0x64016400   A[0][0],A[0][1]   a[1]=0x64816480   A[8][0],A[8][1] 
+|   b0   =0x66106600   B[0][0],B[1][0]   b1   =0x66186608   B[0][8],B[1][8] 
+lane   5   g=1   t=1   |   a[0]= 0x64136412   A[1][2],A[1][3]   a[1]=0x64936492   A[9][2],A[9][3] 
+|   b0   = 0x66316621   B[2][1],B[3][1]   b1   =0x66396629   B[2][9],B[3][9] 
+lane   31   g=7   t=3   |   a[0]=0x64776476   A[7][6],A[7][7]   a[1]=0x64F764F6   A[15][6],A[15][7] 
+|   b0   =0x66776667   B[6][7],B[7][7]   b1   =0x667F666F   B[6][15],B[7][15] 
+the probe, in full   —   tag the tiles, ldmatrix them, print the registers 
+sA[r][c]   =   __float2half(1024   +   16*r   +   c);   //   A[m][k]   - >   bits   0x64   M   K 
+sB[r][c]   =   __float2half(1536   +   16*c   +   r);   //   B[k][n]   as   Bt[n][k]   - >   bits   0x66   K   N 
+ldmatrix_x2(ra,   &sA[lane   &   15][0]);   ldmatrix_x2(rb,   &sB[lane   &   15][0]); 
+printf("a[0]=0x%08X   ...",   ra[0],   ...);   //   decode:   hex   digits   3   and   4 
+In Nsight: Lanes window → pick lane 5; Locals window → Hexadecimal Display; the words in ra[0], ra[1], rb[0], 
+rb[1] are the ones printed above. Switch lanes and watch the row digit follow g and the k digit follow t. 
+Read lane 5 
+•   a[0] = 0x6413 6412: A[1][3] high, A[1][2] low 
+•   g = 1 → row 1; t = 1 → columns 2, 3 
+•   b0 = 0x6631 6621: B[3][1] high, B[2][1] low 
+•   n = g = 1; k = 2t, 2t+1   —   lower k in the low 
+bits 
+Why hex tags 
+•   fp16 values in [1024, 2048): the last two hex 
+digits ARE the coordinates 
+•   Same convention as tc_singlewarp_v1.cu and 
+Nsight's Locals window (hex display) 
+•   Exercise: predict lane 13 (g = 3, t = 1) before 
+you run it
+
+=== p40 ===
+V 2: stage a tile once, use it four times 
+warp 0 
+16 × 16 
+warp 1 
+16 × 16 
+warp 2 
+16 × 16 
+warp 3 
+16 × 16 
+block tile of D: 32 × 32 outputs, 
+4   warps in 2 × 2 
+sA 
+32 rows   ×   32 k 
+sB 
+32 n - rows   ×   32 k 
+shared memory 
+rows 0 – 15 → warps 0, 1 
+rows 16 – 31 → warps 2, 3 
+n 0 – 15 → warps 0, 2 
+n 16 – 31 → warps 1, 3 
+// 32 rows x   4 chunks of   16 B 
+// = 128 chunks   =   1 per thread 
+ld_row   = tid   / 4;   // 0..31 
+ld_col   = (tid %   4)   * 8;   // 0,8,16,24 
+Traffic, M = N = K = 1024 
+•   v1: A read N/8 = 128 × , Bt read M/16 = 64 × 
+•   v2: A read N/32 = 32 × , Bt read M/32 = 32 × 
+•   4 ×   less for A, 2 ×   less for Bt   —   from a 32 × 32 tile 
+•   128 × 128 tiles: 8 ×   and 8 ×
+
+=== p41 ===
+V 2: vectorized loads, with shared - memory tiles 
+GPU Computing · Tensor Cores, Gently · tc_intro_v2.cu   17 
+constexpr   int   BM=32,   BN=32,   BK=32,   PAD=8,   LDS=BK+PAD;   //   row   stride   40   halves   =   80   B 
+__shared__   __align__(16)   half   sA[BM][LDS],   sB[BN][LDS]; 
+const   int   warp_m   =   warp   >>   1,   warp_n   =   warp   &   1;   //   2x2   warps,   16x16   each 
+const   int   ld_row   =   tid   /   4,   ld_col   =   (tid   %   4)   *   8; 
+float   acc[2][4]   =   {};   //   two   n8   tiles 
+for   (int   k0   =   0;   k0   <   K;   k0   +=   BK)   { 
+*(uint4*)&sA[ld_row][ld_col]   =   *(const   uint4*)&A   [(bm+ld_row)*K   +   k0   +   ld_col]; 
+*(uint4*)&sB[ld_row][ld_col]   =   *(const   uint4*)&Bt[(bn+ld_row)*K   +   k0   +   ld_col]; 
+__syncthreads(); 
+for   (int   kk   =   0;   kk   <   BK;   kk   +=   8)   { 
+uint32_t   a[2],   b[2];   //   v1's   loads,   aimed   at   shared 
+a[0]   =   pack_half2(*(const   __half2*)& sA [warp_m*16   +   g   ][kk   +   2*t]); 
+a[1]   =   pack_half2(*(const   __half2*)& sA [warp_m*16   +   g   +   8][kk   +   2*t]); 
+b[0]   =   pack_half2(*(const   __half2*)& sB [warp_n*16   +   g   ][kk   +   2*t]);   //   n - tile   0 
+b[1]   =   pack_half2(*(const   __half2*)& sB [warp_n*16   +   g   +   8][kk   +   2*t]);   //   n - tile   1 
+mma_m16n8k8(acc[0],   a,   b[0]);   mma_m16n8k8(acc[1],   a,   b[1]); 
+} 
+__syncthreads(); 
+} 
+store_tile_16x16(acc,   D,   N,   bm   +   warp_m*16,   bn   +   warp_n*16,   lane);   //   C - layout   scatter 
+Changed from v1 
+•   4 warps per block, 32 × 32 tile 
+•   Cooperative global → shared copy 
+•   Two n8 tiles per warp: acc[2][4] 
+•   Two __syncthreads per K - step 
+Unchanged 
+•   The fragment addressing 
+•   The instruction 
+•   The scatter
+
+=== p42 ===
+Why the rows are 40 halves wide, part 1: v2's 32 - bit loads 
+GPU Computing · Tensor Cores, Gently · tc_intro_v2.cu 
+bank of the 4 - byte word read by lane (g, t=0)   —   bank = (row_bytes·g / 4) mod 32; lanes t = 1..3 take the next three banks 
+64 B rows (no pad): bank = 16g mod 32 
+g=0   →   0 – 3   g=1   →   16 – 19   g=2   →   0 – 3   g=3   →   16 – 19   g=4   →   0 – 3   g=5   →   16 – 19   g=6   →   0 – 3   g=7   →   16 – 19   two values → 4 - way 
+80 B rows (PAD = 8): bank = 20g mod 32 
+g=0   →   0 – 3   g=1   →   20 – 23   g=2   →   8 – 11   g=3   →   28 – 31   g=4   →   16 – 19   g=5   →   4 – 7   g=6   →   24 – 27   g=7   →   12 – 15   32 distinct → 1 wavefront 
+The rule for 4 - byte loads 
+•   32 lanes must hit 32 distinct banks for a single wavefront 
+•   Row stride 64 B = 16 banks → rows g and g+2 alias 
+•   Row stride 80 B = 20 banks → 20g mod 32 cycles through 8 offsets 
+Measure it 
+•   ncu: l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum 
+•   Set PAD = 0, rebuild, rerun v2: the count jumps ~4 × 
+•   Part 2 of this story (ldmatrix) comes with v3
+
+=== p43 ===
+ldmatrix : 
+Extracted from 
+NVIDIA PTX ISA 
+// EXAMPLES: 
+// Load two 8x8 matrices in column - major format 
+.reg .b64   addr ; 
+.reg .b32 d<2>; 
+ldmatrix.sync.aligned.m8n8.x2.trans.shared.b16 {d0, d1}, [ addr ]; 
+// Load four 8x8 matrices 
+.reg .b64   addr ; 
+.reg .b32 d<4>; 
+ldmatrix.sync.aligned.m8n8.x4.b16 {d0, d1, d2, d3}, [ addr ];
+
+=== p44 ===
+ldmatrix: one instruction fills a fragment from shared memory 
+GPU Computing · Tensor Cores, Gently · tc_intro_v2.cu   19 
+tile 0 → r[0] 
+lanes 0 – 7 give rows 
+tile 1 → r[1] 
+lanes 8 – 15 give rows 
+16 rows   ×   8 halves 
+(16 - byte rows) 
+every lane: 
+(lane/4, 2(lane%4)+{0,1}) 
+from each tile 
+//   A:   lanes   0 - 15   - >   rows   warp_m*16   +   0..15,   column   kk 
+ldmatrix_x2(ra,   &sA[warp_m*16   +   (lane   &   15) ][kk]);   //   ra[0]   rows   0 - 7,   ra[1]   rows   8 - 15 
+//   B:   lanes   0 - 7   - >   n   0..7   (tile   0),   lanes   8 - 15   - >   n   8..15   (tile   1) 
+ldmatrix_x2(rb,   &sB[warp_n*16   +   (lane   &   15) ][kk]);   //   rb[0]   n   0 - 7,   rb[1]   n   8 - 15 
+mma_m16n8k8(acc[0],   ra,   rb[0]);   mma_m16n8k8(acc[1],   ra,   rb[1]); 
+The contract (.x2) 
+•   Unit: 8 × 8 tile of 16 - bit values 
+•   Lanes 8j..8j+7 supply the row addresses of tile j 
+•   Each address: 8 contiguous halves, 16 B aligned 
+•   Lanes 16 – 31: address ignored, must still be valid 
+v2 → v3, per lane per k - step 
+•   4   ×   LDS.32 → 2   ×   LDSM.x2 
+•   4 address computations → 2 
+•   Same fragments, bit for bit 
+•   Needs .trans only if K is not contiguous
+
+=== p45 ===
+V 3   —   ldmatrix replaces the hand loads 
+__shared__   __align__(16)   half   sA[BM][LDS],   sB[BN][LDS];   //   LDS   =   40,   padded 
+float   acc[2][4]   =   {}; 
+for   (int   k0   =   0;   k0   <   K;   k0   +=   BK)   { 
+*(uint4*)&sA[ld_row][ld_col]   =   *(const   uint4*)&A   [(bm+ld_row)*K   +   k0   +   ld_col]; 
+*(uint4*)&sB[ld_row][ld_col]   =   *(const   uint4*)&Bt[(bn+ld_row)*K   +   k0   +   ld_col]; 
+__syncthreads(); 
+for   (int   kk   =   0;   kk   <   BK;   kk   +=   8)   { 
+uint32_t   ra[2],   rb[2]; 
+ldmatrix_x2(ra,   &sA[warp_m*16   +   (lane   &   15)][kk]);   //   was:   two   half2   loads 
+ldmatrix_x2(rb,   &sB[warp_n*16   +   (lane   &   15)][kk]);   //   was:   two   half2   loads 
+mma_m16n8k8(acc[0],   ra,   rb[0]);   //   columns   0 - 7 
+mma_m16n8k8(acc[1],   ra,   rb[1]);   //   columns   8 - 15 
+} 
+__syncthreads(); 
+} 
+store_tile_16x16(acc,   D,   N,   bm   +   warp_m*16,   bn   +   warp_n*16,   lane); 
+Per K - step of 32 (warp) 
+•   8 ldmatrix.x2 (was 16 LDS.32) 
+•   8 mma.sync.m16n8k8 
+•   8 fp32 accumulators per lane 
+Measure the diff 
+•   ncu: inst_executed_op_shared_ld ↓ 
+•   ncu: inst_executed_op_ldsm ↑ 
+•   cuobjdump   - sass: LDS → LDSM
+
+=== p46 ===
+Why the rows are 40 halves wide, part 2: ldmatrix phases 
+GPU Computing · Tensor Cores, Gently · tc_intro_v2.cu 
+16 - byte bank group hit by row r's first chunk   —   group =   ⌊ row_bytes · r / 16 ⌋   mod 8 
+64 B rows (no pad): group = 4r mod 8 
+row   0   →   0   row   1   →   4   row   2   →   0   row   3   →   4   row   4   →   0   row   5   →   4   row   6   →   0   row   7   →   4   only 0 and 4 → 4 - way 
+80 B rows (PAD = 8): group = 5r mod 8 
+row   0   →   0   row   1   →   5   row   2   →   2   row   3   →   7   row   4   →   4   row   5   →   1   row   6   →   6   row   7   →   3   8 distinct → 1 phase 
+The rule for ldmatrix 
+•   Per 8 - lane phase:   ⌊ addr/16 ⌋   mod 8 must be a permutation of 0..7 
+•   Any row stride that is a multiple of 128 B fails completely (8 - way) 
+•   64 B fails 4 - way, 80 B passes   —   same PAD = 8 that fixed v2 
+Later 
+•   XOR swizzle: atom ^= (row % 8)   —   zero padding, same effect 
+•   Hopper's TMA writes that swizzle in hardware 
+•   The concept is identical: 8 rows → 8 bank groups
+
+=== p47 ===
+The remaining problem in v3: the warp waits for DRAM 
+GPU Computing · Tensor Cores, Gently · tc_intro_v2.cu 
+load tile k   wait (DRAM)   store + sync   compute k   sync   load tile k+1   wait 
+v3 timeline for one warp   —   time →   tensor cores busy only in the green segments 
+~30% 
+of the step is tensor - core work (illustrative) 
+Why nothing overlaps 
+The warp that computes is the warp that loads. A global load is non - blocking when issued, but v3 
+uses its result immediately (the store to shared), so it stalls at once. Then it computes with nothing in 
+flight. 
+The Turing answer (v4): issue the next load, then compute, then use the loaded registers (Register double - buffering) 
+Cost: 8 registers per thread to hold the next tile. Ampere adds cp.async so the copy engine does this for you (v5).
+
+=== p48 ===
+What the numbers should look like on a T4 (fill in yours) 
+GPU Computing · Tensor Cores, Gently · tc_intro_v2.cu 
+Kernel   Expect   ms (T4)   ms (sm_89) 
+v1   mma.sync, global   slowest; memory - bound   1.85 
+v2   + shared tile   several   ×   faster than v1   0.63 
+v3   + ldmatrix   faster than v2; fewer LDS   0.53 
+$   ./tc_intro_v2   -- size   1024   -- iters   20 
+ver   kernel   verify 
+v1   mma.sync,   hand - loaded   from   global   PASS   max|err|=3.1e - 04   ___   ms   ___   TFLOP/s 
+v2   mma.sync,   hand - loaded   from   shared   PASS   ... 
+... 
+Why so far from 65 TFLOP/s? 
+•   32 × 32 tiles: each operand element is 
+reused only 2 × 
+•   One 16 × 16 output per warp: 8 
+accumulators per lane 
+•   Results stored straight from registers, 4 
+B at a time 
+•   No occupancy tuning 
+•   A real kernel: 128 × 128 tiles, 64+ 
+accumulators, swizzled SMEM   —   same 
+instructions
+
+=== p49 ===
+V5: tiled T4 tensor - core GEMM 
+Scaling up to production 
+From the 32 × 32 teaching kernels to a 128 × 128 tile, 
+measured and profiled on the AWS T4   — 
+then revised using profile results to guide further optimizations 
+Kernel 1 = gemm_turing   ·   Kernel 1 revised = gemm_turing2 
+·   tc_gemm_v4.cu 
+GPU Computing · L9 Tensor Cores · Kernel 1 on the T4 · tc_gemm_v4.cu
+
+=== p50 ===
+V5: Kernel 1 (gemm_turing): the design 
+GPU Computing · L9 Tensor Cores · Kernel 1 on the T4 · tc_gemm_v4.cu 
+warp 0 
+64 × 32 
+warp 1 
+64 × 32 
+warp 2 
+64 × 32 
+warp 3 
+64 × 32 
+warp 4 
+64 × 32 
+warp 5 
+64 × 32 
+warp 6 
+64 × 32 
+warp 7 
+64 × 32 
+block tile 128 × 128: 8 warps, 2   ×   4 
+one K - tile (BK = 32), per block 
+store regs→SMEM   sync   issue next LDGs   4   ×   (3 ldmatrix.x4 + 16 mma)   sync 
+the LDGs for tile k+1 are in flight during the MMAs of tile k; two barriers per K - tile 
+Parameter   gemm_turing 
+Block tile / BK   128   ×   128 / 32 
+Warps, warp tile   8 (2   ×   4), 64   ×   32 
+Accumulators   acc[4][4][4] = 64 fp32 / lane 
+SMEM layout   80 B padded rows, 20 KB 
+Staging   LDG → regs → STS, next tile prefetched 
+Fragment loads / k8   3   ×   ldmatrix.x4 
+MMAs / warp / k8   16   ×   m16n8k8 
+Registers, blocks/SM   128, 2 (ptxas: 0 spills) 
+Grid order   groups of 8 M - tiles (tile_coords) 
+Intensity at the block level: (128·128·32·2) FLOP per (128+128)·32·2 B = 64 FLOP/B, against a T4 ridge of 203. 
+The tile relies on L2 reuse across blocks   —   which is what the grid order is for.
+
+=== p51 ===
+V5: Kernel 1 (gemm_turing): the   mainloop   (condensed) 
+GPU Computing · L9 Tensor Cores · Kernel 1 on the T4 · tc_gemm_v4.cu 
+__shared__   __align__(16)   half   sA[BM*LDS],   sB[BN*LDS];   //   LDS   =   40   halves   =   80   B   rows 
+float   acc[4][4][4]   =   {};   uint4   pa[2],   pb[2];   //   64   acc;   prefetch   regs 
+load_regs (0);   //   tile   0   - >   registers 
+for   (int   kt   =   0;   kt   <   KT;   ++kt)   { 
+store_smem();   //   registers   - >   sA,   sB 
+__syncthreads(); 
+if   (kt   +   1   <   KT)   load_regs(kt   +   1);   //   LDGs   in   flight   during   MMAs 
+for   (int   kk   =   0;   kk   <   BK;   kk   +=   8)   { 
+for   (int   p   =   0;   p   <   2;   ++p)   {   //   A:   two   m16   tiles   per   x4 
+ldmatrix_x4 (r,   &sA[(warp_m*64   +   p*32   +   lane)*LDS   +   kk]); 
+ra[2p]   =   {r[0],   r[1]};   ra[2p+1]   =   {r[2],   r[3]}; 
+} 
+ldmatrix_x4 (rb,   &sB[(warp_n*32   +   lane)*LDS   +   kk]);   //   B:   four   n8   tiles   per   x4 
+for   (mi   <   4)   for   (nj   <   4)   mma_m16n8k8 (acc[mi][nj],   ra[mi],   rb[nj]); 
+} 
+__syncthreads();   //   before   the   next   store_smem 
+} 
+epilogue_mma <4,4>(acc,   C,   D,   N,   bm   +   warp_m*64,   bn   +   warp_n*32,   lane,   alpha,   beta); 
+ldmatrix.x4 mappings 
+•   A: row = warp_m·64 + p·32 + lane → regs 
+{0,1} = tile 2p, {2,3} = tile 2p+1 
+•   B: row = warp_n·32 + lane → reg j = n - tile 
+j 
+Verified 
+•   -- int on the T4: 0 mismatches of 
+1,048,576 
+•   Both mappings and the padding checked 
+by simulation first 
+•   This is the kernel the next slides measure
+
+=== p52 ===
+Padding to 80 bytes: what it fixes, and what it doesn't 
+16 - byte bank group of each row's first chunk   —   group =   ⌊ row_bytes · r / 16 ⌋   mod 8 
+ldmatrix phase, 64 B rows (no pad): 4r mod 8 
+row   0   →   0   row   1   →   4   row   2   →   0   row   3   →   4   row   4   →   0   row   5   →   4   row   6   →   0   row   7   →   4   two values: 4 - way 
+ldmatrix phase, 80 B rows (PAD = 8): 5r mod 8 
+row   0   →   0   row   1   →   5   row   2   →   2   row   3   →   7   row   4   →   4   row   5   →   1   row   6   →   6   row   7   →   3   8 distinct: conflict - free 
+STS.128 quarter - warp on 80 B rows: 2 rows   ×   4 chunks = 80r + {0,16,32,48}, 80(r+1) + {…} 
+lane   0   →   0   lane   1   →   1   lane   2   →   2   lane   3   →   3   lane   4   →   5   lane   5   →   6   lane   6   →   7   lane   7   →   0   lanes 0 and 7 collide: 2 - way 
+Measured (ncu, 4096 × 4096 × 2048) 
+shared load conflicts: 0   ·   shared store conflicts: 8,654,101   —   four extra 
+wavefronts per store instruction, exactly the 2 - way pattern above 
+The rule 
+Check every access pattern that touches the layout   —   here the 16 - byte stores 
+and the 16 - byte ldmatrix rows   —   not just the one you were worried about.
+
+=== p53 ===
+Measuring V5: Kernel 1: raster groups and L2 cache 
+natural order: 80 blocks = 2.5 rows of 32   grouped (8 M - tiles): 8   ×   10 blocks 
+orange = blocks resident at the same time, on a 32   ×   32 tile grid (first 12 rows and columns shown) 
+//   tile_coords():   walk   the   grid   in   groups   of   8   M - tiles 
+group   =   linear   /   (8   *   tiles_n);   first_m   =   group   *   8; 
+rows   =   min(8,   tiles_m   -   first_m);   in   =   linear   %   (8   *   tiles_n); 
+tile_m   =   first_m   +   in   %   rows;   tile_n   =   in   /   rows; 
+4096   ×   4096   ×   2048   ms   TFLOP/s 
+v1 natural grid order   4.69   14.6 
+v3 grouped raster   3.57   19.2 
+clock during the v3 run   1290 MHz   36.5% of 53 
+64 
+FLOP/B at the block level 
+203 
+FLOP/B: T4 ridge (65 T / 320 G) 
+Why the small case was faster 
+A + B at 1024³ = 4 MB = the whole L2. The 128 × 128 tile only works when L2 
+supplies most of its bytes.
+
+=== p54 ===
+The profile: where V5: Kernel 1's time goes 
+GPU Computing · L9 Tensor Cores · Kernel 1 on the T4 · tc_gemm_v4.cu 
+warp stall reasons, % of warp - cycles (smsp__warp_issue_stalled_*) 
+mio_throttle   41.7% 
+barrier   17.6% 
+math_pipe_throttle   10.9% 
+long_scoreboard   4.3% 
+Metric   Value   Reading 
+tensor pipe active   44.7%   ≈ the clock - adjusted efficiency 
+DRAM throughput   66%   busy, not the wall   —   yet 
+L2 sector hit rate   81.6%   the raster is working 
+registers / spills / blocks per SM   128 / 0 / 2   occupancy as designed 
+shared bank conflicts, loads / stores   0 / 8.65 M   padding fixed one pattern of two 
+The diagnosis 
+•   Not latency - bound: the prefetch hides DRAM (4%) 
+•   Not bandwidth - bound: DRAM at 66% 
+•   Bound on the shared - memory instruction queue: 3 
+ldmatrix.x4 + 4 conflicted STS.128 per 16 MMAs 
+Three changes to further improve: 
+•   Stores that don't conflict → a swizzle, not 
+padding 
+•   Fewer barriers → a second shared - memory 
+stage 
+•   Fewer ldmatrix per MMA → bigger warp tiles
+
+=== p55 ===
+The final project GEMMs, as the V5 kernel sees them 
+GPU Computing · L9 Tensor Cores · adapting the GEMM to the ResNet - 18 project   1 
+Shape class   M (B=64)   N   K   Tails: M / N / K   AI fp16   Bound 
+stem 7 × 7 s2   802,816   64   147   —   / 64 / 19   45   memory 
+stage 1 3 × 3   200,704   64   576   —   / 64 /   —   58   memory 
+stage 2 3 × 3   50,176   128   576 · 1152   —   /   —   /   —   105 – 115   memory 
+stage 3 3 × 3   12,544   256   1152 · 2304   —   /   —   /   —   206 – 226   ridge 
+stage 4 3 × 3   3,136   512   2304 · 4608   64 /   —   /   —   370 – 402   compute 
+downsample 1 × 1   50,176 … 3,136   128 … 512   64 … 256   64 /   —   /   —   43 – 162   memory 
+fc   64   1000   512   64 / 104 /   —   54   memory 
+AI = FLOP per byte with fp16 operands and fp16 output; T4 tensor - core ridge = 65 T / 320 G = 203 FLOP/B. Tails are for 128 × 128 × 32 
+tiles. 
+What the tails force 
+•   Predication on M and N: zero - fill in 
+the staging, guard every store 
+•   K padded to a multiple of 32 by the 
+im2col writer (147 → 160) 
+•   A 128 × 64 tile for the N = 64 layers 
+Leveraging Tensor Cores 
+--   AI implications 
+•   Stem and stage 1: the GEMM is a 
+bandwidth kernel; fp16 wins 2 × , not 8 × 
+•   Stages 3 – 4: where the tensor cores 
+actually earn their keep 
+Turing kernel in tc_gemm_v4.cu needs M % 128 == 0, N % 128 == 0 and K % 32 == 0 
+(BK = 32; the shared harness asserts K % 64). 
+Only stages 2 and 3 at batch 64 satisfy all three. 
+The mainloop is right; the guards around it have to be written.
+
+=== p56 ===
+Final project : use im2row layout convention
+
+=== p57 ===
+Where tensor cores pay off on a T4 with explicit im2row 
+GPU Computing · L9 Tensor Cores · adapting the GEMM to the ResNet - 18 project 
+0 
+20 
+40 
+65 
+stem   L1   L2.0   L2 ds   L2   L3.0   L3 ds   L3   L4.0   L4 ds   L4   fc 
+ceiling TFLOP/s 
+fp32 SGEMM ceiling 
+fp16 tensor - core ceiling 
+pale orange = bandwidth - bound below 65 T 
+2 × 
+stem, stage 1, fc 
+4 × 
+stage 2 
+8 × 
+stages 3 and 4 
+3.9 × 
+all 20 convs, fp16 vs fp32 ceilings 
+im2row here = the explicit patch matrix (the project's "im2col" tier); the traffic and ceilings are the same for either layou t. 
+Ceilings use the 1590 MHz boost peak. Under sustained load the T4 holds less (see the clock slide in the Kernel 1 block); the   ra tios between layers are unchanged.
+
+=== p58 ===
+Final Project: What must be fp16 (for tensor cores) 
+The supplied fp16 weight file is a convenience, not a requirement. 
+A team can load the fp32 weights and convert once at startup   — 
+__float2half   rounds to nearest - even, same rounding the fp16 file was presumably produced with, so the two routes should give identical bits.
+
+=== p59 ===
+Six requirements for the project GEMM tensor - core kernel 
+GPU Computing · L9 Tensor Cores · adapting the GEMM to the ResNet - 18 project 
+1   Any M and N the project produces 
+M = 49·B … 12544·B, N   ∈   {64, 128, 256, 512, 1000}. 
+No shape divides 128 in general. 
+proof: exact - mode test on a shape with both tails, e.g. 1568   ×   1000 
+2   A K - padding contract with im2row 
+K_pad is a multiple of 32; who writes the zeros, and where the weights get 
+theirs, is a decision to make once. 
+proof: exact - mode test on the stem shape, K = 147 
+3   The project's epilogue, fused 
+out = relu?( acc + bias[n] + residual?[m][n] ), written as fp16 NHWC. 
+Note D[m][n] row - major is already NHWC. 
+proof: each switch alone vs the CPU reference, then all together 
+4   No half - empty tiles for N = 64 
+The stem and stage 1 waste half of every 128 - wide tile. 
+A second tile shape, chosen per layer from the manifest. 
+proof: timing of stage 1 with and without the variant 
+5   Enough blocks to fill 40 SMs 
+Stage 4 at batch 32 is 52 blocks: one ragged wave. 
+Batch, split - K, or a smaller tile   —   pick with the waves table. 
+proof: waves ≥ 2 on every layer at your batch size 
+6   A source that passes the scan 
+No vendor - library names anywhere, comments included. 
+proof: run the scan before every submission 
+Orange = correctness on the project shapes. Olive = performance. Red = the grader. The mainloop of gemm_turing2 is not on thi s l ist.
+
+=== p60 ===
+The im2row kernel is a contract with the GEMM 
+GPU Computing · L9 Tensor Cores · adapting the GEMM to the ResNet - 18 project 
+input NHWC 
+(fp16, previous layer)   your im2row kernel   A [M][K_pad] fp16 
+K contiguous 
+your GEMM 
+→ out NHWC fp16 
+weights [C_out][kh][kw][C_in] are already the K - contiguous B operand ( Bt )   —   if K is ordered (kh, kw, c) 
+The interface contract 
+•   Row m of A   output pixel (b, y, x), in the order the GEMM's D rows are 
+NHWC 
+•   Column k of A   (kh, kw, c), c fastest; K = kh·kw·C_in, K_pad =   ⌈ K/32 ⌉ ·32 
+•   A[m][k] = input value at (y·stride − pad + kh, x·stride − pad + kw, c), 
+•   or 0 if outside the image or k ≥ K 
+•   Every 16 - byte chunk of a row is aligned and whole 
+•   (C_in % 8 == 0   —   except the stem) 
+•   A is fp16, written once per layer, read once by the GEMM 
+Questions to answer first 
+•   Which thread writes which chunk, so writes are coalesced on both sides? 
+•   Stem: C_in = 3 breaks the 8 - element chunk   —   scalar path, or repack the 
+input? 
+•   Stem: where does (x − mean)/std happen   —   before, or inside the im2row 
+read? 
+•   1 × 1 stride - 2 downsample: is a general im2row even needed? 
+The cost line 
+2·M·K_pad bytes written, then read. 
+Stem + stage 1 at batch 64: ≈ 490 MB ≈ 3 ms   —   more than their GEMMs. 
+Budget your effort accordingly.
+
+=== p61 ===
+Testing and Verification 
+GPU Computing · L9 Tensor Cores · adapting the GEMM to the ResNet - 18 project   5 
+1   Exact arithmetic 
+Integer inputs in {−2..2}, zero tolerance. 'Close' means wrong. 
+2   One feature per test 
+Isolate each tail, the K pad, each epilogue switch, the tile variant. 
+3   Reference before speed 
+No timing until the exact test passes on every shape in the matrix. 
+4   Profile before optimizing 
+Stall reasons, DRAM %, L2 hit rate, bank conflicts   —   then decide. 
+Test shape (M   ×   N   ×   K)   Isolates   Pass = 
+128   ×   128   ×   32   nothing   —   the baseline   exact 
+1568   ×   128   ×   64   M tail (49·32)   exact 
+128   ×   1000   ×   512   N tail (fc)   exact 
+128   ×   64   ×   160   K pad (stem), 128 × 64 tile   exact 
+256   ×   256   ×   64, each epilogue switch   bias / residual / ReLU / fp16 out   exact per switch 
+full stage 4 at your batch   split - K or tile choice   exact, then ≥ 2 
+waves 
+whole network, 3,925 images   everything   check.py gates 
+Integer inputs stay exact as long as every partial sum is below 2²⁴. 
+With values in {−2..2} and the project's largest K of 4608, the worst case is 4·4608 ≈ 18,000   —   far inside. 
+A test the mainloop already passed is not a test of your change; 
+add the shape that exercises what you changed.
+
+=== p62 ===
+NVIDIA Compute Sanitizer : a key verification/debug tool 
+https://docs.nvidia.com/compute - sanitizer/index.html 
+Pre - installed with CUDA Toolkit 
+•   C: \ Program Files \ NVIDIA GPU Computing Toolkit \ CUDA \ v13.4 \ bin \ compute - sanitizer.exe 
+Tool   Detects   Project Bugs it Exposes 
+memcheck   (default)   out - of - bounds and misaligned global/shared/local 
+accesses; API errors; leaks with   -- leak - check   full 
+missing M -   or N - tail predication in   load_regs   (OOB read 
+of A or   Bt ); missing store predicate (OOB write of D, OOB 
+read of the residual C); misaligned 16 - byte loads when 
+K_pad   or a row pointer isn't 16 - byte aligned; im2row 
+writing past the end of A 
+initcheck   reads of device memory that was allocated but 
+never written 
+K - pad columns never zeroed; halo regions the im2row 
+kernel skipped; a residual read before that layer's output 
+was produced; a weight buffer repacked to   K_pad 
+without clearing the tail 
+racecheck   shared - memory data hazards between threads not 
+ordered by a barrier 
+a dropped or misplaced   __ syncthreads   in the staging 
+loop; writing the other stage of a two - stage pipeline 
+before its readers are done; an SMEM - staged epilogue 
+reusing the buffer too early 
+synccheck   invalid barrier use (divergent   __ syncthreads ), 
+warp - sync misuse 
+an early   return   for out - of - range threads placed   before 
+a barrier 
+compute - sanitizer   -- tool   memcheck   -- padding 64   -- error - exitcode   1   gemm_resnet.exe   -- int   -- M 1568   -- N 128   -- K 64   # M tail: 1568 = 12·128 + 32 
+compute - sanitizer   -- tool   memcheck   -- padding 64   -- error - exitcode   1   gemm_resnet.exe   -- int   -- M 128   -- N 1000   -- K 512   # N tail: the FC 
+compute - sanitizer   -- tool   memcheck   -- padding 64   -- error - exitcode   1   gemm_resnet.exe   -- int   -- M 128   -- N 64   -- K 160   # stem:   K_pad , 128 × 64 tile 
+3 Project Shapes to check: 
+Then run the same three under   – tool   initcheck   (to prove the padding contract)
+
+=== p63 ===
+Batch size, waves, and the 70 W card 
+GPU Computing · L9 Tensor Cores · adapting the GEMM to the ResNet - 18 project   6 
+Stage 4 at batch   M   CTAs (128 × 128)   waves / 40 SMs 
+16   784   28   0.7 
+32   1,568   52   1.3 
+64   3,136   100   2.5 
+32 + split - K   × 2   1,568   104   2.6 
+waves count 2 blocks per SM; a fractional last wave idles most of the GPU 
+Kernel 1 revised (gemm_turing2) on the T4 
+•   SMEM: 2 stages   ×   16 KB = 32 KB static (limit 64 KB / block) 
+•   Registers: 128 acc + 32 prefetch + fragments = 214 / thread (ptxas, 0 
+spills) 
+•   → 2 blocks per SM, 8 warps resident: enough for the tensor pipe 
+(profiled) 
+•   ldmatrix and m16n8k8 need sm_75; a Xavier (sm_72) has neither 
+The clock is part of the result (measured) 
+•   Back to back: Kernel 1 at 1335 MHz, Kernel 1 revised at 810   —   same wall 
+time, 1.67 ×   the work per cycle 
+•   60 ms benchmarks barely touch the 70 W cap (19 ms total); a seconds - long 
+ResNet run lives on it 
+•   Read the achieved SM clock the leaderboard logs before comparing runs 
+Build and test discipline 
+•   Profile and score on   - arch=sm_75; 
+•   Other GPUs can hide a Turing bug   —   test on the T4 early 
+•   Both kernels pass   -- int on the T4; 
+•   re - verify every project change the same way, tails included 
+•   H2D is inside the timed region: batch large enough to amortize it

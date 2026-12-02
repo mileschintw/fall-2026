@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-02T10:13:28-08:00",
+  "task": "上課筆記",
+  "status": "new",
+  "summary": "GPU 12/01 L9 筆記：Tensor Cores（mma m16n8k8、ldmatrix、v1–v5 GEMM、im2row 專題）",
+  "output": "gpu/lectures/2026-12-01/notes.md"
+ },
+ {
   "at": "2026-12-02T08:09:20-08:00",
   "task": "截止提醒",
   "status": "ok",
