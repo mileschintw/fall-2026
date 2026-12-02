@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-02T07:45:33-08:00",
+  "task": "作業說明",
+  "status": "new",
+  "summary": "改版：gpu/project-design-specifications",
+  "output": "gpu/hw/README.md"
+ },
+ {
   "at": "2026-12-02T07:09:09-08:00",
   "task": "晨報",
   "status": "new",
