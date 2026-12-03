@@ -1,0 +1,566 @@
+[
+ {
+  "tag": "pristine_debug_b8_direct",
+  "build": "pristine",
+  "set": "debug",
+  "batch": 8,
+  "conv": "direct",
+  "process_wall_ms": 2716.6544999927282,
+  "timing_json": {
+   "batch": 8,
+   "conv_mode": "direct",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 8,
+   "images_per_s": 12.63720710318406,
+   "iter_ms": [
+    633.8097534179688,
+    633.05126953125,
+    631.816162109375
+   ],
+   "iters": 3,
+   "median_ms": 633.05126953125,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1965.0,
+  "sm_mhz_min": 1965.0,
+  "sm_mhz_max": 1965.0,
+  "power_w_mean": 66.6,
+  "temp_c_max": 45.0
+ },
+ {
+  "tag": "meas_debug_b8_direct",
+  "build": "meas",
+  "set": "debug",
+  "batch": 8,
+  "conv": "direct",
+  "process_wall_ms": 2680.005700007314,
+  "timing_json": {
+   "batch": 8,
+   "conv_mode": "direct",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 8,
+   "images_per_s": 12.653877373857046,
+   "iter_ms": [
+    631.2109985351562,
+    632.21728515625,
+    634.378173828125
+   ],
+   "iters": 3,
+   "median_ms": 632.21728515625,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1965.0,
+  "sm_mhz_min": 1965.0,
+  "sm_mhz_max": 1965.0,
+  "power_w_mean": 77.7,
+  "temp_c_max": 46.0,
+  "meas": {
+   "iters": [
+    {
+     "it": 0,
+     "kind": "warmup",
+     "event_ms": 631.298,
+     "host_ms": 632.509
+    },
+    {
+     "it": 1,
+     "kind": "timed",
+     "event_ms": 631.211,
+     "host_ms": 631.201
+    },
+    {
+     "it": 2,
+     "kind": "timed",
+     "event_ms": 632.217,
+     "host_ms": 632.236
+    },
+    {
+     "it": 3,
+     "kind": "timed",
+     "event_ms": 634.378,
+     "host_ms": 634.4
+    }
+   ],
+   "layers": [],
+   "engine_init": 114.6,
+   "load_images": 1.2,
+   "run": 2530.4,
+   "write_outputs": 1.2,
+   "main_total": 2652.2
+  }
+ },
+ {
+  "tag": "pristine_debug_b8_im2col",
+  "build": "pristine",
+  "set": "debug",
+  "batch": 8,
+  "conv": "im2col",
+  "process_wall_ms": 1960.499400011031,
+  "timing_json": {
+   "batch": 8,
+   "conv_mode": "im2col",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 8,
+   "images_per_s": 17.609483583944783,
+   "iter_ms": [
+    446.74249267578125,
+    454.3006591796875,
+    463.85858154296875
+   ],
+   "iters": 3,
+   "median_ms": 454.3006591796875,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1961.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1965.0,
+  "power_w_mean": 74.7,
+  "temp_c_max": 47.0
+ },
+ {
+  "tag": "meas_debug_b8_im2col",
+  "build": "meas",
+  "set": "debug",
+  "batch": 8,
+  "conv": "im2col",
+  "process_wall_ms": 1947.1843999926932,
+  "timing_json": {
+   "batch": 8,
+   "conv_mode": "im2col",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 8,
+   "images_per_s": 17.839609562549015,
+   "iter_ms": [
+    448.4403076171875,
+    452.1748352050781,
+    444.6986389160156
+   ],
+   "iters": 3,
+   "median_ms": 448.4403076171875,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1950.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1950.0,
+  "power_w_mean": 74.5,
+  "temp_c_max": 48.0,
+  "meas": {
+   "iters": [
+    {
+     "it": 0,
+     "kind": "warmup",
+     "event_ms": 443.557,
+     "host_ms": 445.953
+    },
+    {
+     "it": 1,
+     "kind": "timed",
+     "event_ms": 448.44,
+     "host_ms": 448.441
+    },
+    {
+     "it": 2,
+     "kind": "timed",
+     "event_ms": 452.175,
+     "host_ms": 452.203
+    },
+    {
+     "it": 3,
+     "kind": "timed",
+     "event_ms": 444.699,
+     "host_ms": 444.759
+    }
+   ],
+   "layers": [],
+   "engine_init": 121.7,
+   "load_images": 1.1,
+   "run": 1791.4,
+   "write_outputs": 1.2,
+   "main_total": 1918.3
+  }
+ },
+ {
+  "tag": "pristine_dev_b32_direct",
+  "build": "pristine",
+  "set": "dev",
+  "batch": 32,
+  "conv": "direct",
+  "process_wall_ms": 166805.53539999528,
+  "timing_json": {
+   "batch": 32,
+   "conv_mode": "direct",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 12.00682099996745,
+   "iter_ms": [
+    41685.578125,
+    41642.99609375,
+    41637.89453125
+   ],
+   "iters": 3,
+   "median_ms": 41642.99609375,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1956.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1972.0,
+  "power_w_mean": 85.8,
+  "temp_c_max": 63.0
+ },
+ {
+  "tag": "meas_dev_b32_direct",
+  "build": "meas",
+  "set": "dev",
+  "batch": 32,
+  "conv": "direct",
+  "process_wall_ms": 166822.2193000256,
+  "timing_json": {
+   "batch": 32,
+   "conv_mode": "direct",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 12.009218200833347,
+   "iter_ms": [
+    41634.68359375,
+    41634.40234375,
+    41637.484375
+   ],
+   "iters": 3,
+   "median_ms": 41634.68359375,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1957.0,
+  "sm_mhz_min": 1957.0,
+  "sm_mhz_max": 1957.0,
+  "power_w_mean": 86.7,
+  "temp_c_max": 62.0,
+  "meas": {
+   "iters": [
+    {
+     "it": 0,
+     "kind": "warmup",
+     "event_ms": 41654.145,
+     "host_ms": 41652.604
+    },
+    {
+     "it": 1,
+     "kind": "timed",
+     "event_ms": 41634.684,
+     "host_ms": 41633.132
+    },
+    {
+     "it": 2,
+     "kind": "timed",
+     "event_ms": 41634.402,
+     "host_ms": 41632.853
+    },
+    {
+     "it": 3,
+     "kind": "timed",
+     "event_ms": 41637.484,
+     "host_ms": 41635.927
+    }
+   ],
+   "layers": [],
+   "engine_init": 161.7,
+   "load_images": 70.3,
+   "run": 166554.6,
+   "write_outputs": 2.9,
+   "main_total": 166793.9
+  }
+ },
+ {
+  "tag": "pristine_dev_b32_im2col",
+  "build": "pristine",
+  "set": "dev",
+  "batch": 32,
+  "conv": "im2col",
+  "process_wall_ms": 127135.27840000461,
+  "timing_json": {
+   "batch": 32,
+   "conv_mode": "im2col",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 15.791853500949054,
+   "iter_ms": [
+    31661.89453125,
+    31586.365234375,
+    31906.587890625
+   ],
+   "iters": 3,
+   "median_ms": 31661.89453125,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1957.0,
+  "sm_mhz_min": 1957.0,
+  "sm_mhz_max": 1957.0,
+  "power_w_mean": 84.8,
+  "temp_c_max": 62.0
+ },
+ {
+  "tag": "meas_dev_b32_im2col",
+  "build": "meas",
+  "set": "dev",
+  "batch": 32,
+  "conv": "im2col",
+  "process_wall_ms": 127221.93559998414,
+  "timing_json": {
+   "batch": 32,
+   "conv_mode": "im2col",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 15.789942448126954,
+   "iter_ms": [
+    31665.7265625,
+    31655.294921875,
+    31831.927734375
+   ],
+   "iters": 3,
+   "median_ms": 31665.7265625,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1957.0,
+  "sm_mhz_min": 1957.0,
+  "sm_mhz_max": 1957.0,
+  "power_w_mean": 84.7,
+  "temp_c_max": 62.0,
+  "meas": {
+   "iters": [
+    {
+     "it": 0,
+     "kind": "warmup",
+     "event_ms": 31833.799,
+     "host_ms": 31832.606
+    },
+    {
+     "it": 1,
+     "kind": "timed",
+     "event_ms": 31665.727,
+     "host_ms": 31664.546
+    },
+    {
+     "it": 2,
+     "kind": "timed",
+     "event_ms": 31655.295,
+     "host_ms": 31654.116
+    },
+    {
+     "it": 3,
+     "kind": "timed",
+     "event_ms": 31831.928,
+     "host_ms": 31830.743
+    }
+   ],
+   "layers": [],
+   "engine_init": 129.5,
+   "load_images": 68.2,
+   "run": 126982.1,
+   "write_outputs": 2.3,
+   "main_total": 127187.7
+  }
+ },
+ {
+  "tag": "pristine_dev_b64_direct",
+  "build": "pristine",
+  "set": "dev",
+  "batch": 64,
+  "conv": "direct",
+  "process_wall_ms": 168299.52420000336,
+  "timing_json": {
+   "batch": 64,
+   "conv_mode": "direct",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 11.895683038038491,
+   "iter_ms": [
+    42032.0546875,
+    42037.66015625,
+    42024.50390625
+   ],
+   "iters": 3,
+   "median_ms": 42032.0546875,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1951.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1957.0,
+  "power_w_mean": 87.4,
+  "temp_c_max": 63.0
+ },
+ {
+  "tag": "meas_dev_b64_direct",
+  "build": "meas",
+  "set": "dev",
+  "batch": 64,
+  "conv": "direct",
+  "process_wall_ms": 168378.62229999155,
+  "timing_json": {
+   "batch": 64,
+   "conv_mode": "direct",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 11.89437423975899,
+   "iter_ms": [
+    42036.6796875,
+    42037.9140625,
+    42017.96875
+   ],
+   "iters": 3,
+   "median_ms": 42036.6796875,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1950.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1950.0,
+  "power_w_mean": 87.3,
+  "temp_c_max": 63.0,
+  "meas": {
+   "iters": [
+    {
+     "it": 0,
+     "kind": "warmup",
+     "event_ms": 42029.254,
+     "host_ms": 42027.657
+    },
+    {
+     "it": 1,
+     "kind": "timed",
+     "event_ms": 42036.68,
+     "host_ms": 42035.109
+    },
+    {
+     "it": 2,
+     "kind": "timed",
+     "event_ms": 42037.914,
+     "host_ms": 42036.32
+    },
+    {
+     "it": 3,
+     "kind": "timed",
+     "event_ms": 42017.969,
+     "host_ms": 42016.401
+    }
+   ],
+   "layers": [],
+   "engine_init": 132.0,
+   "load_images": 72.0,
+   "run": 168115.6,
+   "write_outputs": 2.9,
+   "main_total": 168338.4
+  }
+ },
+ {
+  "tag": "pristine_dev_b64_im2col",
+  "build": "pristine",
+  "set": "dev",
+  "batch": 64,
+  "conv": "im2col",
+  "process_wall_ms": 134000.58849999914,
+  "timing_json": {
+   "batch": 64,
+   "conv_mode": "im2col",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 14.960576543218535,
+   "iter_ms": [
+    33421.171875,
+    33462.375,
+    33420.24609375
+   ],
+   "iters": 3,
+   "median_ms": 33421.171875,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1950.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1950.0,
+  "power_w_mean": 85.5,
+  "temp_c_max": 63.0
+ },
+ {
+  "tag": "meas_dev_b64_im2col",
+  "build": "meas",
+  "set": "dev",
+  "batch": 64,
+  "conv": "im2col",
+  "process_wall_ms": 134164.9621000106,
+  "timing_json": {
+   "batch": 64,
+   "conv_mode": "im2col",
+   "device": "NVIDIA GeForce RTX 3050",
+   "emulation": false,
+   "images": 500,
+   "images_per_s": 14.928342788339192,
+   "iter_ms": [
+    33503.3125,
+    33493.3359375,
+    33458.30078125
+   ],
+   "iters": 3,
+   "median_ms": 33493.3359375,
+   "precision": "fp32",
+   "warmup": 1
+  },
+  "sm_mhz_mean": 1950.0,
+  "sm_mhz_min": 1950.0,
+  "sm_mhz_max": 1957.0,
+  "power_w_mean": 85.4,
+  "temp_c_max": 63.0,
+  "meas": {
+   "iters": [
+    {
+     "it": 0,
+     "kind": "warmup",
+     "event_ms": 33417.484,
+     "host_ms": 33416.218
+    },
+    {
+     "it": 1,
+     "kind": "timed",
+     "event_ms": 33503.312,
+     "host_ms": 33502.05
+    },
+    {
+     "it": 2,
+     "kind": "timed",
+     "event_ms": 33493.336,
+     "host_ms": 33492.13
+    },
+    {
+     "it": 3,
+     "kind": "timed",
+     "event_ms": 33458.301,
+     "host_ms": 33457.031
+    }
+   ],
+   "layers": [],
+   "engine_init": 173.0,
+   "load_images": 71.7,
+   "run": 133867.5,
+   "write_outputs": 2.3,
+   "main_total": 134123.2
+  }
+ }
+]

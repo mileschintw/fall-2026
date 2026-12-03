@@ -1,0 +1,132 @@
+diff -ru --strip-trailing-cr starter/src/executor.cu starter_meas/src/executor.cu
+--- starter/src/executor.cu	2026-11-19 16:29:16.000000000 -0800
++++ starter_meas/src/executor.cu	2026-12-02 19:39:19.160515400 -0800
+@@ -12,6 +12,13 @@
+ #include <stdexcept>
+ 
+ #include "kernels.h"
++// ---- MEASUREMENT-ONLY PATCH (design spec Q3), never submitted ----
++#include <chrono>
++#include <cstdlib>
++static bool g_layer_times = std::getenv("MEAS_LAYER_TIMES") != nullptr;
++static bool g_timed_iter = false;
++static std::vector<double> g_op_ms;
++// ---- end patch ----
+ #include "nlohmann/json.hpp"
+ 
+ namespace {
+@@ -159,7 +166,14 @@
+ template <typename T>
+ void Engine<T>::forward_batch(int b0, int Bc) {
+     const uint8_t* img = d_images_ + (size_t)b0 * img_bytes_;
+-    for (const auto& op : m_.ops) {
++    std::vector<cudaEvent_t> ev;
++    if (g_layer_times && g_timed_iter) {
++        ev.resize(m_.ops.size() + 1);
++        for (auto& e : ev) CUDA_CHECK(cudaEventCreate(&e));
++        CUDA_CHECK(cudaEventRecord(ev[0]));
++    }
++    for (size_t oi = 0; oi < m_.ops.size(); ++oi) {
++        const auto& op = m_.ops[oi];
+         switch (op.type) {
+             case OpType::Normalize: {
+                 NormParams np;
+@@ -197,6 +211,17 @@
+                 launch_topk(Bc, m_.num_classes, op.topk, logits_ptr(b0), top5_ptr(b0));
+                 break;
+         }
++        if (!ev.empty()) CUDA_CHECK(cudaEventRecord(ev[oi + 1]));
++    }
++    if (!ev.empty()) {
++        CUDA_CHECK(cudaEventSynchronize(ev.back()));
++        if (g_op_ms.size() != m_.ops.size()) g_op_ms.assign(m_.ops.size(), 0.0);
++        for (size_t i = 0; i < m_.ops.size(); ++i) {
++            float ms = 0.f;
++            CUDA_CHECK(cudaEventElapsedTime(&ms, ev[i], ev[i + 1]));
++            g_op_ms[i] += ms;
++        }
++        for (auto& e : ev) CUDA_CHECK(cudaEventDestroy(e));
+     }
+ }
+ 
+@@ -219,17 +244,27 @@
+     CUDA_CHECK(cudaEventCreate(&start));
+     CUDA_CHECK(cudaEventCreate(&stop));
+     tr.iter_ms.clear();
++    std::vector<double> host_ms;
+     for (int it = 0; it < warmup + iters; ++it) {
++        g_timed_iter = (it >= warmup);
++        auto h0 = std::chrono::high_resolution_clock::now();
+         CUDA_CHECK(cudaEventRecord(start));
+         for (int b0 = 0; b0 < n_images_; b0 += batch_) forward_batch(b0, std::min(batch_, n_images_ - b0));
+         CUDA_CHECK(cudaEventRecord(stop));
+         CUDA_CHECK(cudaEventSynchronize(stop));
+         float ms = 0.f;
+         CUDA_CHECK(cudaEventElapsedTime(&ms, start, stop));
+-        if (it >= warmup) tr.iter_ms.push_back(ms);
++        auto h1 = std::chrono::high_resolution_clock::now();
++        if (it >= warmup) { tr.iter_ms.push_back(ms); host_ms.push_back(std::chrono::duration<double, std::milli>(h1 - h0).count()); }
++        std::printf("MEAS iter %d %s event_ms=%.3f host_ms=%.3f\n", it, it >= warmup ? "timed" : "warmup", ms,
++                    std::chrono::duration<double, std::milli>(h1 - h0).count());
+     }
+     CUDA_CHECK(cudaEventDestroy(start));
+     CUDA_CHECK(cudaEventDestroy(stop));
++    if (g_layer_times && iters > 0) {
++        for (size_t i = 0; i < m_.ops.size(); ++i)
++            std::printf("MEAS_LAYER,%zu,%s,%.4f\n", i, m_.ops[i].name.c_str(), g_op_ms[i] / iters);
++    }
+     std::vector<float> sorted = tr.iter_ms;
+     std::sort(sorted.begin(), sorted.end());
+     tr.median_ms = sorted.empty() ? 0.f : sorted[sorted.size() / 2];
+diff -ru --strip-trailing-cr starter/src/main.cu starter_meas/src/main.cu
+--- starter/src/main.cu	2026-11-19 16:29:16.000000000 -0800
++++ starter_meas/src/main.cu	2026-12-02 19:39:19.160515400 -0800
+@@ -1,3 +1,4 @@
++#include <chrono>
+ // main.cu - command line of the ResNet-18 inference engine.
+ //
+ //   engine --pack DIR --set {val|dev|debug} --out OUTDIR [--batch B] [--precision fp32|fp16]
+@@ -60,16 +61,24 @@
+ 
+ template <typename T>
+ int run_engine(const Manifest& m, const Args& a) {
++    auto c0 = std::chrono::high_resolution_clock::now();
+     Engine<T> eng(m, a.pack, a.batch, parse_conv_mode(a.conv));
++    auto c1 = std::chrono::high_resolution_clock::now();
+     eng.load_images(a.set);
++    auto c2 = std::chrono::high_resolution_clock::now();
+     if (a.dump && eng.image_count() > a.batch) {
+         std::fprintf(stderr, "--dump needs the whole set in one batch; set --batch %d or larger\n", eng.image_count());
+         return 2;
+     }
+     TimingResult tr;
+     eng.run(a.warmup, a.iters, tr);
++    auto c3 = std::chrono::high_resolution_clock::now();
+     std::filesystem::create_directories(a.out);
+     eng.write_outputs(a.out, tr);
++    auto c4 = std::chrono::high_resolution_clock::now();
++    auto d = [](auto x, auto y) { return std::chrono::duration<double, std::milli>(y - x).count(); };
++    std::printf("MEAS host_ms engine_init=%.1f load_images=%.1f run=%.1f write_outputs=%.1f (warmup %d + timed %d)\n",
++                d(c0, c1), d(c1, c2), d(c2, c3), d(c3, c4), a.warmup, a.iters);
+     if (a.dump) {
+         std::filesystem::create_directories(a.out + "/dump");
+         eng.dump(a.out + "/dump");
+@@ -84,11 +93,17 @@
+ }  // namespace
+ 
+ int main(int argc, char** argv) {
++    auto m0 = std::chrono::high_resolution_clock::now();
+     Args a = parse(argc, argv);
+     try {
+         Manifest m = load_manifest(a.pack + "/manifest.json");
+         if (a.print_graph) print_graph(m);
+-        if (a.precision == "fp32") return run_engine<float>(m, a);
++        if (a.precision == "fp32") {
++            int rc = run_engine<float>(m, a);
++            std::printf("MEAS host_ms main_total=%.1f\n",
++                        std::chrono::duration<double, std::milli>(std::chrono::high_resolution_clock::now() - m0).count());
++            return rc;
++        }
+         if (a.precision == "fp16") {
+ #ifdef ENABLE_FP16
+             return run_engine<half>(m, a);

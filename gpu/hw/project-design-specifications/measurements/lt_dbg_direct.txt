@@ -1,0 +1,33 @@
+MEAS iter 0 warmup event_ms=640.896 host_ms=641.809
+MEAS iter 1 timed event_ms=630.332 host_ms=630.319
+MEAS iter 2 timed event_ms=632.579 host_ms=632.569
+MEAS iter 3 timed event_ms=633.339 host_ms=633.327
+MEAS_LAYER,0,normalize,0.0969
+MEAS_LAYER,1,conv1,8.0363
+MEAS_LAYER,2,maxpool,0.1888
+MEAS_LAYER,3,l1b0_conv1,24.3261
+MEAS_LAYER,4,l1b0_conv2,24.3948
+MEAS_LAYER,5,l1b1_conv1,24.3357
+MEAS_LAYER,6,l1b1_conv2,24.2941
+MEAS_LAYER,7,l2b0_conv1,12.2334
+MEAS_LAYER,8,l2b0_ds,1.3814
+MEAS_LAYER,9,l2b0_conv2,23.8493
+MEAS_LAYER,10,l2b1_conv1,23.9029
+MEAS_LAYER,11,l2b1_conv2,23.8353
+MEAS_LAYER,12,l3b0_conv1,12.1928
+MEAS_LAYER,13,l3b0_ds,1.3824
+MEAS_LAYER,14,l3b0_conv2,23.0653
+MEAS_LAYER,15,l3b1_conv1,23.1345
+MEAS_LAYER,16,l3b1_conv2,23.0888
+MEAS_LAYER,17,l4b0_conv1,33.2564
+MEAS_LAYER,18,l4b0_ds,1.4165
+MEAS_LAYER,19,l4b0_conv2,106.4909
+MEAS_LAYER,20,l4b1_conv1,109.0099
+MEAS_LAYER,21,l4b1_conv2,107.2456
+MEAS_LAYER,22,avgpool,0.0085
+MEAS_LAYER,23,fc,0.1447
+MEAS_LAYER,24,top5,0.6960
+MEAS host_ms engine_init=132.1 load_images=1.3 run=2538.1 write_outputs=1.1 (warmup 1 + timed 3)
+NVIDIA GeForce RTX 3050 | fp32 | conv=direct | set=debug (8 images) | batch 8 | 1 warm-up + 3 timed | median 632.58 ms | 12.6 images/s
+wrote D:\resnet18\meas\lt_dbg_direct/logits.bin, D:\resnet18\meas\lt_dbg_direct/top5.bin, D:\resnet18\meas\lt_dbg_direct/timing.json
+MEAS host_ms main_total=2675.4
