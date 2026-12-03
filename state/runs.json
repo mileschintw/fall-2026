@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-03T10:11:49-08:00",
+  "task": "上課筆記",
+  "status": "new",
+  "summary": "DSA 12/02 Class 16：BFS/DFS 程式、parent 回推路徑、Dijkstra；講義未發布",
+  "output": "dsa/lectures/2026-12-02/notes.md"
+ },
+ {
   "at": "2026-12-03T08:09:42-08:00",
   "task": "截止提醒",
   "status": "ok",

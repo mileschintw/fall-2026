@@ -1,0 +1,3633 @@
+1
+00:04:35,000 --> 00:04:46,000
+[該逐字稿自動產生。為清晰起見，可能已進行編輯。]
+I'm going to walk through it one more time and then we're going to go to the code and implement some code that does basically a breadth first search of a graph
+
+2
+00:04:46,000 --> 00:04:51,000
+Similar to what we saw with a breadth first search of a tree
+
+3
+00:04:51,000 --> 00:04:53,000
+earlier.
+
+4
+00:04:53,000 --> 00:05:03,000
+And this is the same graph. And we are asking is from Ballard
+
+5
+00:05:03,000 --> 00:05:11,000
+Where can we go? If this is our graph, what are the various paths we can go to get somewhere?
+
+6
+00:05:11,000 --> 00:05:17,000
+And once we can answer the question of from Ballard
+
+7
+00:05:17,000 --> 00:05:28,000
+Where can we go? We can then figure out the most efficient way to get from one place to another within a graph.
+
+8
+00:05:28,000 --> 00:05:36,000
+So we're doing a breadth first search
+
+9
+00:05:36,000 --> 00:05:43,000
+And just like we did with our trees, we're going to use a cue
+
+10
+00:05:43,000 --> 00:05:52,000
+to help us keep track of where we've, what nodes we have visited and what nodes we have yet to visit.
+
+11
+00:05:52,000 --> 00:06:00,000
+One of the things we we do while we when we're working with traversing a graph is
+
+12
+00:06:00,000 --> 00:06:07,000
+We're gonna have a data structure to help us keep track of which nodes we've
+
+13
+00:06:07,000 --> 00:06:15,000
+We have yet to visit, but then there's also some
+
+14
+00:06:15,000 --> 00:06:30,000
+data tracking we have to do as well to keep track of whether or not we've already visited a node or not. And we'll see how that comes up as we start walking through our breadth first search
+
+15
+00:06:30,000 --> 00:06:38,000
+So I'll just start through this breath-first search to get us going today.
+
+16
+00:06:38,000 --> 00:06:53,000
+So we're going to start at Ballard. Ballard is going to be our first stop. So we first we visit
+
+17
+00:06:53,000 --> 00:06:57,000
+Ballard. We go to Ballard, we go to this node in the graph.
+
+18
+00:06:57,000 --> 00:07:07,000
+And from here, we're going to list out all of the neighbors and put them in the queue, which is the nodes we have yet to visit.
+
+19
+00:07:07,000 --> 00:07:15,000
+So here, first we're going to
+
+20
+00:07:15,000 --> 00:07:20,000
+I'm going to choose to put downtown first.
+
+21
+00:07:20,000 --> 00:07:24,000
+And also Fremont
+
+22
+00:07:24,000 --> 00:07:29,000
+And this is basically I've come to this node
+
+23
+00:07:29,000 --> 00:07:38,000
+And I am looking at the neighbors. And I'm putting the neighbors in the data structure, keeping track of where we still have to go.
+
+24
+00:07:38,000 --> 00:07:40,000
+I am choosing
+
+25
+00:07:40,000 --> 00:07:43,000
+As we do this, to put
+
+26
+00:07:43,000 --> 00:07:51,000
+The nodes in alphabetical order. So this is kind of like I'm iterating through the neighbors in alphabetical order
+
+27
+00:07:51,000 --> 00:07:55,000
+Okay, so Ballard.
+
+28
+00:07:55,000 --> 00:07:59,000
+We have visited Ballard
+
+29
+00:07:59,000 --> 00:08:03,000
+And we have put the neighbors in the queue.
+
+30
+00:08:03,000 --> 00:08:08,000
+And we have we are done with Ballard. So now
+
+31
+00:08:08,000 --> 00:08:17,000
+We still have items left in the queue, so we're gonna iterate on this, and we're gonna go to the next… the next, node.
+
+32
+00:08:17,000 --> 00:08:24,000
+So that next node then is downtown. So we're going to take downtown out of the queue
+
+33
+00:08:24,000 --> 00:08:38,000
+And I'm going to put a little arrow, a little star here next to it to say, hey, we're visiting downtown right now. And the star is going to help me keep track of that we've visited this node.
+
+34
+00:08:38,000 --> 00:08:47,000
+What we're going to do now is we're going to put all of the nodes that are neighbors of downtown into our queue.
+
+35
+00:08:47,000 --> 00:09:02,000
+And I'm going to try to do that alphabetically. So here I go downtown, I say, oh, Ballard, I think that's the next one
+
+36
+00:09:02,000 --> 00:09:17,000
+And now I'm just following these links, but I'm looking, I'm going to try to put them in alphabetical order. So I think Cap Hill goes next
+
+37
+00:09:17,000 --> 00:09:22,000
+Fremont
+
+38
+00:09:22,000 --> 00:09:27,000
+Soto
+
+39
+00:09:27,000 --> 00:09:30,000
+And then we have West Seattle.
+
+40
+00:09:30,000 --> 00:09:38,000
+Now, you might notice a couple of things as we're doing this. You might notice that from here
+
+41
+00:09:38,000 --> 00:09:48,000
+Ballard is a neighbor of downtown. We put Ballard in the queue. We have already visited Ballard. So this seems like
+
+42
+00:09:48,000 --> 00:09:58,000
+It might become problematic in the future. But I'm ignoring this right now, right now. All I'm doing is I'm putting the neighbors in.
+
+43
+00:09:58,000 --> 00:10:06,000
+Another thing you might notice is that Fremont is in the list, is in the queue two times.
+
+44
+00:10:06,000 --> 00:10:10,000
+That's okay.
+
+45
+00:10:10,000 --> 00:10:19,000
+That's okay. Again, could cause the same problem as having Ballard in there twice, but we'll see how we account for that.
+
+46
+00:10:19,000 --> 00:10:24,000
+So now I have visited the downtown node.
+
+47
+00:10:24,000 --> 00:10:32,000
+And I'm done with it. So I'm going to go and check and see, do I have anything else in my queue? I do.
+
+48
+00:10:32,000 --> 00:10:40,000
+And our next item is Fremont. So we're going to visit Fremont Fremont out of our queue.
+
+49
+00:10:40,000 --> 00:10:52,000
+And I'm going to put my star here to indicate that I am currently visiting Fremont. And what it means to visit Fremont is that I am going to
+
+50
+00:10:52,000 --> 00:11:17,000
+I am going to list its neighbors and add them to our queue here in alphabetical order. So Fremont, we've got Ballard downtown U District
+
+51
+00:11:17,000 --> 00:11:26,000
+Okay. So now we have visited Fremont.
+
+52
+00:11:26,000 --> 00:11:33,000
+And we go to whatever is next in our queue.
+
+53
+00:11:33,000 --> 00:11:36,000
+And what's next in our queue is Ballard.
+
+54
+00:11:36,000 --> 00:11:48,000
+So now we go to visit Ballard and we go to our Ballard node and we say, oh, hey, we already have this little orange star. That means we have already visited Ballard
+
+55
+00:11:48,000 --> 00:11:53,000
+We have nothing left to do with Ballard, so we're just going to ignore it.
+
+56
+00:11:53,000 --> 00:11:58,000
+We've visited Ballard already, so we ignore it
+
+57
+00:11:58,000 --> 00:12:02,000
+So I'd go to the next item in the list. That's Capitol Hill.
+
+58
+00:12:02,000 --> 00:12:08,000
+Okay, so now we visit Capitol Hill. I'm going to put my little orange star here to say we visited Capitol Hill.
+
+59
+00:12:08,000 --> 00:12:14,000
+What we do with Capitol Hill is list its neighbors and put them in the queue
+
+60
+00:12:14,000 --> 00:12:30,000
+alphabetically, which gives us downtown and new district.
+
+61
+00:12:30,000 --> 00:12:33,000
+I'm now done with Capitol Hill.
+
+62
+00:12:33,000 --> 00:12:37,000
+Take that out of the market as done.
+
+63
+00:12:37,000 --> 00:12:44,000
+And we go to the next item in the queue, Fremont
+
+64
+00:12:44,000 --> 00:12:46,000
+Oh, look
+
+65
+00:12:46,000 --> 00:12:58,000
+We go to visit Fremont, we see the little orange star here saying we've already visited Fremont, so it's, we have nothing left to do there. So we ignore it.
+
+66
+00:12:58,000 --> 00:13:02,000
+Next is SOTO. We come down to Soto
+
+67
+00:13:02,000 --> 00:13:24,000
+Soto does not have a little orange star, so we visit its neighbors by listing out the neighbors and adding them to our queue in alphabetical order.
+
+68
+00:13:24,000 --> 00:13:26,000
+Okay? And
+
+69
+00:13:26,000 --> 00:13:29,000
+That was us visiting Soto
+
+70
+00:13:29,000 --> 00:13:38,000
+And so we're done with SOTO. And we've marked it with our mark.
+
+71
+00:13:38,000 --> 00:13:45,000
+And then we go to the next item in in the list here, West Seattle
+
+72
+00:13:45,000 --> 00:13:53,000
+We come to the West Seattle node. It doesn't have a little orange star by it, so we're going to put an orange star by it and visit it.
+
+73
+00:13:53,000 --> 00:14:11,000
+By visiting it, we are going to add those two nodes, downtown and Soto.
+
+74
+00:14:11,000 --> 00:14:17,000
+And now we take West Seattle out of our queue
+
+75
+00:14:17,000 --> 00:14:19,000
+Next in our queue is Ballard.
+
+76
+00:14:19,000 --> 00:14:23,000
+We come to Ballard. We see we've already visited it.
+
+77
+00:14:23,000 --> 00:14:25,000
+Okay, ignore that.
+
+78
+00:14:25,000 --> 00:14:28,000
+Come to downtown
+
+79
+00:14:28,000 --> 00:14:31,000
+We've already visited it, so we ignore that.
+
+80
+00:14:31,000 --> 00:14:40,000
+We now have U District, we have not yet visited U District, so we can, we will
+
+81
+00:14:40,000 --> 00:14:53,000
+At its neighbors. Fremont and Capitol Hill
+
+82
+00:14:53,000 --> 00:14:57,000
+And also, Mark, that we have visited U District
+
+83
+00:14:57,000 --> 00:15:06,000
+And now you can probably see what's going to happen now because we've now just visited the U district.
+
+84
+00:15:06,000 --> 00:15:17,000
+And now for what we have left, if we go downtown, already visited. So we take it out, U District already visited downtown already visited
+
+85
+00:15:17,000 --> 00:15:21,000
+Same with you district downtown, Soto
+
+86
+00:15:21,000 --> 00:15:22,000
+already visited
+
+87
+00:15:22,000 --> 00:15:27,000
+Capitol Hill already visited, and same with Fremont
+
+88
+00:15:27,000 --> 00:15:33,000
+So we hit a point where everything left in our queue
+
+89
+00:15:33,000 --> 00:15:47,000
+That would work candidates to visit. We have already visited them, so we end up not doing anything. And then we've now gone through, and we have now done a breadth first
+
+90
+00:15:47,000 --> 00:15:50,000
+I should have I should have
+
+91
+00:15:50,000 --> 00:15:56,000
+marked the order that we discovered our
+
+92
+00:15:56,000 --> 00:16:05,000
+Our nodes, I should have labeled those as we went through. Apologies that I did not
+
+93
+00:16:05,000 --> 00:16:08,000
+There's
+
+94
+00:16:08,000 --> 00:16:19,000
+The details here, you can implement this a little differently, right? We could have checked ahead of time and said, hey, have we visited West Seattle? If we visited West Seattle, don't put it in the queue.
+
+95
+00:16:19,000 --> 00:16:26,000
+That's an implementation decision. That would be fine. Whatever it is we do, we want to be consistent.
+
+96
+00:16:26,000 --> 00:16:38,000
+But that gives us our breadth-first search, and you can see that approach is very similar to very consistent with how we do a breadth-first approach with, a tree.
+
+97
+00:16:38,000 --> 00:16:50,000
+So let me pause for a second and does anyone have questions?
+
+98
+00:16:50,000 --> 00:17:00,000
+One important thing is that we have to, there has to be a way for us to keep track of what nodes we have already visited.
+
+99
+00:17:00,000 --> 00:17:06,000
+This is something that with a tree it doesn't really matter because there's no cycles.
+
+100
+00:17:06,000 --> 00:17:14,000
+But in a graph, since we can have cycles, we have to somehow keep track of whether a node has been visited.
+
+101
+00:17:14,000 --> 00:17:25,000
+In this walkthrough, I did it by just putting orange stars next to the nodes. It could be maybe a property
+
+102
+00:17:25,000 --> 00:17:40,000
+In our node dictionary representing the node. It could be maybe I have another list that's keeping track of which nodes I've already visited
+
+103
+00:17:40,000 --> 00:17:48,000
+Whatever it can look lots of different ways, but when it comes to traversing our graph.
+
+104
+00:17:48,000 --> 00:17:54,000
+We have to keep track of what
+
+105
+00:17:54,000 --> 00:18:06,000
+What we have visited somehow.
+
+106
+00:18:06,000 --> 00:18:08,000
+And
+
+107
+00:18:08,000 --> 00:18:10,000
+Has been visited.
+
+108
+00:18:10,000 --> 00:18:13,000
+This always bothered me
+
+109
+00:18:13,000 --> 00:18:22,000
+This always bothered me, early on, right? It feels like, I don't know. It feels a little silly.
+
+110
+00:18:22,000 --> 00:18:24,000
+But,
+
+111
+00:18:24,000 --> 00:18:34,000
+there's no other way to do it, because we have these cycles, we can get stuck in a cycle. So the only way to make sure that we don't
+
+112
+00:18:34,000 --> 00:18:38,000
+get lost in a cycle is to keep track of what we've visited so far
+
+113
+00:18:38,000 --> 00:18:43,000
+Okay, y'all want to see this in code? So we implement our BFS
+
+114
+00:18:43,000 --> 00:18:45,000
+With our
+
+115
+00:18:45,000 --> 00:19:01,000
+tree from the other day.
+
+116
+00:19:01,000 --> 00:19:06,000
+I'm arranging
+
+117
+00:19:06,000 --> 00:19:14,000
+I'm hitting some cable somewhere
+
+118
+00:19:14,000 --> 00:19:16,000
+Back up. Okay
+
+119
+00:19:16,000 --> 00:19:23,000
+We're back. And we have built our graph
+
+120
+00:19:23,000 --> 00:19:34,000
+Here we had our graph. It's just a dictionary. And we're modeling it as our graph as a dictionary of dictionaries.
+
+121
+00:19:34,000 --> 00:19:38,000
+And so now we want to
+
+122
+00:19:38,000 --> 00:19:41,000
+Let me run this real quick
+
+123
+00:19:41,000 --> 00:19:43,000
+Can't remember what we
+
+124
+00:19:43,000 --> 00:19:47,000
+Always all we have
+
+125
+00:19:47,000 --> 00:19:58,000
+So this should be our graph at least Ballard, Fremont and downtown in the U District
+
+126
+00:19:58,000 --> 00:20:07,000
+It's not the whole thing. We can add that in
+
+127
+00:20:07,000 --> 00:20:10,000
+Let's
+
+128
+00:20:10,000 --> 00:20:20,000
+Let's do that real quick. Let's add our, well, let me go ahead and I'm going to implement the breadth first search.
+
+129
+00:20:20,000 --> 00:20:31,000
+We left off with our neighbors yesterday.
+
+130
+00:20:31,000 --> 00:20:37,000
+So we we're going to need the graph that we're working with
+
+131
+00:20:37,000 --> 00:20:46,000
+And I'm sharing this, right? Yeah. Okay. The graph that we're working with, and then the node that we're starting with
+
+132
+00:20:46,000 --> 00:20:53,000
+We also just pass here while we sort this out
+
+133
+00:20:53,000 --> 00:20:58,000
+So what are
+
+134
+00:20:58,000 --> 00:21:02,000
+Our algorithm was something like visit node
+
+135
+00:21:02,000 --> 00:21:13,000
+lists neighbor, put neighbors
+
+136
+00:21:13,000 --> 00:21:20,000
+visited and that put the neighbors in the queue to be visited. And then once we
+
+137
+00:21:20,000 --> 00:21:25,000
+Put the neighbors in the queue to be visited.
+
+138
+00:21:25,000 --> 00:21:39,000
+Mark Node is not visited
+
+139
+00:21:39,000 --> 00:21:46,000
+So we need a cue. What do we use for our cue?
+
+140
+00:21:46,000 --> 00:22:05,000
+We're in Python. So we are going to use our double-ended queue.
+
+141
+00:22:05,000 --> 00:22:10,000
+All right, so to be visited
+
+142
+00:22:10,000 --> 00:22:13,000
+Equals
+
+143
+00:22:13,000 --> 00:22:21,000
+Double-ended Q. And let's start off by putting that node, that starting node in there.
+
+144
+00:22:21,000 --> 00:22:25,000
+That kind of that gets us going.
+
+145
+00:22:25,000 --> 00:22:28,000
+So, while
+
+146
+00:22:28,000 --> 00:22:33,000
+To be
+
+147
+00:22:33,000 --> 00:22:38,000
+While we have anything left in our queue to be visited
+
+148
+00:22:38,000 --> 00:22:43,000
+We're going to say source equals
+
+149
+00:22:43,000 --> 00:22:52,000
+To the visited
+
+150
+00:22:52,000 --> 00:22:56,000
+Top left
+
+151
+00:22:56,000 --> 00:22:59,000
+That pops off the front
+
+152
+00:22:59,000 --> 00:23:03,000
+And
+
+153
+00:23:03,000 --> 00:23:11,000
+Then
+
+154
+00:23:11,000 --> 00:23:17,000
+We pop it off the left. And then we
+
+155
+00:23:17,000 --> 00:23:22,000
+Go through all of the neighbors.
+
+156
+00:23:22,000 --> 00:23:26,000
+But first we check to see if it's been visited or not.
+
+157
+00:23:26,000 --> 00:23:35,000
+How do we want to keep track of whether or not we visited a node? Anyone have a preference for when we do this implementation?
+
+158
+00:23:35,000 --> 00:23:44,000
+In the example, I use the orange star
+
+159
+00:23:44,000 --> 00:23:52,000
+I'm just gonna, I'm gonna add a list here already visited
+
+160
+00:23:52,000 --> 00:24:06,000
+And this is also, this is just me a list. This will also give us the order that we visit our nodes in.
+
+161
+00:24:06,000 --> 00:24:10,000
+Okay, so
+
+162
+00:24:10,000 --> 00:24:15,000
+First, we get a node out of the queue
+
+163
+00:24:15,000 --> 00:24:20,000
+And then we say
+
+164
+00:24:20,000 --> 00:24:23,000
+If
+
+165
+00:24:23,000 --> 00:24:32,000
+Source not in already visited
+
+166
+00:24:32,000 --> 00:24:36,000
+If the source is not already visited
+
+167
+00:24:36,000 --> 00:25:01,000
+Then we need to visit it
+
+168
+00:25:01,000 --> 00:25:06,000
+We want the neighbors of the source node
+
+169
+00:25:06,000 --> 00:25:10,000
+Which we get from graph
+
+170
+00:25:10,000 --> 00:25:23,000
+And the key should be that source node.
+
+171
+00:25:23,000 --> 00:25:27,000
+I might want to sort this
+
+172
+00:25:27,000 --> 00:25:31,000
+Maybe not
+
+173
+00:25:31,000 --> 00:25:37,000
+Anyone has a preference, let me know. But I'm just going to leave it like that for now.
+
+174
+00:25:37,000 --> 00:25:48,000
+Okay, so we might want to sort otherwise.
+
+175
+00:25:48,000 --> 00:25:51,000
+We get our neighbors
+
+176
+00:25:51,000 --> 00:26:07,000
+We put the neighbors in the queue.
+
+177
+00:26:07,000 --> 00:26:15,000
+Checking to see if we've got everything. So our algorithm for every node is
+
+178
+00:26:15,000 --> 00:26:17,000
+Visit the node
+
+179
+00:26:17,000 --> 00:26:21,000
+by saying
+
+180
+00:26:21,000 --> 00:26:34,000
+I should put that in there
+
+181
+00:26:34,000 --> 00:26:39,000
+So we're going to put our node in the already visited thing.
+
+182
+00:26:39,000 --> 00:26:40,000
+List.
+
+183
+00:26:40,000 --> 00:26:51,000
+We're gonna get all of the neighbors to be in the queue to be visited, and by putting it in this queue, in this list.
+
+184
+00:26:51,000 --> 00:26:56,000
+I've already visited. That's marking it as visited.
+
+185
+00:26:56,000 --> 00:26:59,000
+I think
+
+186
+00:26:59,000 --> 00:27:03,000
+I think that's all we need.
+
+187
+00:27:03,000 --> 00:27:06,000
+And when
+
+188
+00:27:06,000 --> 00:27:11,000
+Does that seem reasonable? Anyone
+
+189
+00:27:11,000 --> 00:27:13,000
+Anyone have any thoughts
+
+190
+00:27:13,000 --> 00:27:25,000
+So we run this questions? Are y'all following along?
+
+191
+00:27:25,000 --> 00:27:33,000
+And then I'm just going to return that list of already visited, and that's going to show us the order that we visited our nodes in.
+
+192
+00:27:33,000 --> 00:27:39,000
+And in fact, I'm going to do this sorted
+
+193
+00:27:39,000 --> 00:27:48,000
+Just so that we can have some consistency, and that… so that it's consistent with what we went through with the
+
+194
+00:27:48,000 --> 00:27:51,000
+The demo
+
+195
+00:27:51,000 --> 00:27:54,000
+Okay
+
+196
+00:27:54,000 --> 00:27:57,000
+Then we also need
+
+197
+00:27:57,000 --> 00:28:00,000
+To fill out the rest of our graph
+
+198
+00:28:00,000 --> 00:28:11,000
+We have an edge between Ballard and Fremont, Ballard and downtown Fremont and downtown Fremont and the U District
+
+199
+00:28:11,000 --> 00:28:16,000
+U District.
+
+200
+00:28:16,000 --> 00:28:24,000
+And Capitol Hill
+
+201
+00:28:24,000 --> 00:28:29,000
+We want between downtown
+
+202
+00:28:29,000 --> 00:28:33,000
+Chapel Hill
+
+203
+00:28:33,000 --> 00:28:41,000
+Downtown and Soto.
+
+204
+00:28:41,000 --> 00:28:47,000
+Downtown and West Seattle.
+
+205
+00:28:47,000 --> 00:28:55,000
+And then I think we want
+
+206
+00:28:55,000 --> 00:28:58,000
+And so do.
+
+207
+00:28:58,000 --> 00:29:02,000
+Does this look like our graph?
+
+208
+00:29:02,000 --> 00:29:13,000
+1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4, 5, 6, 7, 8, 9. Okay, probably.
+
+209
+00:29:13,000 --> 00:29:16,000
+Going to
+
+210
+00:29:16,000 --> 00:29:25,000
+Do this, and then we're going to print Bfs G Ballard
+
+211
+00:29:25,000 --> 00:29:30,000
+Okay, y'all following along? Everything look okay?
+
+212
+00:29:30,000 --> 00:29:39,000
+I'm gonna run this. I'm going to print out that graph first, and then I'm going to run this, and we're going to see what order that we traversed our
+
+213
+00:29:39,000 --> 00:29:43,000
+nodes in, and hopefully we will see that it was a breadth-first search.
+
+214
+00:29:43,000 --> 00:29:47,000
+Okay, so here is our
+
+215
+00:29:47,000 --> 00:29:50,000
+our dictionary that shows our graph
+
+216
+00:29:50,000 --> 00:29:52,000
+And this line right here
+
+217
+00:29:52,000 --> 00:29:56,000
+And our order that we visited
+
+218
+00:29:56,000 --> 00:29:58,000
+was Ballard
+
+219
+00:29:58,000 --> 00:30:00,000
+Downtown
+
+220
+00:30:00,000 --> 00:30:02,000
+Fremont
+
+221
+00:30:02,000 --> 00:30:04,000
+Capitol Hill
+
+222
+00:30:04,000 --> 00:30:05,000
+Soto
+
+223
+00:30:05,000 --> 00:30:18,000
+West Seattle, and then you district. And I'm pretty sure that's the same order that we saw when we did our when we walked through it in the
+
+224
+00:30:18,000 --> 00:30:23,000
+With the scribbles in the demo
+
+225
+00:30:23,000 --> 00:30:28,000
+Anyone want to either correct or confirm that
+
+226
+00:30:28,000 --> 00:30:31,000
+for me
+
+227
+00:30:31,000 --> 00:30:33,000
+And
+
+228
+00:30:33,000 --> 00:30:37,000
+Does everyone see how this is a breath-first search?
+
+229
+00:30:37,000 --> 00:30:40,000
+We visit Ballard.
+
+230
+00:30:40,000 --> 00:30:49,000
+and then downtown, and then Fremont. So Ballard. We see we've visited all of the neighbors of of Ballard first.
+
+231
+00:30:49,000 --> 00:30:56,000
+And then from downtown, we're going to visit all the neighbors of downtown. So that's going to include Fremont
+
+232
+00:30:56,000 --> 00:31:01,000
+Capitol Hill, Soto and West Seattle
+
+233
+00:31:01,000 --> 00:31:04,000
+And then
+
+234
+00:31:04,000 --> 00:31:16,000
+Fremont. We're going to visit all of the neighbors of Fremont that we haven't yet visited, and U District was the only one.
+
+235
+00:31:16,000 --> 00:31:17,000
+Okay.
+
+236
+00:31:17,000 --> 00:31:27,000
+Any questions, comments? Does anyone want to see this repeated again with maybe a different starting note?
+
+237
+00:31:27,000 --> 00:31:38,000
+How are y'all doing?
+
+238
+00:31:38,000 --> 00:31:52,000
+Okay, got a thumbs up, couple of thumbs up. What this does for us. What this does for us is it gives us that breadth first search traversal of our graph
+
+239
+00:31:52,000 --> 00:32:07,000
+And you can see here we had to use a cue to help us keep track of which nodes we have yet to visit. And then we also kept this list that told us
+
+240
+00:32:07,000 --> 00:32:10,000
+what nodes we have already visited.
+
+241
+00:32:10,000 --> 00:32:18,000
+What this doesn't tell us, which it really could, it should be able to tell us a path
+
+242
+00:32:18,000 --> 00:32:31,000
+from the node we started at, Ballard, to any other node in the graph, because we did a breadth first search, so we… we… we
+
+243
+00:32:31,000 --> 00:32:37,000
+did a traversal from Ballard to every other node in the graph
+
+244
+00:32:37,000 --> 00:32:51,000
+But while we might be able to visually see what the path might be. We can't recover it from the code that we've written so far. So let's extend this code
+
+245
+00:32:51,000 --> 00:32:54,000
+so that we can recover the path.
+
+246
+00:32:54,000 --> 00:32:59,000
+so that if we wanted to know the path between Ballard and Soto
+
+247
+00:32:59,000 --> 00:33:03,000
+We would be able to report that back.
+
+248
+00:33:03,000 --> 00:33:06,000
+Does that make sense?
+
+249
+00:33:06,000 --> 00:33:16,000
+Okay, anyone ask a clarifying question if that doesn't make sense. But what we're going to do is try to put in here what
+
+250
+00:33:16,000 --> 00:33:25,000
+A little bit of extra bookkeeping so that we can recover a path from this.
+
+251
+00:33:25,000 --> 00:33:37,000
+And what I'm going to do with this, I think how I'm going to do it is add a parent.
+
+252
+00:33:37,000 --> 00:33:40,000
+Okay, so
+
+253
+00:33:40,000 --> 00:33:49,000
+What do we see here? I called it parent, and it's a dictionary. I'm going to start with
+
+254
+00:33:49,000 --> 00:33:53,000
+One entry in our dictionary
+
+255
+00:33:53,000 --> 00:34:00,000
+for the start node, and I'm saying… I'm giving it a value of none. So what this is
+
+256
+00:34:00,000 --> 00:34:03,000
+We're going to keep our dictionary
+
+257
+00:34:03,000 --> 00:34:09,000
+A dictionary is going to keep track of every node and who the parent was.
+
+258
+00:34:09,000 --> 00:34:20,000
+So now every time we go through and we actually visit a node, we're going to remember who the parent was
+
+259
+00:34:20,000 --> 00:34:28,000
+And once we have that, we'll be able to use this parent dictionary to help us recover the path.
+
+260
+00:34:28,000 --> 00:34:56,000
+Anyone, can anyone tell me where would you add an entry to the parent dictionary?
+
+261
+00:34:56,000 --> 00:35:02,000
+Okay.
+
+262
+00:35:02,000 --> 00:35:08,000
+I think where we really want to put this in is
+
+263
+00:35:08,000 --> 00:35:16,000
+Just double checking my logic here.
+
+264
+00:35:16,000 --> 00:35:26,000
+We haven't visited it yet
+
+265
+00:35:26,000 --> 00:35:33,000
+I think this is where we want. I think this is where we want it.
+
+266
+00:35:33,000 --> 00:35:38,000
+Is that
+
+267
+00:35:38,000 --> 00:35:44,000
+Before when we add it to be visited
+
+268
+00:35:44,000 --> 00:35:51,000
+I don't know. Anyone want to correct me on this
+
+269
+00:35:51,000 --> 00:35:53,000
+Yay!
+
+270
+00:35:53,000 --> 00:36:02,000
+I'm going to put it here.
+
+271
+00:36:02,000 --> 00:36:05,000
+Parent of
+
+272
+00:36:05,000 --> 00:36:12,000
+Neighbor equals source
+
+273
+00:36:12,000 --> 00:36:17,000
+What's my hesitant? What's my hesitancy on this? What could go wrong?
+
+274
+00:36:17,000 --> 00:36:19,000
+me putting this here
+
+275
+00:36:19,000 --> 00:36:29,000
+And line 51.
+
+276
+00:36:29,000 --> 00:36:32,000
+What am I looking for? What am I trying to
+
+277
+00:36:32,000 --> 00:36:41,000
+Check
+
+278
+00:36:41,000 --> 00:36:47,000
+I want to make sure that I don't
+
+279
+00:36:47,000 --> 00:36:51,000
+I want to add it… add the parent
+
+280
+00:36:51,000 --> 00:37:00,000
+The first time, I want to specify the parent the first time that we see it so that if we add
+
+281
+00:37:00,000 --> 00:37:04,000
+neighbor to the
+
+282
+00:37:04,000 --> 00:37:06,000
+If we add it
+
+283
+00:37:06,000 --> 00:37:08,000
+Later
+
+284
+00:37:08,000 --> 00:37:10,000
+that we don't
+
+285
+00:37:10,000 --> 00:37:13,000
+Replace the parent.
+
+286
+00:37:13,000 --> 00:37:17,000
+Because remember when we did our walkthrough, I kept on adding
+
+287
+00:37:17,000 --> 00:37:24,000
+you district and downtown a whole bunch of times, and we kept on ignoring it because they had already been visited
+
+288
+00:37:24,000 --> 00:37:31,000
+That's what I'm worried about here. So I'm going to leave this here. It might be wrong. I might
+
+289
+00:37:31,000 --> 00:37:38,000
+I might double check it and try to fix it. I might leave it because of time, but let's see.
+
+290
+00:37:38,000 --> 00:37:52,000
+Let's see what happens. And then we are going to return already visited, and we're also going to return parent.
+
+291
+00:37:52,000 --> 00:37:59,000
+Okay, so here, this is what we this is the order that we
+
+292
+00:37:59,000 --> 00:38:04,000
+This is the order that we
+
+293
+00:38:04,000 --> 00:38:34,000
+Visit our nodes, and this was the parent. I'm going to write a little helper function here that populate or that reads this parent dictionary and reports the path back.
+
+294
+00:39:09,000 --> 00:39:36,000
+And we did our BFS here. Do this
+
+295
+00:39:36,000 --> 00:39:38,000
+Okay
+
+296
+00:39:38,000 --> 00:40:00,000
+I'm assuming y'all are following along. I'm going to run this real quick and see if we get the right path here. I think the only thing that might is if we put if we assign the parent at the wrong time. But let's see what happens
+
+297
+00:40:00,000 --> 00:40:14,000
+Tubble is not callable
+
+298
+00:40:14,000 --> 00:40:20,000
+Have to take the
+
+299
+00:40:20,000 --> 00:40:27,000
+Results of fun and the
+
+300
+00:40:27,000 --> 00:40:33,000
+Target where we're going to. We're going to Soto.
+
+301
+00:40:33,000 --> 00:40:40,000
+Or West Seattle. West Seattle.
+
+302
+00:40:40,000 --> 00:40:45,000
+Okay, so is this the order that we went?
+
+303
+00:40:45,000 --> 00:40:58,000
+Is this correct? Oh, wait.
+
+304
+00:40:58,000 --> 00:41:01,000
+Oh,
+
+305
+00:41:01,000 --> 00:41:06,000
+What's going on? Did I get it right?
+
+306
+00:41:06,000 --> 00:41:08,000
+No
+
+307
+00:41:08,000 --> 00:41:11,000
+Again, an infinite loop in there somewhere.
+
+308
+00:41:11,000 --> 00:41:37,000
+Okay, got an infinite loop in there somewhere. Not quite sure where it is. Anyone see anything that might make it make sense? Did anyone notice anything? Anything stick out to anyone
+
+309
+00:41:37,000 --> 00:41:45,000
+Okay. I suspect I'm a little concerned that I may have put the parent in the wrong place.
+
+310
+00:41:45,000 --> 00:41:52,000
+Divide visiting the parent while iterating through the neighbors. Yeah, okay.
+
+311
+00:41:52,000 --> 00:41:54,000
+Yeah
+
+312
+00:41:54,000 --> 00:41:58,000
+Suggestions on where I put this.
+
+313
+00:41:58,000 --> 00:42:23,000
+So not, Kyung, I think you mean not putting this not doing this in line 51, putting this somewhere else.
+
+314
+00:42:23,000 --> 00:42:29,000
+Anyone have a suggestion?
+
+315
+00:42:29,000 --> 00:42:38,000
+Had the parent to visited
+
+316
+00:42:38,000 --> 00:42:52,000
+Okay, I'm thinking about that like
+
+317
+00:42:52,000 --> 00:42:56,000
+Parents of neighbor equals service
+
+318
+00:42:56,000 --> 00:43:00,000
+So the parent is already unvisited
+
+319
+00:43:00,000 --> 00:43:04,000
+By the time we get here
+
+320
+00:43:04,000 --> 00:43:06,000
+Is that what you meant?
+
+321
+00:43:06,000 --> 00:43:13,000
+Or did you mean something else?
+
+322
+00:43:13,000 --> 00:43:19,000
+Okay, so I might I'm going to put a pin in this just because we're almost to the break.
+
+323
+00:43:19,000 --> 00:43:30,000
+And I will double check this. I will I've got my sample code that I will refer to. But
+
+324
+00:43:30,000 --> 00:43:40,000
+I have my sample code that is the end state that works, and then I like to build it up as we're going through it in class. So I'll figure out what I'm missing here during the break.
+
+325
+00:43:40,000 --> 00:43:41,000
+But
+
+326
+00:43:41,000 --> 00:43:46,000
+One thing I wanted to do before we got to the break was
+
+327
+00:43:46,000 --> 00:43:50,000
+Similar to what we did with
+
+328
+00:43:50,000 --> 00:44:01,000
+With trees, we started with… we had both our breadth first search and we had our depth first search, or traversals. I wanted to
+
+329
+00:44:01,000 --> 00:44:06,000
+do a depth-first search as well.
+
+330
+00:44:06,000 --> 00:44:09,000
+With our
+
+331
+00:44:09,000 --> 00:44:11,000
+with our
+
+332
+00:44:11,000 --> 00:44:15,000
+traversal. And so our depth first search
+
+333
+00:44:15,000 --> 00:44:31,000
+If we were to have do, if we were to do a depth first search starting in Ballard, we go Ballard, we'd go downtown, we'd go West Seattle, we'd go Soto. We'd keep on going down until we can't go further
+
+334
+00:44:31,000 --> 00:44:38,000
+So we'd go Ballard downtown West Seattle, Soto or maybe downtown Soto, West Seattle, if we're going alphabetically.
+
+335
+00:44:38,000 --> 00:44:46,000
+And then we go back up to Ballard, and we'd go to Fremont, and then probably downtown, but we've already been there, so we don't.
+
+336
+00:44:46,000 --> 00:44:54,000
+So we go to U district, and then we go to Capitol Hill. So we're going to get a different flow through
+
+337
+00:44:54,000 --> 00:44:58,000
+But again, like with our
+
+338
+00:44:58,000 --> 00:45:10,000
+like, with our tree traversals, the only thing that changes is the order that we visit the nodes, which we get by using a different data structure to keep track of
+
+339
+00:45:10,000 --> 00:45:15,000
+the nodes to be visited. and instead of using a queue.
+
+340
+00:45:15,000 --> 00:45:20,000
+To do the breath first search when we do the depth first, we're going to use a stack
+
+341
+00:45:20,000 --> 00:45:25,000
+So I am going to copy and paste this
+
+342
+00:45:25,000 --> 00:45:30,000
+And I'm going to keep the path to
+
+343
+00:45:30,000 --> 00:45:37,000
+I'm going to do this, make this depth first search
+
+344
+00:45:37,000 --> 00:45:44,000
+We're going to keep our already visited. We're going to keep the parent. I'll double check it at the break and fix it.
+
+345
+00:45:44,000 --> 00:45:53,000
+And are to be visited, instead of it being a queue, we're going to make it a stack which in
+
+346
+00:45:53,000 --> 00:45:59,000
+Python world means we're going to use a list.
+
+347
+00:45:59,000 --> 00:46:03,000
+We're going to put that first node in the list
+
+348
+00:46:03,000 --> 00:46:09,000
+As our starting point. And
+
+349
+00:46:09,000 --> 00:46:16,000
+We're gonna start
+
+350
+00:46:16,000 --> 00:46:30,000
+Thanks, I'm duplicating code, which I absolutely am. Okay. While to be visited. And here we're not going to pop left. We're just going to pop
+
+351
+00:46:30,000 --> 00:46:34,000
+And if source is
+
+352
+00:46:34,000 --> 00:46:50,000
+Not
+
+353
+00:46:50,000 --> 00:46:53,000
+Pop
+
+354
+00:46:53,000 --> 00:46:56,000
+Source kids visited
+
+355
+00:46:56,000 --> 00:47:03,000
+If it's not already visited, we're going to visit it
+
+356
+00:47:03,000 --> 00:47:08,000
+And we're going to
+
+357
+00:47:08,000 --> 00:47:16,000
+Put for neighbor and sorted graph of source.
+
+358
+00:47:16,000 --> 00:47:19,000
+And here
+
+359
+00:47:19,000 --> 00:47:23,000
+Are we on time?
+
+360
+00:47:23,000 --> 00:47:35,000
+There's a couple things I might want to tweak on this. Does anyone see anything we want to tweak on this other than we're going to ignore the parent right now?
+
+361
+00:47:35,000 --> 00:47:43,000
+But I'm going to… I'm gonna run this with our depth first search, and then we'll… we will see
+
+362
+00:47:43,000 --> 00:47:49,000
+what comes out and what we might want to tweak.
+
+363
+00:47:49,000 --> 00:47:58,000
+I'm not going to do the path to right now.
+
+364
+00:47:58,000 --> 00:48:03,000
+We'll come back to that
+
+365
+00:48:03,000 --> 00:48:11,000
+Couple spots, and then we're going to say DFS
+
+366
+00:48:11,000 --> 00:48:16,000
+Results equals DFS
+
+367
+00:48:16,000 --> 00:48:28,000
+Ballard. And we're going to print results of zero.
+
+368
+00:48:28,000 --> 00:48:43,000
+Okay, so now I have just all I have done is swapped our queue for a stack, and I haven't changed anything else. So we're going to see how similarly
+
+369
+00:48:43,000 --> 00:48:50,000
+or how it performs. Does it give us what we want?
+
+370
+00:48:50,000 --> 00:49:00,000
+That's like, wait a second, this looks exactly the same. That can't be right. It's not because we have to print out
+
+371
+00:49:00,000 --> 00:49:04,000
+DFS results rather than the BFS result.
+
+372
+00:49:04,000 --> 00:49:05,000
+Okay
+
+373
+00:49:05,000 --> 00:49:23,000
+So I'm going to look at this and try to figure out if this is… confirm that this is a depth-first search. We started at Ballard, we went to Fremont, we went to U District, we went to Capitol Hill, we went to downtown, we went to West Seattle, we went to Soto
+
+374
+00:49:23,000 --> 00:49:33,000
+Does that look like a depth first search
+
+375
+00:49:33,000 --> 00:49:37,000
+Looks like that's a depth-first search to me.
+
+376
+00:49:37,000 --> 00:49:43,000
+We never hit any previous
+
+377
+00:49:43,000 --> 00:49:49,000
+any previous nodes we visited each node once, and we started
+
+378
+00:49:49,000 --> 00:49:59,000
+Ballard, Fremont, U District, Capitol Hill, downtown, West Seattle, Soto. What did we see that was a little, a little
+
+379
+00:49:59,000 --> 00:50:05,000
+Was there anything unexpected or a little bit different that felt a little bit different?
+
+380
+00:50:05,000 --> 00:50:06,000
+With our
+
+381
+00:50:06,000 --> 00:50:10,000
+Depth first search.
+
+382
+00:50:10,000 --> 00:50:13,000
+So one thing that stuck out to me
+
+383
+00:50:13,000 --> 00:50:26,000
+Was that we went Ballard, Fremont, U District. And one of the things that I noticed when we did our
+
+384
+00:50:26,000 --> 00:50:29,000
+Our breadth first search
+
+385
+00:50:29,000 --> 00:50:34,000
+was that you district ended up being the very last node we visited
+
+386
+00:50:34,000 --> 00:50:41,000
+Because we were visiting our neighbor nodes in alphabetical order.
+
+387
+00:50:41,000 --> 00:50:42,000
+And
+
+388
+00:50:42,000 --> 00:50:45,000
+By
+
+389
+00:50:45,000 --> 00:50:52,000
+Putting by choosing a deterministic order to visit our neighbors.
+
+390
+00:50:52,000 --> 00:50:57,000
+That that gave us a particular ordering, right?
+
+391
+00:50:57,000 --> 00:51:01,000
+And that was nice, but with our
+
+392
+00:51:01,000 --> 00:51:12,000
+We did the same thing for our depth-first search. We sorted the neighbors so that we were always visiting the neighbors in the same order.
+
+393
+00:51:12,000 --> 00:51:17,000
+But because we're using a stack
+
+394
+00:51:17,000 --> 00:51:29,000
+Remember, it kind of gets flipped around. So here I actually probably don't want sorted order. I probably want it in reversed sorted
+
+395
+00:51:29,000 --> 00:51:32,000
+order.
+
+396
+00:51:32,000 --> 00:51:41,000
+So I'm just going to hit a reverse on there. I'm going to hit run. And here, what we see now that we got, we had Ballard
+
+397
+00:51:41,000 --> 00:51:43,000
+downtown
+
+398
+00:51:43,000 --> 00:51:48,000
+Capitol Hill, U District, Fremont
+
+399
+00:51:48,000 --> 00:51:53,000
+And then, so that was one
+
+400
+00:51:53,000 --> 00:51:55,000
+loop through
+
+401
+00:51:55,000 --> 00:52:02,000
+And we ended at Fremont because we've already visited Ballard, and we had already visited downtown.
+
+402
+00:52:02,000 --> 00:52:04,000
+So now
+
+403
+00:52:04,000 --> 00:52:11,000
+We would have gone back up, and now we visit Soto, and then West Seattle last
+
+404
+00:52:11,000 --> 00:52:22,000
+So that would have been our depth first search. And because we reversed that over, then reversed the ordering of our neighbors, we then
+
+405
+00:52:22,000 --> 00:52:26,000
+Traverse our
+
+406
+00:52:26,000 --> 00:52:31,000
+Traverse in a slightly different order. And here we saw that
+
+407
+00:52:31,000 --> 00:52:35,000
+This first chunk gave us a
+
+408
+00:52:35,000 --> 00:52:41,000
+Excuse me, gave us a loop. We identified a cycle in the graph
+
+409
+00:52:41,000 --> 00:52:57,000
+And we got through that loop and then kind of went back up. You district doesn't have any other unvisited neighbors. Capitol Hill doesn't have any other unvisited neighbors downtown. Oh, look, downtown has another has unvisited neighbors
+
+410
+00:52:57,000 --> 00:53:00,000
+And if we're going to visit them in
+
+411
+00:53:00,000 --> 00:53:07,000
+Alphabetical order, that would give us Soto, and that would give us West Seattle. So that's our depth-first search
+
+412
+00:53:07,000 --> 00:53:10,000
+Any questions?
+
+413
+00:53:10,000 --> 00:53:18,000
+Comments
+
+414
+00:53:18,000 --> 00:53:32,000
+Okay, so we're going to take our break. And when we come back, I'm going to take a double check at this parent thing and make sure we're populating it properly and do the recovery path.
+
+415
+00:53:32,000 --> 00:53:44,000
+And I'll run that briefly when we come back, and then we will go through some common things that we do with a graph
+
+416
+00:53:44,000 --> 00:53:49,000
+Those include reachability. Can you reach one node from another node?
+
+417
+00:53:49,000 --> 00:53:56,000
+A connected component. Can you if you are in one part of the graph, can you get to another part of the graph?
+
+418
+00:53:56,000 --> 00:54:02,000
+And then we will do Dijkstra's algorithm. We'll walk through Dijkstra's algorithm.
+
+419
+00:54:02,000 --> 00:54:09,000
+Which tells us how to get the shortest path between two nodes in a graph.
+
+420
+00:54:09,000 --> 00:54:22,000
+Can I see a show of hands of who has seen Dijkstra's algorithm before, who's comfortable, familiar with Dijkstra's algorithm?
+
+421
+00:54:22,000 --> 00:54:23,000
+Okay.
+
+422
+00:54:23,000 --> 00:54:28,000
+Go one thumbs up
+
+423
+00:54:28,000 --> 00:54:38,000
+Is that fair to assume that no one else is seeing Dijkstra's before?
+
+424
+00:54:38,000 --> 00:54:44,000
+Okay, well, when we come back at 5:32, we will look at Dijkstra's algorithm
+
+425
+00:54:44,000 --> 00:55:14,000
+Okay, nice break.
+
+426
+01:05:29,000 --> 01:05:36,000
+Okay, coming back. Let me
+
+427
+01:05:36,000 --> 01:05:41,000
+Let me resume. Okay.
+
+428
+01:05:41,000 --> 01:05:46,000
+And I have now, I did
+
+429
+01:05:46,000 --> 01:05:58,000
+What we're missing before was that ability to reconstruct the reconstruct the
+
+430
+01:05:58,000 --> 01:06:01,000
+The path
+
+431
+01:06:01,000 --> 01:06:16,000
+And I did I kept adding the neighbor in the right place, but instead I checked earlier on and I'm not putting the change I made is that I'm not putting
+
+432
+01:06:16,000 --> 01:06:30,000
+the… a node in the queue, if we've already visited it, if we've already seen it before, or if it's already been, put into the queue. So basically, I'm not putting it in the queue multiple times.
+
+433
+01:06:30,000 --> 01:06:40,000
+And that was the thing I was worried about with my implementation, because if like when we did the the walkthrough
+
+434
+01:06:40,000 --> 01:06:55,000
+I just kept putting the nodes in the queue multiple times. And every time we put a node in the queue, we were updating the parent. And that led to some weird stuff. So now
+
+435
+01:06:55,000 --> 01:07:07,000
+This time I only put the I only made sure that the node ever goes into the queue one time. So we set the parent one time. and then we had a nice parent
+
+436
+01:07:07,000 --> 01:07:13,000
+dictionary here, and when I run this
+
+437
+01:07:13,000 --> 01:07:17,000
+Come back down here, we still have our graph.
+
+438
+01:07:17,000 --> 01:07:21,000
+And we have a result from our depth breadth first search
+
+439
+01:07:21,000 --> 01:07:38,000
+And here this was the order that we visited our nodes in when we're going breadth first. We're going Ballard, downtown, Fremont, Capitol Hill
+
+440
+01:07:38,000 --> 01:07:52,000
+Ballard downtown Fremont, Capitol Hill, Soto, West Seattle, and then U District. And then when I wanted, after we did that, when I wanted to know how to get from Ballard to West Seattle
+
+441
+01:07:52,000 --> 01:07:58,000
+We could recover that by
+
+442
+01:07:58,000 --> 01:08:00,000
+Our
+
+443
+01:08:00,000 --> 01:08:17,000
+path to where we are basically saying, Okay, what's the parent of West Seattle? What parent of West Seattle is downtown. The parent of what's the parent of downtown Ballard is the parent of downtown, and that's how we recover the path
+
+444
+01:08:17,000 --> 01:08:26,000
+So we need to do this as well when we're keeping track of whenever we're doing graph traversals.
+
+445
+01:08:26,000 --> 01:08:37,000
+So this is this is why a graph traversal is a little bit more complex than a tree traversal. The ideas are the same. The breadth first versus the depth first
+
+446
+01:08:37,000 --> 01:08:58,000
+But because we can have cycles in our graph, that's where it can get a little bit more complex. And so we have to do things like keep track of if we have already visited a node or not, and we have to do things like keep track of parents or some other kind of data so that we
+
+447
+01:08:58,000 --> 01:09:04,000
+Keep track of how to find or recover a path through the graph
+
+448
+01:09:04,000 --> 01:09:09,000
+So when it comes to our graph, it's just a little bit more complex.
+
+449
+01:09:09,000 --> 01:09:15,000
+We always have a little bit more bookkeeping to do
+
+450
+01:09:15,000 --> 01:09:32,000
+Any questions, comments right now?
+
+451
+01:09:32,000 --> 01:09:45,000
+Okay, so once we have this idea, so we talked about the breath first search, breath first allows us to determine if we can go
+
+452
+01:09:45,000 --> 01:09:52,000
+from one point in a graph to another node in a graph.
+
+453
+01:09:52,000 --> 01:09:58,000
+Another thing that let me re-share my
+
+454
+01:09:58,000 --> 01:10:24,000
+Let me share my screen.
+
+455
+01:10:24,000 --> 01:10:33,000
+And we're not going to go into this too much, but we might have
+
+456
+01:10:33,000 --> 01:10:38,000
+So with our graph
+
+457
+01:10:38,000 --> 01:10:46,000
+We might want to know if our reachability
+
+458
+01:10:46,000 --> 01:10:55,000
+That's one thing
+
+459
+01:10:55,000 --> 01:11:00,000
+Can I go from one node to another node
+
+460
+01:11:00,000 --> 01:11:11,000
+Another thing is connected components.
+
+461
+01:11:11,000 --> 01:11:18,000
+And that is
+
+462
+01:11:18,000 --> 01:11:20,000
+If we have
+
+463
+01:11:20,000 --> 01:11:23,000
+Are all
+
+464
+01:11:23,000 --> 01:11:28,000
+Are all of the nodes in the graph connected or not?
+
+465
+01:11:28,000 --> 01:11:44,000
+Now, this is a pretty pretty self-explanatory graph, right? We have all of our neighborhoods connected to each other. But has anyone ever done something like
+
+466
+01:11:44,000 --> 01:11:52,000
+See, what about if I put on here Bainbridge?
+
+467
+01:11:52,000 --> 01:11:54,000
+Next.
+
+468
+01:11:54,000 --> 01:12:02,000
+Bainbridge or I could put a note here of Victoria.
+
+469
+01:12:02,000 --> 01:12:05,000
+Okay.
+
+470
+01:12:05,000 --> 01:12:15,000
+There's well, I guess, can you draw? I guess you can drive all the way around to to Bainbridge, but the most part, right?
+
+471
+01:12:15,000 --> 01:12:22,000
+We have Bain Bridge over here. And if our edges
+
+472
+01:12:22,000 --> 01:12:26,000
+are representing roads
+
+473
+01:12:26,000 --> 01:12:33,000
+Just go with me here that there are no roads to Bainbridge.
+
+474
+01:12:33,000 --> 01:12:46,000
+We have a ferry connection, which is great. And over here, maybe once you get over to the peninsula, you get to Bainbridge, you have Poles Bowl
+
+475
+01:12:46,000 --> 01:12:54,000
+And there's there is a road from Bainbridge to Polesbo. Once you get over to Bainbridge, you can go to Polesbo.
+
+476
+01:12:54,000 --> 01:13:00,000
+And then we also have Victoria up here, which again
+
+477
+01:13:00,000 --> 01:13:04,000
+You can't, you can't drive to Victoria
+
+478
+01:13:04,000 --> 01:13:15,000
+Maybe. Can you go? Can you drive? Why am I second? Can you drive to Victoria by going all the way around? Anyone know? I just completely blanked on that while we're talking about this.
+
+479
+01:13:15,000 --> 01:13:25,000
+I'm going to pretend not that there's always some body of water you need to cross, but
+
+480
+01:13:25,000 --> 01:13:36,000
+there's no road that will take us from Seattle to Victoria. There's no road that takes us from, say, West Seattle to Bainbridge or downtown to Bainbridge. There is a ferry
+
+481
+01:13:36,000 --> 01:13:38,000
+So
+
+482
+01:13:38,000 --> 01:13:43,000
+In this map, you can see that we have one component here
+
+483
+01:13:43,000 --> 01:13:48,000
+This is one cluster within our graph that's all connected
+
+484
+01:13:48,000 --> 01:13:52,000
+We have another cluster in our graph that's connected
+
+485
+01:13:52,000 --> 01:13:55,000
+And then we have another cluster in our graph that's connected
+
+486
+01:13:55,000 --> 01:13:59,000
+And that means that
+
+487
+01:13:59,000 --> 01:14:14,000
+And this component that I have circled here. You can you can reach each node from each other. If you're in this component, but there's no way to get to any other components.
+
+488
+01:14:14,000 --> 01:14:20,000
+And that's an important concept.
+
+489
+01:14:20,000 --> 01:14:24,000
+For some kinds of graph problems.
+
+490
+01:14:24,000 --> 01:14:28,000
+And our depth first search
+
+491
+01:14:28,000 --> 01:14:33,000
+allows us to find the groups
+
+492
+01:14:33,000 --> 01:14:39,000
+And to find the groups of nodes that are connected.
+
+493
+01:14:39,000 --> 01:14:48,000
+So that's why we talk about That's one of the things we can do with our depth first search.
+
+494
+01:14:48,000 --> 01:14:57,000
+Our depth research can also help us find cycles in a graph. We kind of saw that when we saw the
+
+495
+01:14:57,000 --> 01:15:00,000
+When we visited the
+
+496
+01:15:00,000 --> 01:15:04,000
+These nodes in this order
+
+497
+01:15:04,000 --> 01:15:06,000
+And
+
+498
+01:15:06,000 --> 01:15:20,000
+Whether we… whether or not we care about a cycle. Does anyone have any ideas, thoughts, experiences where we care about whether or not there is a cycle in a graph?
+
+499
+01:15:20,000 --> 01:15:27,000
+There's one concept in particular I feel like some people may have heard before
+
+500
+01:15:27,000 --> 01:15:33,000
+Anyone ever heard of something called the DAG?
+
+501
+01:15:33,000 --> 01:15:40,000
+We kind of encounter those more frequently these days in a number of tech products
+
+502
+01:15:40,000 --> 01:15:47,000
+Anyone, anyone ever encounter a DAG, a DAG
+
+503
+01:15:47,000 --> 01:15:54,000
+Yeah, directed acyclic graft, exactly.
+
+504
+01:15:54,000 --> 01:16:00,000
+So a directed acyclic graph
+
+505
+01:16:00,000 --> 01:16:02,000
+Raph
+
+506
+01:16:02,000 --> 01:16:05,000
+Is a graph
+
+507
+01:16:05,000 --> 01:16:16,000
+It's a special kind of graph. Directed means all of the edges have directions. They're one way, unless we have an edge back.
+
+508
+01:16:16,000 --> 01:16:22,000
+And acyclic means that there are no cycles in the graph
+
+509
+01:16:22,000 --> 01:16:28,000
+This directed acyclic graph has a very nice property. It ends up looking
+
+510
+01:16:28,000 --> 01:16:32,000
+It ends up allowing us to sort
+
+511
+01:16:32,000 --> 01:16:35,000
+the nodes in a graph
+
+512
+01:16:35,000 --> 01:16:43,000
+And all of the edges are going to point in the same direction.
+
+513
+01:16:43,000 --> 01:16:51,000
+And that allows us to do something like this. I'm going to call this a topological sort.
+
+514
+01:16:51,000 --> 01:17:03,000
+And now I'm just throwing out some vocabulary right now and trying to put this into context. This is not anything that will be on the test or anything. Topological sort
+
+515
+01:17:03,000 --> 01:17:10,000
+But which is something we can do on a DAG.
+
+516
+01:17:10,000 --> 01:17:12,000
+But
+
+517
+01:17:12,000 --> 01:17:17,000
+What we can, what we can do here
+
+518
+01:17:17,000 --> 01:17:20,000
+If we have a directed acyclic graph
+
+519
+01:17:20,000 --> 01:17:24,000
+We can order the items in our graph
+
+520
+01:17:24,000 --> 01:17:30,000
+In such a way as all of the arrows are pointing in the same direction.
+
+521
+01:17:30,000 --> 01:17:41,000
+And this usually represents something like, prerequisites.
+
+522
+01:17:41,000 --> 01:17:44,000
+So this might be something like
+
+523
+01:17:44,000 --> 01:17:52,000
+a class that has a prerequisite of this class. You can't take this class until you've taken this class.
+
+524
+01:17:52,000 --> 01:17:59,000
+You can't take this class until you've taken this class. You can't take this class until you've taken this class.
+
+525
+01:17:59,000 --> 01:18:08,000
+It's going to show our directed acyclic graph is going to show a required order of operations.
+
+526
+01:18:08,000 --> 01:18:19,000
+And a lot of time, these prerequisites, they're not… it's not just a single ordering. It's not that, oh, you have to do this, and then this, and then this, and then this
+
+527
+01:18:19,000 --> 01:18:29,000
+It's just that this is one way that is valid. You know, I could have also I could move
+
+528
+01:18:29,000 --> 01:18:33,000
+Yeah, this one could go over here.
+
+529
+01:18:33,000 --> 01:18:34,000
+Right.
+
+530
+01:18:34,000 --> 01:18:35,000
+And
+
+531
+01:18:35,000 --> 01:18:40,000
+First, we do this, take this class, and then this class, and then this class, and then this class.
+
+532
+01:18:40,000 --> 01:18:48,000
+The only way we can do this, though, is if we know that it is an acyclic graph that represents
+
+533
+01:18:48,000 --> 01:18:52,000
+The requirements that represents the constraints.
+
+534
+01:18:52,000 --> 01:19:07,000
+And, this comes up a lot these days with data processing. A lot of times we have data that we need to process, we have rules that are spelled out that says
+
+535
+01:19:07,000 --> 01:19:15,000
+First, we have to compute this, and then we can compute this. And it's, again, it's not usually a single, you know.
+
+536
+01:19:15,000 --> 01:19:17,000
+single
+
+537
+01:19:17,000 --> 01:19:21,000
+straightforward list. It's a set of constraints.
+
+538
+01:19:21,000 --> 01:19:28,000
+It's a… this thing needs this to be computed first. This needs this to be computed first
+
+539
+01:19:28,000 --> 01:19:32,000
+This needs this to be computed first. Those are the constraints
+
+540
+01:19:32,000 --> 01:19:35,000
+So that's where we care about
+
+541
+01:19:35,000 --> 01:19:42,000
+If we are ever trying to specify
+
+542
+01:19:42,000 --> 01:19:47,000
+A directed acyclic graph that is representing constraints
+
+543
+01:19:47,000 --> 01:19:58,000
+If we ever have a cycle within that graph, we know that we have done something. We've declared something that is impossible.
+
+544
+01:19:58,000 --> 01:20:03,000
+So that's why we might want to have an ability to take this graph
+
+545
+01:20:03,000 --> 01:20:09,000
+and check to see if we can find any cycles in it, because if it… there's a cycle in it
+
+546
+01:20:09,000 --> 01:20:14,000
+It is representing impossible constraints.
+
+547
+01:20:14,000 --> 01:20:18,000
+Okay, gone a little on a tangent here.
+
+548
+01:20:18,000 --> 01:20:21,000
+Let's dive into Dijkstra's algorithm.
+
+549
+01:20:21,000 --> 01:20:26,000
+Any questions, or does anyone have anything they might want to add?
+
+550
+01:20:26,000 --> 01:20:33,000
+To maybe topo sort or directed acyclic graph or other questions on
+
+551
+01:20:33,000 --> 01:20:43,000
+Our graphs
+
+552
+01:20:43,000 --> 01:20:49,000
+Okay, so we have at least one person who has seen Dijkstra's algorithm before.
+
+553
+01:20:49,000 --> 01:20:52,000
+Dijkstra's algorithm
+
+554
+01:20:52,000 --> 01:21:01,000
+is, specifically it's a solution to the SSSP problem.
+
+555
+01:21:01,000 --> 01:21:03,000
+Single
+
+556
+01:21:03,000 --> 01:21:06,000
+Source
+
+557
+01:21:06,000 --> 01:21:09,000
+Shortest
+
+558
+01:21:09,000 --> 01:21:11,000
+Path
+
+559
+01:21:11,000 --> 01:21:24,000
+Single source shortest path. So I'm going to start with our graph again here.
+
+560
+01:21:24,000 --> 01:21:32,000
+And as I look at our as I modify this
+
+561
+01:21:32,000 --> 01:21:34,000
+Just a little bit
+
+562
+01:21:34,000 --> 01:21:35,000
+or
+
+563
+01:21:35,000 --> 01:21:42,000
+Add a little bit more in here. I'm going to
+
+564
+01:21:42,000 --> 01:21:46,000
+Talk about this single source shortest path problem. Single source
+
+565
+01:21:46,000 --> 01:21:48,000
+This means
+
+566
+01:21:48,000 --> 01:21:52,000
+If we start from one place in our graph
+
+567
+01:21:52,000 --> 01:22:04,000
+The shortest path is what is the shortest path from this single source to any other node in the
+
+568
+01:22:04,000 --> 01:22:06,000
+Graph
+
+569
+01:22:06,000 --> 01:22:09,000
+Okay. So
+
+570
+01:22:09,000 --> 01:22:14,000
+We know that we can use breadth first search
+
+571
+01:22:14,000 --> 01:22:16,000
+Breadth-first search is going to give us
+
+572
+01:22:16,000 --> 01:22:20,000
+We will be able to get the
+
+573
+01:22:20,000 --> 01:22:21,000
+The
+
+574
+01:22:21,000 --> 01:22:31,000
+path with the shortest number of edges. So if I want to know Fremont to downtown, I could say, okay.
+
+575
+01:22:31,000 --> 01:22:40,000
+Is this downtown? No. Is this downtown? No. Is this downtown? Yes. Okay, cool. I found
+
+576
+01:22:40,000 --> 01:22:43,000
+I've found
+
+577
+01:22:43,000 --> 01:22:48,000
+The shortest number of paths, the number of edges, the shortest
+
+578
+01:22:48,000 --> 01:22:51,000
+Number of edges
+
+579
+01:22:51,000 --> 01:22:53,000
+To get to a location.
+
+580
+01:22:53,000 --> 01:22:58,000
+But let's look at, let me put on here
+
+581
+01:22:58,000 --> 01:23:01,000
+We have eight
+
+582
+01:23:01,000 --> 01:23:03,000
+10
+
+583
+01:23:03,000 --> 01:23:19,000
+This is not drawn to scale. So you're going to have to read the numbers.
+
+584
+01:23:19,000 --> 01:23:22,000
+So if we were to use
+
+585
+01:23:22,000 --> 01:23:27,000
+breadth first search from Ballard to go to West Seattle
+
+586
+01:23:27,000 --> 01:23:37,000
+It told us, and we saw this in the code that we wrote. It told us go Ballard to downtown to West Seattle.
+
+587
+01:23:37,000 --> 01:23:46,000
+And can we sorry I just lost my
+
+588
+01:23:46,000 --> 01:23:49,000
+That's my window.
+
+589
+01:23:49,000 --> 01:23:59,000
+Am I still sharing?
+
+590
+01:23:59,000 --> 01:24:02,000
+Let's see…
+
+591
+01:24:02,000 --> 01:24:04,000
+What am I sharing?
+
+592
+01:24:04,000 --> 01:24:07,000
+Am I sharing? Can you guys see the
+
+593
+01:24:07,000 --> 01:24:08,000
+Thank you.
+
+594
+01:24:08,000 --> 01:24:11,000
+Okay.
+
+595
+01:24:11,000 --> 01:24:13,000
+I don't know where it went
+
+596
+01:24:13,000 --> 01:24:15,000
+I lost my window
+
+597
+01:24:15,000 --> 01:24:27,000
+But I'm going to just go with it and know that you guys are seeing it. Let me know if you're ever not seeing it.
+
+598
+01:24:27,000 --> 01:24:36,000
+But the code told us the path between Ballard from Ballard to West Seattle is by downtown Ballard
+
+599
+01:24:36,000 --> 01:24:56,000
+to downtown to West Seattle, and this has a distance of 45. Whatever that means. But let's let's stick with that distance.
+
+600
+01:24:56,000 --> 01:25:09,000
+Okay, is that the shortest path between Ballard and West Seattle?
+
+601
+01:25:09,000 --> 01:25:12,000
+So I'm looking at this
+
+602
+01:25:12,000 --> 01:25:18,000
+Is there a
+
+603
+01:25:18,000 --> 01:25:24,000
+shorter path between Ballard and West Seattle
+
+604
+01:25:24,000 --> 01:25:33,000
+Well, I'm looking at 8:15. This is 23. Oh, look, it's shorter to go to downtown
+
+605
+01:25:33,000 --> 01:25:35,000
+from Ballard via Fremont
+
+606
+01:25:35,000 --> 01:25:49,000
+Because it's 25 to go from Ballard to downtown. But it's only 23 to go from Fremont from Ballard to Fremont to downtown.
+
+607
+01:25:49,000 --> 01:25:52,000
+Okay, so
+
+608
+01:25:52,000 --> 01:25:56,000
+That's already seeming a little suspicious.
+
+609
+01:25:56,000 --> 01:25:59,000
+Also, if I'm in downtown
+
+610
+01:25:59,000 --> 01:26:12,000
+I can see it's going to take me 20 minutes to go to West Seattle, or I can go 6 minutes to Soto and 12 minutes to West Seattle. That's only 18 minutes. I saved two minutes by going this way.
+
+611
+01:26:12,000 --> 01:26:29,000
+Okay, so are y'all aligned with me here that this is a problem. This is a problem breadth first search doesn't give us enough because breadth first search told us to go this way. Turns out if we were to do this, this, this, this
+
+612
+01:26:29,000 --> 01:26:36,000
+It's a shorter distance or shorter amount of time to go from Ballard to West Seattle.
+
+613
+01:26:36,000 --> 01:26:38,000
+Okay, so
+
+614
+01:26:38,000 --> 01:26:43,000
+There are cases where breadth first search doesn't work for us.
+
+615
+01:26:43,000 --> 01:26:48,000
+This is where Dijkstra's comes in.
+
+616
+01:26:48,000 --> 01:26:53,000
+And thanks. We're going to go through
+
+617
+01:26:53,000 --> 01:27:00,000
+This is because our breadth first search only looks at the number of links.
+
+618
+01:27:00,000 --> 01:27:09,000
+And Dijkstra's is going to look at the weight of these edges and choose the best combination.
+
+619
+01:27:09,000 --> 01:27:19,000
+Okay, so
+
+620
+01:27:19,000 --> 01:27:20,000
+You know what
+
+621
+01:27:20,000 --> 01:27:29,000
+Meow, trying to decide if I want to start with a smaller example to walk through.
+
+622
+01:27:29,000 --> 01:27:37,000
+But maybe, maybe we'll just do
+
+623
+01:27:37,000 --> 01:27:39,000
+Are y'all
+
+624
+01:27:39,000 --> 01:27:43,000
+Feeling like this might be too big to take on.
+
+625
+01:27:43,000 --> 01:27:48,000
+Yeah, well, let's do it.
+
+626
+01:27:48,000 --> 01:27:52,000
+I am going to
+
+627
+01:27:52,000 --> 01:27:57,000
+We arranged this a little bit because As we are going through
+
+628
+01:27:57,000 --> 01:28:02,000
+We're gonna have to do some record keeping, some… some bookkeeping
+
+629
+01:28:02,000 --> 01:28:20,000
+So we are going to, we're going to keep track of that, and I'm going to draw a pick, draw a table over here.
+
+630
+01:28:20,000 --> 01:28:34,000
+Let's see our table here is going to be
+
+631
+01:28:34,000 --> 01:28:36,000
+colored
+
+632
+01:28:36,000 --> 01:28:40,000
+Fremont
+
+633
+01:28:40,000 --> 01:28:46,000
+New district
+
+634
+01:28:46,000 --> 01:28:51,000
+Downtown
+
+635
+01:28:51,000 --> 01:28:55,000
+So
+
+636
+01:28:55,000 --> 01:28:59,000
+Capitol Hill
+
+637
+01:28:59,000 --> 01:29:05,000
+And West Seattle.
+
+638
+01:29:05,000 --> 01:29:08,000
+Okay, so these are
+
+639
+01:29:08,000 --> 01:29:15,000
+This is… this is gonna just help me keep track of things as we're going through our Dijkstra's
+
+640
+01:29:15,000 --> 01:29:17,000
+Process.
+
+641
+01:29:17,000 --> 01:29:31,000
+What we're going to do is we are keeping track of the best known time.
+
+642
+01:29:31,000 --> 01:29:38,000
+And this is the best time from the source.
+
+643
+01:29:38,000 --> 01:29:45,000
+So we are, our problem is the single source problem. We are saying that Ballard is the source
+
+644
+01:29:45,000 --> 01:30:00,000
+So what we are going to keep track of is how long it takes to get to what is our best known time to go to every location in the graph from our single source, which is Val.
+
+645
+01:30:00,000 --> 01:30:01,000
+So
+
+646
+01:30:01,000 --> 01:30:05,000
+When we start off
+
+647
+01:30:05,000 --> 01:30:13,000
+We know this, all we know off the top of our head to start with, with thinking too much, is we know that
+
+648
+01:30:13,000 --> 01:30:15,000
+The distance
+
+649
+01:30:15,000 --> 01:30:19,000
+The time it takes to get to Ballard from Ballard is 0.
+
+650
+01:30:19,000 --> 01:30:22,000
+And we know that because we're starting in Ballard
+
+651
+01:30:22,000 --> 01:30:24,000
+But
+
+652
+01:30:24,000 --> 01:30:35,000
+Until we start looking at all of these edges, we actually have no idea how long it takes us to get to any of these others. So I'm going to call it infinity
+
+653
+01:30:35,000 --> 01:30:37,000
+Any other node in the graph
+
+654
+01:30:37,000 --> 01:30:47,000
+It's gonna take a whole lot, a lot of time. I don't know how long. I'm just going to call it infinity for now. So I start off by saying, okay.
+
+655
+01:30:47,000 --> 01:30:51,000
+What I'm keeping track of is that it's infinity.
+
+656
+01:30:51,000 --> 01:30:52,000
+So
+
+657
+01:30:52,000 --> 01:31:00,000
+Now I'm going to go into my my algorithm, my repeated cycle over and over.
+
+658
+01:31:00,000 --> 01:31:04,000
+And what the repetition is
+
+659
+01:31:04,000 --> 01:31:11,000
+I am going to take, I'm going to identify the node that has the shortest
+
+660
+01:31:11,000 --> 01:31:13,000
+Time to it.
+
+661
+01:31:13,000 --> 01:31:19,000
+And since 0 is smaller than infinity, we're going to start with this node
+
+662
+01:31:19,000 --> 01:31:22,000
+And I'm going to visit this node
+
+663
+01:31:22,000 --> 01:31:26,000
+And I'm going to check each of its neighbors
+
+664
+01:31:26,000 --> 01:31:31,000
+And I'm going to say, if I visit this node, is it
+
+665
+01:31:31,000 --> 01:31:38,000
+What I'm going to update the time it takes to get to any of its neighbors.
+
+666
+01:31:38,000 --> 01:31:45,000
+So we start with Ballard because Ballard's the only node we have with a
+
+667
+01:31:45,000 --> 01:31:47,000
+time of zero
+
+668
+01:31:47,000 --> 01:31:54,000
+So I started Ballard over here. I look at its neighbors. I've got Fremont and I've got downtown.
+
+669
+01:31:54,000 --> 01:31:57,000
+And I say, Okay, if I'm in Ballard
+
+670
+01:31:57,000 --> 01:32:00,000
+And I go to Fremont
+
+671
+01:32:00,000 --> 01:32:03,000
+The time it takes me to get to Fremont
+
+672
+01:32:03,000 --> 01:32:10,000
+Is the time it took me to get to Ballard plus 8.
+
+673
+01:32:10,000 --> 01:32:12,000
+You with me?
+
+674
+01:32:12,000 --> 01:32:15,000
+So
+
+675
+01:32:15,000 --> 01:32:18,000
+All right
+
+676
+01:32:18,000 --> 01:32:23,000
+Time to Fremont
+
+677
+01:32:23,000 --> 01:32:27,000
+Equals
+
+678
+01:32:27,000 --> 01:32:32,000
+Time to Ballard.
+
+679
+01:32:32,000 --> 01:32:36,000
+Plus
+
+680
+01:32:36,000 --> 01:32:38,000
+Time
+
+681
+01:32:38,000 --> 01:32:42,000
+of Ballard.
+
+682
+01:32:42,000 --> 01:32:47,000
+To you, Fremont
+
+683
+01:32:47,000 --> 01:32:52,000
+Yeah, with me
+
+684
+01:32:52,000 --> 01:32:59,000
+So I look at this and I say, okay, cool. The time to Ballard is zero.
+
+685
+01:32:59,000 --> 01:33:04,000
+The time between Ballard and Fremont is 8.
+
+686
+01:33:04,000 --> 01:33:13,000
+And so therefore the time to go to Fremont is going to be zero plus zero plus eight.
+
+687
+01:33:13,000 --> 01:33:19,000
+Is 0 plus 8 smaller than infinity?
+
+688
+01:33:19,000 --> 01:33:21,000
+Anyone?
+
+689
+01:33:21,000 --> 01:33:23,000
+Yes, yes it is.
+
+690
+01:33:23,000 --> 01:33:28,000
+So at this point, I say, Okay, cool. I found I have just found
+
+691
+01:33:28,000 --> 01:33:31,000
+a quicker path to Fremont.
+
+692
+01:33:31,000 --> 01:33:37,000
+It's 8. And that's if I go from Ballard to Fremont. It's going to be 8.
+
+693
+01:33:37,000 --> 01:33:39,000
+Cool, great to know.
+
+694
+01:33:39,000 --> 01:33:45,000
+And I do that I'm doing that for both neighbors of Ballard.
+
+695
+01:33:45,000 --> 01:33:51,000
+So I just… I checked the time for Fremont. Now I'm checking the time for downtown.
+
+696
+01:33:51,000 --> 01:33:54,000
+I see that downtown's the neighbor of Ballard
+
+697
+01:33:54,000 --> 01:34:02,000
+And I look and I say, oh, the most I know right now, the best path I have
+
+698
+01:34:02,000 --> 01:34:10,000
+At the best time I can find to get that I have found to go downtown is still infinity. That's in my lookup table.
+
+699
+01:34:10,000 --> 01:34:15,000
+So now I check and see, okay, if the time to get to Ballard was 0.
+
+700
+01:34:15,000 --> 01:34:20,000
+And the time it takes to get to downtown is 25.
+
+701
+01:34:20,000 --> 01:34:29,000
+0 plus 25 is 25. It's smaller than infinity. So I'm going to update this.
+
+702
+01:34:29,000 --> 01:34:35,000
+How you guys doing? Following along?
+
+703
+01:34:35,000 --> 01:34:40,000
+And now I have looked at all of the neighbors of Ballard
+
+704
+01:34:40,000 --> 01:34:45,000
+So I'm done with Ballard for now
+
+705
+01:34:45,000 --> 01:34:50,000
+And now I'm going to repeat that loop again.
+
+706
+01:34:50,000 --> 01:34:58,000
+And what that loop is, is
+
+707
+01:34:58,000 --> 01:35:00,000
+Go to
+
+708
+01:35:00,000 --> 01:35:09,000
+the nearest… the quickest
+
+709
+01:35:09,000 --> 01:35:12,000
+unfinished
+
+710
+01:35:12,000 --> 01:35:15,000
+Node
+
+711
+01:35:15,000 --> 01:35:23,000
+Update the neighbors.
+
+712
+01:35:23,000 --> 01:35:30,000
+So now I'm going to call Ballard Dunn
+
+713
+01:35:30,000 --> 01:35:40,000
+Because we just went to Ballard. And now I'm looking at the rest of my The rest of my list here.
+
+714
+01:35:40,000 --> 01:35:43,000
+And I'm going to go to the node
+
+715
+01:35:43,000 --> 01:35:46,000
+that I can get to quickest
+
+716
+01:35:46,000 --> 01:35:52,000
+Which node can I get to quickest based on these values right now?
+
+717
+01:35:52,000 --> 01:35:59,000
+It's gonna be Fremont. Because Fremont is
+
+718
+01:35:59,000 --> 01:36:03,000
+We know we can get there in 8.
+
+719
+01:36:03,000 --> 01:36:07,000
+So we're going to go to Fremont. We're going to visit Fremont.
+
+720
+01:36:07,000 --> 01:36:12,000
+And we see that Fremont has three neighbors
+
+721
+01:36:12,000 --> 01:36:17,000
+And first, Fremont's first neighbor is Ballard.
+
+722
+01:36:17,000 --> 01:36:21,000
+And we're going to run this same thing again.
+
+723
+01:36:21,000 --> 01:36:23,000
+So I know that
+
+724
+01:36:23,000 --> 01:36:26,000
+takes 8 to get to Fremont
+
+725
+01:36:26,000 --> 01:36:32,000
+And I check and I see, oh
+
+726
+01:36:32,000 --> 01:36:45,000
+It takes 8 to get to Fremont, and 8 is the edge between Fremont and Ballard, so if I were to go Fremont back to Ballard, it would be 8 plus 8, which is 16
+
+727
+01:36:45,000 --> 01:36:52,000
+But we already know that the smallest distance to get to Ballard is 0.
+
+728
+01:36:52,000 --> 01:36:55,000
+So this is kind of a
+
+729
+01:36:55,000 --> 01:36:57,000
+Kind of a
+
+730
+01:36:57,000 --> 01:37:02,000
+useless check to make, but
+
+731
+01:37:02,000 --> 01:37:04,000
+just trying to show a point here.
+
+732
+01:37:04,000 --> 01:37:13,000
+So we're not going to update the distance to ballad because Ballard's already 0.
+
+733
+01:37:13,000 --> 01:37:16,000
+We've got downtown.
+
+734
+01:37:16,000 --> 01:37:27,000
+So it costs 8 to get to Fremont. If we were to take the next step to downtown, it's going to cost 15. So it's going to be 8 plus 15 would be 23.
+
+735
+01:37:27,000 --> 01:37:42,000
+Oh, look, 23. The best that we have that we've seen for downtown so far is 25. 23 is better than 25, so we're going to update this.
+
+736
+01:37:42,000 --> 01:37:47,000
+So that was one of Fremont's neighbors. And now we've got the U district.
+
+737
+01:37:47,000 --> 01:37:52,000
+The time it takes to get to Fremont is eight
+
+738
+01:37:52,000 --> 01:38:01,000
+From Fremont to the U District, we're going to add 10. So that's 18 is 18 smaller than what we know already. Infinity, yes, yes, it is.
+
+739
+01:38:01,000 --> 01:38:03,000
+So we're going to update this
+
+740
+01:38:03,000 --> 01:38:07,000
+To 18.
+
+741
+01:38:07,000 --> 01:38:16,000
+And now we have visited Fremont and all of its neighbors, and I'm going to call Fremont done.
+
+742
+01:38:16,000 --> 01:38:19,000
+And now I'm going to repeat that.
+
+743
+01:38:19,000 --> 01:38:21,000
+Again
+
+744
+01:38:21,000 --> 01:38:36,000
+The next note I visit, I'm going to go to the one that has the smallest number, smallest best time that we haven't finished yet. We've visited these ones already. We've got the check marks next to them. So here from here. Looks like U District is next.
+
+745
+01:38:36,000 --> 01:38:49,000
+Okay, so U district has our Fremont node. We've already finished Fremont. We know we're not going to get any better, so we're done there.
+
+746
+01:38:49,000 --> 01:38:56,000
+And then we have U District to Capitol Hill. U District is 18 to get to the U district.
+
+747
+01:38:56,000 --> 01:39:01,000
+And then another 12 minutes to get to Capitol Hill. That gives us 30
+
+748
+01:39:01,000 --> 01:39:07,000
+30 is smaller than infinity, so we update that.
+
+749
+01:39:07,000 --> 01:39:12,000
+And we are now done with the U District.
+
+750
+01:39:12,000 --> 01:39:14,000
+I now hear
+
+751
+01:39:14,000 --> 01:39:20,000
+I'm going to choose the node that is quickest to get to, which is downtown.
+
+752
+01:39:20,000 --> 01:39:23,000
+And I'm going to check all of downtown's neighbors.
+
+753
+01:39:23,000 --> 01:39:26,000
+And see if I can find anything better.
+
+754
+01:39:26,000 --> 01:39:34,000
+So downtown to Ballard. It's 25
+
+755
+01:39:34,000 --> 01:39:45,000
+So if it were 23 Oh, look. Ballard has already been visited. We don't need to check this one.
+
+756
+01:39:45,000 --> 01:39:56,000
+Sorry, downtown to Fremont. Fremont is already done. We don't need to check that.
+
+757
+01:39:56,000 --> 01:39:58,000
+Capitol Hill
+
+758
+01:39:58,000 --> 01:40:04,000
+Downtown, it takes us 23 to get to downtown.
+
+759
+01:40:04,000 --> 01:40:07,000
+And then another 9 to get to Capitol Hill.
+
+760
+01:40:07,000 --> 01:40:11,000
+23 plus 9 is 32.
+
+761
+01:40:11,000 --> 01:40:17,000
+We have already found a path to Capitol Hill that's only 30
+
+762
+01:40:17,000 --> 01:40:26,000
+So going from downtown to Capitol Hill, that's not any better. So we're not going to update that.
+
+763
+01:40:26,000 --> 01:40:28,000
+Soto
+
+764
+01:40:28,000 --> 01:40:34,000
+to go to downtown is 23, another 6 to Soto, 23 plus sixes
+
+765
+01:40:34,000 --> 01:40:36,000
+29
+
+766
+01:40:36,000 --> 01:40:45,000
+I look here. We have infinity. We're going to update that.
+
+767
+01:40:45,000 --> 01:40:48,000
+And then we're gonna check West Seattle
+
+768
+01:40:48,000 --> 01:41:00,000
+downtown is 23 plus West Seattle, that's 20. So that's going to be 43, 43 is smaller than infinity, so we're going to update that.
+
+769
+01:41:00,000 --> 01:41:03,000
+Okay, now we're done with downtown
+
+770
+01:41:03,000 --> 01:41:07,000
+I'm gonna mark it off
+
+771
+01:41:07,000 --> 01:41:08,000
+Okay.
+
+772
+01:41:08,000 --> 01:41:15,000
+How are y'all doing? Are y'all following along?
+
+773
+01:41:15,000 --> 01:41:22,000
+I'm going to go to Soto because that's the one left that has the smallest number so far.
+
+774
+01:41:22,000 --> 01:41:32,000
+And Soto has downtown, which we've already been to. So we're good on that. Soto to West Seattle.
+
+775
+01:41:32,000 --> 01:41:38,000
+I'm going to take 29 plus 12, which is 31 41.
+
+776
+01:41:38,000 --> 01:41:48,000
+So Soto to West Seattle gives us 41. For West Seattle here, we've got 43. So I'm going to update this
+
+777
+01:41:48,000 --> 01:41:53,000
+And we're done with Soto.
+
+778
+01:41:53,000 --> 01:42:02,000
+Capitol Hill. Oh, sorry. I'm looking at the two we have left, 30 and 41. I'm going to check Capitol Hill.
+
+779
+01:42:02,000 --> 01:42:08,000
+Capitol Hill. I'm looking at its neighbors. I can go to the U district
+
+780
+01:42:08,000 --> 01:42:11,000
+U District is already finished
+
+781
+01:42:11,000 --> 01:42:13,000
+So
+
+782
+01:42:13,000 --> 01:42:22,000
+We're not going to get anything better. and downtown is already finished. So we're not going to get any better for downtown.
+
+783
+01:42:22,000 --> 01:42:25,000
+So now we're done with Capitol Hill
+
+784
+01:42:25,000 --> 01:42:29,000
+And now we have West Seattle
+
+785
+01:42:29,000 --> 01:42:39,000
+West Seattle, our neighbors, downtown already done. Soto already done. So now we're done.
+
+786
+01:42:39,000 --> 01:42:45,000
+And what we see here is that
+
+787
+01:42:45,000 --> 01:42:53,000
+What this gives us, what this table gives us now with our 08, 18, 23, 29, 30, 41
+
+788
+01:42:53,000 --> 01:43:07,000
+This table now contains the best time from our single source in the graph to every other node in the graph.
+
+789
+01:43:07,000 --> 01:43:18,000
+It tells us the best time it takes to get there. So we can use this table and we can look and we can say, okay, how long does it take? What's the best time it takes to get from Ballard to West Seattle?
+
+790
+01:43:18,000 --> 01:43:22,000
+We've got that right here, 41.
+
+791
+01:43:22,000 --> 01:43:28,000
+What's the time it takes to get from Ballard to the U District? Oh, look, 18.
+
+792
+01:43:28,000 --> 01:43:39,000
+What's the time it takes to get from Ballard to Soto? Someone else shouted out or drop it in the chat.
+
+793
+01:43:39,000 --> 01:43:43,000
+That's our time to take to Soto
+
+794
+01:43:43,000 --> 01:43:45,000
+29.
+
+795
+01:43:45,000 --> 01:43:48,000
+Okay, cool. Yes, 29.
+
+796
+01:43:48,000 --> 01:43:55,000
+So going through this process
+
+797
+01:43:55,000 --> 01:43:59,000
+This Dijkstra's algorithm process
+
+798
+01:43:59,000 --> 01:44:02,000
+It allows us
+
+799
+01:44:02,000 --> 01:44:12,000
+As we do this, as we go through this, we are calculating all of the best times from one single node in the graph to every other node in the graph.
+
+800
+01:44:12,000 --> 01:44:18,000
+And from this, we can then recover
+
+801
+01:44:18,000 --> 01:44:25,000
+Once again, just like we saw with our breadth first search, we have to use this to recover the path
+
+802
+01:44:25,000 --> 01:44:37,000
+That is actually the shortest path from our single source to whichever node it is that we're interested in going to.
+
+803
+01:44:37,000 --> 01:44:42,000
+Let me pause for just a second.
+
+804
+01:44:42,000 --> 01:44:45,000
+This is kind of a lot
+
+805
+01:44:45,000 --> 01:44:51,000
+So
+
+806
+01:44:51,000 --> 01:44:56,000
+Let me pause and does anyone have questions?
+
+807
+01:44:56,000 --> 01:45:25,000
+So we've gone through this process
+
+808
+01:45:25,000 --> 01:45:38,000
+How's everyone doing?
+
+809
+01:45:38,000 --> 01:45:44,000
+I want to ask
+
+810
+01:45:44,000 --> 01:45:51,000
+We have now kind of gone through this process of applying Dijkstra's to this graph.
+
+811
+01:45:51,000 --> 01:45:59,000
+And our graph we've represented, we're going to represent that with a dictionary like we've been doing.
+
+812
+01:45:59,000 --> 01:46:03,000
+The dictionary as kind of a lightweight struct.
+
+813
+01:46:03,000 --> 01:46:07,000
+And we know
+
+814
+01:46:07,000 --> 01:46:16,000
+When we did our breadth first search, we and our depth first search, we had to store the nodes to visit
+
+815
+01:46:16,000 --> 01:46:19,000
+in different data structures.
+
+816
+01:46:19,000 --> 01:46:46,000
+So what data structure did we use to store the nodes to visit and the depth first search
+
+817
+01:46:46,000 --> 01:46:50,000
+Our notes to visit
+
+818
+01:46:50,000 --> 01:46:53,000
+Do we use a hash set
+
+819
+01:46:53,000 --> 01:46:56,000
+For our nodes to visit and the depth first search
+
+820
+01:46:56,000 --> 01:47:00,000
+Yeah, we used our Q.
+
+821
+01:47:00,000 --> 01:47:05,000
+For the depth first sorry
+
+822
+01:47:05,000 --> 01:47:11,000
+For the depth first, we used a stack
+
+823
+01:47:11,000 --> 01:47:14,000
+And for the breadth first
+
+824
+01:47:14,000 --> 01:47:17,000
+We used a queue
+
+825
+01:47:17,000 --> 01:47:19,000
+And
+
+826
+01:47:19,000 --> 01:47:23,000
+Each of these, the… the
+
+827
+01:47:23,000 --> 01:47:26,000
+The approach was
+
+828
+01:47:26,000 --> 01:47:28,000
+Visit a node
+
+829
+01:47:28,000 --> 01:47:31,000
+Put its neighbors
+
+830
+01:47:31,000 --> 01:47:36,000
+in… put its neighbors in our data structure.
+
+831
+01:47:36,000 --> 01:47:40,000
+And then while we have more things left in our data structure
+
+832
+01:47:40,000 --> 01:47:42,000
+pop out
+
+833
+01:47:42,000 --> 01:47:48,000
+The next node. Visit that node
+
+834
+01:47:48,000 --> 01:47:49,000
+And
+
+835
+01:47:49,000 --> 01:47:54,000
+It turns out Dijkstra's feels a little bit more complex
+
+836
+01:47:54,000 --> 01:47:58,000
+But Dijkstra's is doing the exact same thing
+
+837
+01:47:58,000 --> 01:48:04,000
+We start out, we put all of our nodes into a data structure
+
+838
+01:48:04,000 --> 01:48:10,000
+While we have more nodes left in that data structure
+
+839
+01:48:10,000 --> 01:48:14,000
+We are going to find the one with the shortest time.
+
+840
+01:48:14,000 --> 01:48:15,000
+To it
+
+841
+01:48:15,000 --> 01:48:25,000
+We're going to visit that node by visiting that node. What we do is we go to that node and we update the distance to each of its neighbors
+
+842
+01:48:25,000 --> 01:48:32,000
+So what data structure does this look like?
+
+843
+01:48:32,000 --> 01:48:40,000
+Or what data structure will give us this functionality?
+
+844
+01:48:40,000 --> 01:48:51,000
+I don't think we talked about it last week. We talked about it two weeks ago, maybe the tail end of trees.
+
+845
+01:48:51,000 --> 01:48:54,000
+This is our, it's not a hash map
+
+846
+01:48:54,000 --> 01:49:00,000
+It starts with an 8
+
+847
+01:49:00,000 --> 01:49:05,000
+Dijkstras. We're going to use a heap
+
+848
+01:49:05,000 --> 01:49:10,000
+So our heap. Our heap will keep us
+
+849
+01:49:10,000 --> 01:49:16,000
+Our heap will give us the characteristic of we put all of these nodes
+
+850
+01:49:16,000 --> 01:49:24,000
+We put all of our nodes into the data structure, and then we want to pop them out in order of
+
+851
+01:49:24,000 --> 01:49:28,000
+Their updated time
+
+852
+01:49:28,000 --> 01:49:30,000
+And that's what a heap
+
+853
+01:49:30,000 --> 01:49:38,000
+For a priority queue is going to give us. So every time we loop through our algorithm
+
+854
+01:49:38,000 --> 01:49:40,000
+We update
+
+855
+01:49:40,000 --> 01:49:44,000
+These times associated with our node
+
+856
+01:49:44,000 --> 01:49:51,000
+And then our heap is going to help us find popping out the one that has the
+
+857
+01:49:51,000 --> 01:49:57,000
+The smallest kind to get to.
+
+858
+01:49:57,000 --> 01:50:04,000
+And I always feel like that's pretty magical because what it means then
+
+859
+01:50:04,000 --> 01:50:09,000
+is that our Dijkstra's algorithm
+
+860
+01:50:09,000 --> 01:50:25,000
+Is the same algorithm as our breadth first search. It's the same algorithm as our depth first search. All we're doing is changing that data structure that we're using that controls the order that we visit our nodes in
+
+861
+01:50:25,000 --> 01:50:32,000
+This is similar. We've seen this before.
+
+862
+01:50:32,000 --> 01:50:43,000
+I don't think we're gonna have time to actually implement Dijkstra's in code, but it is in the notes. And I will leave it in there. And what you'll see
+
+863
+01:50:43,000 --> 01:50:51,000
+Is that our Dijkstra algorithm is basically… it's the same thing as the
+
+864
+01:50:51,000 --> 01:50:57,000
+It's it's a very similar structure to our breadth first search and our depth first search
+
+865
+01:50:57,000 --> 01:51:02,000
+algorithms. It's just we use this different
+
+866
+01:51:02,000 --> 01:51:07,000
+Data structure that allows us to visit the nodes in a different order.
+
+867
+01:51:07,000 --> 01:51:13,000
+And and it works out somewhat magically
+
+868
+01:51:13,000 --> 01:51:23,000
+Okay, let me pause for a second. How are y'all doing?
+
+869
+01:51:23,000 --> 01:51:30,000
+One thing I would like to make sure to be clear is that
+
+870
+01:51:30,000 --> 01:51:36,000
+There will likely be the extra questions on the exam.
+
+871
+01:51:36,000 --> 01:51:40,000
+And
+
+872
+01:51:40,000 --> 01:51:46,000
+You should be able to what's important to know for the exam.
+
+873
+01:51:46,000 --> 01:51:52,000
+It's certainly something along these lines of these
+
+874
+01:51:52,000 --> 01:51:56,000
+different traversals or different algorithms over a graph
+
+875
+01:51:56,000 --> 01:51:59,000
+and that we're using a stack versus a queue versus a heap
+
+876
+01:51:59,000 --> 01:52:04,000
+And
+
+877
+01:52:04,000 --> 01:52:10,000
+I may expect you to be able to
+
+878
+01:52:10,000 --> 01:52:18,000
+Apply Dijkstra's to, I don't know, a small graph, something like maybe this.
+
+879
+01:52:18,000 --> 01:52:28,000
+Not a large graph like we did here. This is really too big. But I would expect that you should be able to
+
+880
+01:52:28,000 --> 01:52:34,000
+run Dijkstra's through a small craft
+
+881
+01:52:34,000 --> 01:52:45,000
+I also want to check in. I know we're at time, but I have a question. I have been mulling on A7, and I did
+
+882
+01:52:45,000 --> 01:52:56,000
+build in some flexibility for A7 into the into the course. But can I get a sense, at least from y'all who are here right now
+
+883
+01:52:56,000 --> 01:53:05,000
+How's A6 going? How's load going? Are you feeling like you have bandwidth for another assignment?
+
+884
+01:53:05,000 --> 01:53:07,000
+Or do you want to
+
+885
+01:53:07,000 --> 01:53:09,000
+cap it at
+
+886
+01:53:09,000 --> 01:53:18,000
+Just the mid… at the final exam next Wednesday.
+
+887
+01:53:18,000 --> 01:53:25,000
+This is a time to speak up, so y'all should speak up if you think it's enough. Okay.
+
+888
+01:53:25,000 --> 01:53:38,000
+Yes, thank you. Because if no one says anything, I'm going to say, okay, great, y'all need some more work. We're gonna… I want to make sure you have plenty of ways to practice all of this work. I will give you another assignment.
+
+889
+01:53:38,000 --> 01:53:50,000
+But I'm going to assume anyone else have anything to add?
+
+890
+01:53:50,000 --> 01:53:57,000
+More time. More time meaning don't add A7.
+
+891
+01:53:57,000 --> 01:54:06,000
+Would it be helpful for me to extend A6 through A7's deadline? So A7 was supposed to be due at the end of next week
+
+892
+01:54:06,000 --> 01:54:13,000
+Okay, I can do that. How about we drop A7 and I extend A6 until next week?
+
+893
+01:54:13,000 --> 01:54:17,000
+Last day of the last day of the quarter.
+
+894
+01:54:17,000 --> 01:54:20,000
+Does that sound good? Okay.
+
+895
+01:54:20,000 --> 01:54:26,000
+Cool, we'll do that then. Final exam next Wednesday
+
+896
+01:54:26,000 --> 01:54:31,000
+in-person, in class, so you need to be in class next Wednesday
+
+897
+01:54:31,000 --> 01:54:36,000
+We are usually remote on Wednesday, but Wednesday will be in class for the final exam.
+
+898
+01:54:36,000 --> 01:54:46,000
+We are not going to do A7. I will extend A6 until the last day of the quarter, which is next Friday. Oh, already.
+
+899
+01:54:46,000 --> 01:54:48,000
+Okay.
+
+900
+01:54:48,000 --> 01:54:50,000
+Monday
+
+901
+01:54:50,000 --> 01:55:00,000
+Come prepared with questions. We're going to go through every… everything. I will answer any questions, but we'll go over, we will
+
+902
+01:55:00,000 --> 01:55:05,000
+go over more on wrap up anything with graphs.
+
+903
+01:55:05,000 --> 01:55:11,000
+I'm probably a little focus on runtime, because I feel like we did not talk enough about runtimes of graphs.
+
+904
+01:55:11,000 --> 01:55:21,000
+And then a review of everything that will be on the final, which should cover the entire quarter. But certainly focus on the second half of the quarter.
+
+905
+01:55:21,000 --> 01:55:27,000
+So if anyone needs anything, let me know. Otherwise, we are done for tonight. I will let you go
+
+906
+01:55:27,000 --> 01:55:33,000
+Thank you for everything. See y'all next week, and I will send out an update
+
+907
+01:55:33,000 --> 01:55:36,000
+About A6 and A7.
+
+908
+01:55:36,000 --> 01:55:46,000
+Have a great weekend.
+
