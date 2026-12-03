@@ -4,12 +4,12 @@
 
 | 項目 | 內容 |
 |---|---|
-| 截止 | **2026-12-06（日）11:59 PM PST**（Canvas `due_at` 2026-12-07T07:59:59Z、repo README「Due: Sunday, December 6, 11:59 pm」、`assignments.md` 一致；原本是 11/30（一），10/20 改成 12/6） |
+| 截止 | **2026-12-11（五），時間未講**（採信 Piazza @90，老師 12/2 公告「A6 extended」，寫「Dec 11?」，學期最後一天；`assignments.md` 已改）。Canvas `due_at` 和 repo README 仍是 **12/6（日）11:59 PM PST**（2026-12-07T07:59:59Z）。保險起見把 12/6 11:59 PM 當目標，最晚 12/11。原本 11/30（一），10/20 改成 12/6 |
 | 分數 | **100 分**（repo README 和 Canvas 一致）：Part 1 50 + Part 2 15 + Part 3 `ANALYSIS.md` 25 + `AI_NOTE.md` 10 |
 | 繳交方式 | commit 並 push 到 `uw-python-fall2026/assignment-6-mileschintw` 的 **`master`**；**以截止前最後一次 push 評分**。push 後看 repo 的 **Actions** 分頁。A4、A5 的週規劃另外提醒到 Canvas 交 repo URL（見「還不確定的地方」） |
 | 要交的東西 | `priority_queue.py`（Part 1，8 個函式）、`helpdesk_sim.py`（Part 2，`simulate`）、`ANALYSIS.md`（Part 3，6 節）、`AI_NOTE.md`（4 題）<br>只改這四個檔案；不要改 tests、提供的 helper、`compare.py`、`scenarios.py` 和 `.github` workflow，老師跑的是原檔 |
 
-Repo 在 2026-11-21 6:47 PM PST 建立（`digests/2026-11-22.md`）。[repo/](repo/) 目前全是 starter，還沒有你的 push。週規劃建議 **11/28（六）開工**，最晚 12/2（三）（`digests/2026-11-22-weekly.md`）；**12/9（三）就是期末**。
+Repo 在 2026-11-21 6:47 PM PST 建立（`digests/2026-11-22.md`）。**進度（12/3 07:44 PST 抓取的 repo）**：`priority_queue.py`（Part 1，8 個函式加 `_swap`／`_sift_up`／`_sift_down`／`_remove_at`）和 `helpdesk_sim.py`（Part 2，`simulate`）已經 push；**`ANALYSIS.md`（25 分）和 `AI_NOTE.md`（10 分）還是 starter**。Actions 的分數這裡沒抓，到 repo 的 Actions 分頁確認 Part 1、2 是否全過。**12/9（三）就是期末**（實體，Piazza @90），`ANALYSIS.md` §6 的手 trace 正好是期末練習。
 
 ## 學習目標
 （repo README 開頭、「AI, and the final」）
@@ -167,6 +167,7 @@ autograder：GitHub Actions，Python 3.11，任何分支 push 都會跑（workfl
 - `ANALYSIS.md` §1 要在跑 `compare.py` **之前**寫，之後不要改；§6 先在紙上做（`ANALYSIS.md` §1、§6）。`ANALYSIS.md` 開頭要求答案用自己的話寫。
 - 以截止前最後一次 push 評分；push 後看 Actions（repo README「Submit」）。
 - 遲交：syllabus 每學季可免一次（事先告知、最多晚 1 週），其他每天 -25%；投影片寫超過 4 天不收（`dsa/assignments.md`）。**A4 已經用掉免罰延期**（Piazza @65，見 [../a4/README.md](../a4/README.md)），A6 遲交會直接扣分；而且 12/9 就是期末。
+- 截止延到 12/11（五），A7 取消（Piazza @90，老師 12/2 公告；`digests/2026-12-03.md`）。
 
 ## 和上課內容的關聯
 - **Priority queue ADT、用 list／sorted list／AVL／heap 實作的比較；heap 的 shape 和 order、陣列表示法（children `2i+1`、`2i+2`，parent `(i-1)//2`）**：Class 11（11/4），[`dsa/lectures/2026-11-04/notes.md`](../../lectures/2026-11-04/notes.md) 重點摘要第 3–5 點（[00:29:04]–[00:54:01]）。對應 Part 1 的 heap order invariant 和 `ANALYSIS.md` §1、§3 的 list vs heap。
@@ -181,11 +182,13 @@ autograder：GitHub Actions，Python 3.11，任何分支 push 都會跑（workfl
 1. **要不要到 Canvas 交 repo URL**：README「Submit」只說 push 到 `master`。A4、A5 的週規劃都提醒到 Canvas 交 URL，保險起見 push 後也交。
 2. **Speed 的實際門檻**：test 的上限是 5 秒，但訊息說「well under 1」；autograder 跑在 GitHub runner 上，速度和本機不同。照 O(log n) 寫應該都過。
 3. **`ANALYSIS.md` §5b 的 tie**：提示問「舊的 priority-3 升到 1 時，tie 誰贏」。依 `entry_less`，同 priority 比 order，order 小（較早 insert）的贏，而 escalation 不改 order，所以升上來的舊 ticket 會排在新來的 priority-1 前面。這是依 spec 推論的，跑 `scenarios.py` 時再對照。
-4. **repo 建立時間**：`digests/2026-11-22.md` 記 11/21 18:47 PT；`digests/2026-11-22-weekly.md` 寫「repo 11/21 建立，只有 starter」，一致。
+4. **12/11 的截止時間**：Piazza @90 只寫「Dec 11?」，有問號，也沒講幾點；Canvas `due_at` 和 repo README 都還是 12/6 11:59 PM PST，Actions 的 autograder 以 push 時間為準但不看截止。老師沒改 Canvas 前，12/6 交最安全；或到 Piazza 問清楚時間。
+5. **repo 建立時間**：`digests/2026-11-22.md` 記 11/21 18:47 PT；`digests/2026-11-22-weekly.md` 寫「repo 11/21 建立，只有 starter」，一致。
 
 ## 改版紀錄
 | 日期 | 變動 |
 |---|---|
 | 2026-11-23 | 第一次整理 |
+| 2026-12-03 | repo 檔案 `helpdesk_sim.py`、`priority_queue.py` 改了（你 push 了 Part 1、2 的實作；題目規格沒變）。更新進度；截止改採 Piazza @90 的 12/11（五），Canvas 仍 12/6 |
 
 DSA 課用了 AI 要附 chat session 或註明。

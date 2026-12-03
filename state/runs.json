@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-03T07:45:07-08:00",
+  "task": "作業說明",
+  "status": "new",
+  "summary": "改版：dsa/a6（Part 1、2 已 push；截止採 Piazza @90 的 12/11）",
+  "output": "dsa/hw/README.md"
+ },
+ {
   "at": "2026-12-03T07:09:13-08:00",
   "task": "晨報",
   "status": "new",

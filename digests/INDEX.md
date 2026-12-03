@@ -9,12 +9,13 @@
 - 週規劃：11/29 日 21:05 🆕 Design Spec 12/4、A6 12/6 都還沒開工；A5 Canvas 仍未交 URL → [2026-11-29-weekly.md](2026-11-29-weekly.md)
 - 截止提醒：12/2 三 18:09 ✅ 沒有新東西 → —
 - 上課筆記：12/2 三 10:13 🆕 GPU 12/01 L9 筆記：Tensor Cores（mma m16n8k8、ldmatrix、v1–v5 GEMM、im2row 專題） → [notes.md](../gpu/lectures/2026-12-01/notes.md)
-- 作業說明：12/2 三 07:45 🆕 改版：gpu/project-design-specifications → [README.md](../gpu/hw/README.md)
+- 作業說明：12/3 四 07:45 🆕 改版：dsa/a6（Part 1、2 已 push；截止採 Piazza @90 的 12/11） → [README.md](../dsa/hw/README.md)
 
 ## 紀錄
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/3 四 07:45 | 作業說明 | 🆕 | 改版：dsa/a6（Part 1、2 已 push；截止採 Piazza @90 的 12/11） | [README.md](../dsa/hw/README.md) |
 | 12/3 四 07:09 | 晨報 | 🆕 | DSA A7 取消、A6 延到 12/11（Piazza @90）；GPU L9 Tensor Core code；DSA 新錄影 | [2026-12-03.md](2026-12-03.md) |
 | 12/2 三 18:09 | 截止提醒 | ✅ | 沒有新東西 | — |
 | 12/2 三 10:13 | 上課筆記 | 🆕 | GPU 12/01 L9 筆記：Tensor Cores（mma m16n8k8、ldmatrix、v1–v5 GEMM、im2row 專題） | [notes.md](../gpu/lectures/2026-12-01/notes.md) |

@@ -639,12 +639,12 @@
     "ANALYSIS.md": "4a0498103a4cf51c587f9e882c0994467e0ee9ea",
     "check_note.py": "d6f58106feddf4a2f04569d9780e367da1e0e98a",
     "compare.py": "7af6b7d3b3352b61fad5cf177b932c5cf5982ca3",
-    "helpdesk_sim.py": "21ce89b970823b5ea7a6a1972a16a58c93739ffb",
+    "helpdesk_sim.py": "eba41ef6cd58b310b0c83ff2ad2513cf5111a8c9",
     "helpdesk_sim_test.py": "c1adc7744677a70f0d403b76bbee6d7622c91a43",
     "helpdesk_tools.py": "4ff9d3bfbac96cf47d18d5b80be1ea01d44923ba",
     "list_pq.py": "ce72c3d872c9fb9fa93223f34c36ab3b14747e4d",
     "pq_checks.py": "9f1a9d837b5a705276217523b9a2b70040213e5d",
-    "priority_queue.py": "988cae68bdc394fc5d22481df3c88862bdc93b9b",
+    "priority_queue.py": "705c669a347e2bc36e537634f9838c4af4ed9384",
     "priority_queue_test.py": "3d833128919db36ef39b33530047944d1fc3276a",
     "scan_heap_pq.py": "004481fa782ae871047e86e38d50012947be41b4",
     "scenarios.py": "92cd71eb588f0754e4885af1917c45b48a9849dd"
@@ -669,16 +669,24 @@
    "repo/scenarios.py",
    "spec.md"
   ],
-  "archived_at": "2026-11-23T07:44:20-08:00",
+  "archived_at": "2026-12-03T07:44:35-08:00",
   "summary_done": true,
   "changes": [
-   "new"
+   "repo 檔案 helpdesk_sim.py 改了",
+   "repo 檔案 priority_queue.py 改了"
   ],
   "history": [
    {
     "at": "2026-11-23T07:44:20-08:00",
     "changes": [
      "new"
+    ]
+   },
+   {
+    "at": "2026-12-03T07:44:35-08:00",
+    "changes": [
+     "repo 檔案 helpdesk_sim.py 改了",
+     "repo 檔案 priority_queue.py 改了"
     ]
    }
   ]

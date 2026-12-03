@@ -1,6 +1,6 @@
 # A6: Heaps
 
-> 來源：Canvas assignment 11814820（https://canvas.uw.edu/courses/1917417/assignments/11814820），抓取 2026-11-23 07:44 PST。
+> 來源：Canvas assignment 11814820（https://canvas.uw.edu/courses/1917417/assignments/11814820），抓取 2026-12-03 07:44 PST。
 > 這個檔案由 `scripts/assignment_specs.py` 產生，內容是原文，每次來源有變動就整份重寫，不要手改。整理過的版本在 README.md。
 
 - 截止（Canvas `due_at`）：2026-12-06 (Sun) 11:59 PM PST
@@ -181,12 +181,12 @@ original files.
 - [`ANALYSIS.md`](repo/ANALYSIS.md)（3324 bytes，blob 4a04981）
 - [`check_note.py`](repo/check_note.py)（1360 bytes，blob d6f5810）
 - [`compare.py`](repo/compare.py)（3215 bytes，blob 7af6b7d）
-- [`helpdesk_sim.py`](repo/helpdesk_sim.py)（918 bytes，blob 21ce89b）
+- [`helpdesk_sim.py`](repo/helpdesk_sim.py)（2312 bytes，blob eba41ef）
 - [`helpdesk_sim_test.py`](repo/helpdesk_sim_test.py)（4041 bytes，blob c1adc77）
 - [`helpdesk_tools.py`](repo/helpdesk_tools.py)（2858 bytes，blob 4ff9d3b）
 - [`list_pq.py`](repo/list_pq.py)（1493 bytes，blob ce72c3d）
 - [`pq_checks.py`](repo/pq_checks.py)（2798 bytes，blob 9f1a9d8）
-- [`priority_queue.py`](repo/priority_queue.py)（3346 bytes，blob 988cae6）
+- [`priority_queue.py`](repo/priority_queue.py)（5825 bytes，blob 705c669）
 - [`priority_queue_test.py`](repo/priority_queue_test.py)（11258 bytes，blob 3d83312）
 - [`scan_heap_pq.py`](repo/scan_heap_pq.py)（1245 bytes，blob 004481f）
 - [`scenarios.py`](repo/scenarios.py)（1862 bytes，blob 92cd71e）
