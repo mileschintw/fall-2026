@@ -31,6 +31,7 @@ L9 講義 p5 把 Canvas 原文編成 Q1–Q4，所以 Canvas 第 4 項的「Part
 
 - 只交了 T0（11/22），leaderboard FP32 Tier 0 第 10 名、18.6 images/s、0.83% roofline。各 tier 第一名：T2 269.6、T1 229.7 images/s（11/28 那輪）。
 - Proposal 寫「design spec 時到 T2、freeze 時到 T4」。T2 沒趕上，**草稿裡的 tier 時程要改**。
+- **Engine repo（12/2 開）**：private [mileschintw/Au26_GPU_FinalProject_ResNet18](https://github.com/mileschintw/Au26_GPU_FinalProject_ResNet18)，本機 `D:\Repos\Au26_GPU_FinalProject_ResNet18`。`main` 是原封不動的 kit v07（tag `t0`，commit 時間用 T0 打包的 11/22 21:43 PST）；`meas` branch 是量測 patch（不提交）。每交一個 tier 打一個 tag（`t1`、`t2`…）。組員的 GitHub 帳號還沒加。
 - **Q3／Q4 已在本機 RTX 3050 量完（12/2 晚上）**，數字已填進草稿 §5、§6。kit v07 和 pack 放在 repo 外的 `D:\resnet18\`（`kit\`、`pack\resnet18_pack\`、`meas\`），兩個 SHA-256 都和 spec 一致，`check.py --layers` PASS。原始資料和表格在 [measurements/](measurements/)；NCU 報告（`.ncu-repz`，68–82 MB）太大，留在 `D:\resnet18\meas\ncu\`，之後放組內 engine repo。
 - 量到的重點：starter 只用到 GPU 約 0.5%（44 GFLOP/s）；im2col 路徑比 direct 快 1.32 倍，全部來自 stage 4；stage 4 的 filter 9.4 MB 塞不進 L2（3050 1.5 MB、T4 4 MB），L2 hit 掉到 23%；每個 conv load 都是 16.4 sectors/request（理想 4）；NCU 第一名建議是 UncoalescedGlobalAccess（time-weighted 約 80%）；NCU 和 CUDA Event 差 1.08 倍，完全來自 NCU 把 SM clock 鎖在 1,820 MHz，memory-bound 的 stage 4 不受影響。
 
