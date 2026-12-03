@@ -11,9 +11,9 @@
 | A4 Bug Hunt | **11/1（日）11:59 PM PST** | 100 | 11814804 | graded（11/17 確認）| 10/20 確認 `due_at` 2026-11-02T07:59:59Z（原 10/30 五）；DST 結束當天；**已過期但 Canvas 已 submitted**，Piazza @65 申請一次免罰延期待回；repo 11/2 確認可 push，說明見 `hw/a4/README.md`、嫌疑清單 `hw/a4/suspects.md` |
 | A5 BSTs and AVLs | **11/22（日）11:59 PM PST** | 100 | 11814818 | unsubmitted | 10/20 確認 `due_at` 2026-11-23T07:59:59Z（原 11/6 五） |
 | **Midterm** | **11/9（一）4:30–6:30 PM PST，實體紙筆，Moore 220** | 100（15%） | quiz 2448354 / asg 11793712 | graded（11/17 確認；考卷 11/16 課堂發還） | Canvas Classic Quiz 開放 4:30–6:30 只代表時段 |
-| A6 Heaps | **12/6（日）11:59 PM PST** | 100 | 11814820 | unsubmitted | 10/20 確認 `due_at` 2026-12-07T07:59:59Z（原 11/30 一） |
+| A6 Heaps | **12/11（五）**（Piazza @90 延期；時間未明講；Canvas 仍 12/6 11:59 PM PST） | 100 | 11814820 | unsubmitted | 10/20 確認 `due_at` 2026-12-07T07:59:59Z（原 11/30 一）。12/3 晨報：Piazza @90 老師宣布延到學期最後一天 12/11（五） |
 | **Final Exam** | **12/9（三）4:30 PM PST，實體紙筆，教室（當天要到校）** | 120（20%） | asg 11793720（New Quizzes） | — | `due_at` 12/9 6:30 PM；L1 p11 的「June 10, 2025, Online」是舊內容 |
-| A7 Surprise | 12/11（五）11:59 PM，**不能遲交** | 100 | 11814824 | unsubmitted | |
+| A7 Surprise | ~~12/11（五）11:59 PM~~ **取消** | 100 | 11814824 | 取消（Canvas 仍 unsubmitted） | 12/3 晨報：Piazza @90 老師宣布「We will NOT have an A7」 |
 
 - 成績：作業 65%、期中 15%、期末 20%。
 - 停課：11/11（三，Veterans Day）、11/25（三，感恩節，可能改非同步）。

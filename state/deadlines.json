@@ -163,9 +163,9 @@
   "due": "2026-12-06T23:59:59-08:00",
   "due_label": "12/6（日） 11:59 PM PST",
   "points": 15,
-  "status": "未交",
-  "done": false,
-  "note": "11/25 晨報：Canvas 發布（id 11810630，due_at 2026-12-05T07:59:59Z，lock 12/15 11:59 PM PST，21 pts）。L7 講義 p53 寫 12/2 11:59 PM，依可信度規則 Canvas due_at > 投影片，改採 12/4；10/6 syllabus 的 12/1 5:59 PM 作廢；12/2 晨報：Canvas due_at 改成 2026-12-07T07:59:59Z（12/6 日 11:59 PM PST），points 21→15，lock 改 2026-12-15T07:59:59Z（12/14 11:59 PM PST）",
+  "status": "已交",
+  "done": true,
+  "note": "11/25 晨報：Canvas 發布（id 11810630，due_at 2026-12-05T07:59:59Z，lock 12/15 11:59 PM PST，21 pts）。L7 講義 p53 寫 12/2 11:59 PM，依可信度規則 Canvas due_at > 投影片，改採 12/4；10/6 syllabus 的 12/1 5:59 PM 作廢；12/2 晨報：Canvas due_at 改成 2026-12-07T07:59:59Z（12/6 日 11:59 PM PST），points 21→15，lock 改 2026-12-15T07:59:59Z（12/14 11:59 PM PST）；12/3 晨報：Canvas sub=submitted（12/2 9:29 PM PST 小組提交）",
   "canvas_id": 11810630
  },
  {
@@ -303,12 +303,12 @@
   "course": "DSA",
   "item": "A6 Heaps",
   "kind": "作業",
-  "due": "2026-12-06T23:59:59-08:00",
-  "due_label": "12/6（日） 11:59 PM PST",
+  "due": "2026-12-11T23:59:59-08:00",
+  "due_label": "12/11（五）（Piazza @90；時間未明講）",
   "points": 100,
   "status": "未交",
   "done": false,
-  "note": "",
+  "note": "12/3 晨報：Piazza @90 老師公告 A6 延到學期最後一天 12/11（五）；Canvas due_at 仍是 2026-12-07T07:59:59Z（12/6 11:59 PM PST），依可信度規則採 Piazza，Canvas 未同步前保守仍可 12/6 交",
   "canvas_id": 11814820
  },
  {
@@ -332,9 +332,9 @@
   "due": "2026-12-11T23:59:59-08:00",
   "due_label": "12/11（五） 11:59 PM PST",
   "points": 100,
-  "status": "未交",
-  "done": false,
-  "note": "不能遲交",
+  "status": "取消",
+  "done": true,
+  "note": "12/3 晨報：Piazza @90 老師公告「We will NOT have an A7」；Canvas 上仍是 published（due 12/11）",
   "canvas_id": 11814824
  }
 ]

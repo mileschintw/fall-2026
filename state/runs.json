@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-03T07:09:13-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "DSA A7 取消、A6 延到 12/11（Piazza @90）；GPU L9 Tensor Core code；DSA 新錄影",
+  "output": "digests/2026-12-03.md"
+ },
+ {
   "at": "2026-12-02T18:09:32-08:00",
   "task": "截止提醒",
   "status": "ok",
