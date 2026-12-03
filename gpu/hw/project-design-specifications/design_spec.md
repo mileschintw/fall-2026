@@ -1,12 +1,12 @@
 # ResNet-18 CUDA Inference Engine: Design Specification
 
-**Project-Team-13**: Chun-Wei (William) Liao, Eric Peng, Miles Chin
-EEP 524 GPU Computing, Autumn 2026. Draft of 2026-12-02 (due 2026-12-06).
+**Project-Team-13**: Chun-Wei (William) Liao, Eric Peng, Miles Chin  
+EEP 524 GPU Computing, Autumn 2026. Project design specification, December 2026.
 
-> DRAFT. Sections 5 and 6 are measured on our RTX 3050 (2026-12-02); `TBD` marks decisions the team has not confirmed.
-> Section numbers map to the assignment: Q1 → §2, Q2 → §4, Q3 → §5, Q4 → §6; the project spec §10 items are
-> §2 (decomposition, layout, index math, epilogue), §3 (arithmetic intensity and roofline per shape class),
-> §7 (memory plan), §8 (risks and fallbacks) and §9 (work breakdown).
+> Where each requirement is answered: Q1 kernel summaries → §2; Q2 tuning/optimization matrix → §4; Q3 baseline
+> timing → §5; Q4 Nsight Compute analysis → §6 (timing comparison: §6.4). Project spec §10: decomposition, layout,
+> index math and epilogue → §2; arithmetic intensity and roofline per shape class → §3; memory plan → §7; risks and
+> fallbacks → §8; work breakdown → §9.
 
 ## 1. Status and tier roadmap
 
@@ -26,8 +26,12 @@ ResNet-18 on the T4, so T4 is the track we expect to carry our best result.
 | T5 (stretch) | Fusions from §2.6 | FP16 | only if T4 is stable by 13 Dec |
 
 Batch size: 64 for T1 and above (stage 4 has only M = 49 rows per image; §3.2), swept over {32, 64, 128} at each tier.
-The last submission before the 15 Dec 5 PM freeze will be our best valid engine. `TBD`: confirm with the team which
-category that last submission carries, since it is the graded code.
+
+Final submission: one engine carries both paths, selected with `--precision`. The last submission before the
+15 Dec 5 PM freeze, which is the graded code, will be the FP16 T4 engine if it passes the gate on the T4 by 14 Dec;
+otherwise it will be our best FP32 tier (T3, or T2). Every tier we reach is also submitted on its own (one tier per
+zip, one submission per day) and tagged in our private team repository, so the final report's tier → images/s
+ablation can be rebuilt from the tags.
 
 ## 2. Kernel variants (Q1)
 
@@ -184,9 +188,9 @@ What we predict from this table:
 - **FP32, explicit (K1).** The A matrix makes the stem and stage 1 sit at the ridge (AI 22–27) and adds an im2row
   kernel that does no FMAs at all (it does not appear on the roofline; L7 demo). K1 with one output per thread has a
   block-tile AI of 8 FLOP/B (32×32), so we expect K1 to be memory/SMEM-bound everywhere.
-- **FP16 tensor cores (K4).** Only stage 4 and the stride-2 stage-3 conv are clearly compute-bound against the
-  203 FLOP/B ridge; the stem, stage 1 and stage 2 stay bandwidth-bound, so FP16 gains about 2× there (half the bytes),
-  4× in stage 2 and up to 8× in stages 3–4 (L9 p57: 3.9× over all 20 convs).
+- **FP16 tensor cores (K4).** Against the 203 FLOP/B ridge only stage 4 is clearly compute-bound; stage 3 sits at the
+  ridge, and the stem, stage 1, stage 2 and the 1×1 convs stay bandwidth-bound. FP16 therefore gains about 2× on the
+  stem and stage 1 (half the bytes), about 4× in stage 2 and up to 8× in stages 3–4 (L9 p57: 3.9× over all 20 convs).
 
 ### 3.2 Occupancy of the device (blocks per conv)
 
@@ -241,11 +245,12 @@ RTX 3050; the course T4 figure for the same starter is 18.6 images/s (our leader
 SM 1567 MHz).
 
 **Method.**
+
 - *GPU device time (CUDA events):* the harness's `timing.json`, one CUDA event pair around the whole forward pass of the
   set (compute only: first normalize to last top-k, all batches), 1 warm-up + 3 timed passes, median reported.
-- *Per-layer GPU time (CUDA events):* a measurement-only copy of the starter (kernels untouched,
-  `measurements/measurement_patch.diff`, never submitted) records an event pair around every op of every batch when
-  `MEAS_LAYER_TIMES=1` is set.
+- *Per-layer GPU time (CUDA events):* a measurement-only copy of the starter (kernels untouched; branch `meas` of our
+  team repository, never submitted) records an event pair around every op of every batch when `MEAS_LAYER_TIMES=1`
+  is set.
 - *Host time:* the same copy wraps engine construction (CUDA context, weight upload, allocation), `load_images`
   (file read + H2D), each timed iteration and the whole `main` with `std::chrono::high_resolution_clock`.
 - *CPU reference:* the starter built with `-DCPU_EMULATION=ON`, which runs the same kernels serially on the CPU; timed
@@ -273,12 +278,13 @@ CPU reference (CPU_EMULATION build, debug set, one pass, `std::chrono`):
 | 8 | im2col | 8,655 | 1,082 | 0.92 | 454.3 | 19× |
 
 What the baseline shows:
+
 - **The starter uses about 0.5% of the GPU.** 12.0 images/s × 3.63 GFLOP is 44 GFLOP/s, and the serial CPU reference
   (one core, about 4.5 GFLOP/s) is only 11× slower than the GPU direct path.
 - **Batch size does not help the starter** (12.0 vs 11.9 images/s direct, 15.8 vs 15.0 im2col at batch 32 vs 64): every
   kernel already launches thousands of blocks, so a larger batch only adds work.
-- **The explicit im2col path is 1.32× faster than direct**, and the whole gain is in stage 4 (next table); on every other
-  layer im2col is 3–7% slower because of the extra transform kernel.
+- **The explicit im2col path is 1.32× faster than direct**, and the whole gain is in stage 4 (next table); on the other
+  3×3 layers im2col is 1–7% slower and on the stem 13% slower, because of the extra transform kernel.
 - **Host vs CUDA events:** per timed pass the host timer and the events agree within 0.2% (the pass ends in
   `cudaEventSynchronize`, so the host waits for the GPU). What the events leave out by design is set-up: 115–175 ms of
   engine construction (CUDA context, 46.7 MB of weights uploaded, buffers allocated) and 70 ms of `load_images` for the
@@ -310,8 +316,8 @@ two orders of magnitude faster.
 **Setup.** Nsight Compute 2026.3.1 CLI, `--set full --import-source yes`, debug set at batch 8 (one forward pass:
 `--launch-count 20 -k regex:conv_direct` and `--launch-count 40 -k "regex:im2col_kernel|gemm_naive"`), default
 `--clock-control base --cache-control all`. A second pass with `--clock-control none --cache-control none`
-(Speed-of-Light section only) is used for §6.4. Reports and CSV exports: `D:\resnet18\meas\ncu\` (to be moved to the
-team repository); the full per-kernel tables are in `measurements/ncu_tables.md`.
+(Speed-of-Light section only) is used for §6.4. The tables below select representative layers; the full per-launch
+tables (60 launches) and the four `.ncu-repz` reports are kept with our measurement data.
 
 ### 6.1 What the starter kernels do
 
@@ -337,6 +343,7 @@ team repository); the full per-kernel tables are in `measurements/ncu_tables.md`
 | gemm_naive, 3×3 s1 512→512 | 27.5–36.0 | 9.9–11.9 | 30.5–36.9 | 75.8 | 54–76 | 65.6–96.6 | 16.3 | lg_throttle 116–243, long_scoreboard 121–197 |
 
 Findings:
+
 1. **Every conv load is uncoalesced**: 16.4–16.5 sectors per request against the ideal 4, in both `conv_direct` and
    `gemm_naive`, at every layer. NCU's source counters attribute 85% of all L2 sectors to the excess.
 2. **Latency-bound, not bandwidth-bound**: in stages 1–3 SM throughput is about 12% and DRAM below 20% while occupancy
@@ -344,7 +351,7 @@ Findings:
    loads themselves (`long_scoreboard`). Occupancy is not the problem; the instruction mix is.
 3. **Stage 4 is the cache cliff** that the proposal suspected: in the 512→512 conv the L2 hit rate falls to 23% and DRAM
    rises to 44%, versus 84–100% L2 hits in stages 1–3. A stage-4 filter is 9.4 MB, larger than the L2 (1.5 MB on our 3050,
-   4 MB on the T4), and the direct kernel streams all of it for every group of output pixels. `gemm_naive` reads the same
+   4 MB on the T4), so the direct kernel keeps re-reading it from DRAM. `gemm_naive` reads the same
    filters but runs 3–4× faster in stage 4 (L2 hits 54–76%); its run-to-run time varies by ±30% there, which marks a
    kernel limited by DRAM/L2 behaviour. Pinning down why its reuse is better is a source-view task for T1.
 4. **The im2col transform is bound by integer index math, not memory**: SM throughput 81%, DRAM 30%, loads perfectly
@@ -425,19 +432,29 @@ threads per SM.
 | T4 path not ready by 13 Dec | the last submission is the best FP32 tier (T3 or T2) |
 | One submission per day; grading rounds are not daily | follow the calendar in §1; never put two tiers in one zip |
 
-## 9. Work breakdown (update to the proposal)
+## 9. Work breakdown
 
-`TBD — confirm in the team meeting.` Owners from the proposal, with the parallel-track change:
+The owners are unchanged from the proposal. Each kernel has one owner and one reviewer; the reviewer runs
+`check.py --layers` and reads the Nsight Compute report before a change is merged.
 
-| Work | Owner | Reviewer |
+| Kernel / task | Owner | Reviewer |
 |---|---|---|
-| K1–K3 FP32 GEMM path (tiles, gather, register tiling, per-shape configs) | Chun-Wei | Miles |
-| K4 FP16 path: im2row fp16, weight repack, fp16 executor and epilogue | Eric | Chun-Wei |
-| K4 tensor-core GEMM main loop | Chun-Wei + Eric | Miles |
-| K5 non-conv kernels, executor, batching, buffer reuse | Eric | Chun-Wei |
-| Q3/Q4 baseline measurements, per-layer timing build, NCU reports, roofline plots | Miles | Chun-Wei |
-| Correctness (check.py, exact GEMM tests, compute-sanitizer), scan, submit.py | Miles | Eric |
-| Design spec, final report, presentation | all three | — |
+| Conv GEMM: im2col + tiled SGEMM (T1), implicit GEMM gather (T2) | Chun-Wei | Miles |
+| Conv register tiling, `float4`, per-shape tile configs (T3) | Chun-Wei | Eric |
+| Tensor-core conv: `mma.sync`, FP16 path, im2row fp16, weight repack (T4) | Chun-Wei + Eric | Miles |
+| Fused epilogue: bias, residual add, ReLU | Eric | Chun-Wei |
+| Normalize, maxpool, avgpool kernels | Eric | Miles |
+| FC layer and top-5 kernels | Eric | Chun-Wei |
+| Executor: batching, buffer reuse, launch reduction, fusion (T5) | Eric | Chun-Wei |
+| Nsight Compute / nsys profiling, per-layer time breakdown, roofline plots | Miles | Chun-Wei |
+| Correctness: per-layer checks, exact-integer GEMM tests, compute-sanitizer, FP16 tolerance tracking | Miles | Eric |
+| Build, sm_75 compatibility, forbidden-name scan, `submit.py` | Miles | Eric |
+| Per-shape autotuning sweeps (tile size, batch) | Miles | Chun-Wei |
+| Proposal, design spec, final report, presentation | all three | — |
+
+Changes since the proposal: the T0 baseline of §5–6 and its measurement-only build are done (Miles); the FP32 track
+(T1–T3) and the FP16 track (T4) now run in parallel instead of one after the other (§1); and the team's code lives in
+a private repository with one tag per submitted tier.
 
 ## 10. Verification plan
 

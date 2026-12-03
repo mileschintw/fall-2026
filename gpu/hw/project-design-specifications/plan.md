@@ -1,6 +1,6 @@
 # Design Spec 工作規劃（Project-Team-13）
 
-> 2026-12-02 整理。作業摘要在 [README.md](README.md)（排程維護），英文草稿在 [design_spec_draft.md](design_spec_draft.md)，shape class 的數字由 [shape_table.py](shape_table.py) 算出（`python shape_table.py [--batch 32]`）。這份是給組內用的規劃，不用交。
+> 2026-12-02 整理。作業摘要在 [README.md](README.md)（排程維護），英文草稿在 [design_spec.md](design_spec.md)，shape class 的數字由 [shape_table.py](shape_table.py) 算出（`python shape_table.py [--batch 32]`）。這份是給組內用的規劃，不用交。
 
 ## 1. 要交什麼
 
@@ -92,6 +92,6 @@ L9 講義 p5 把 Canvas 原文編成 Q1–Q4，所以 Canvas 第 4 項的「Part
 | §1 路線圖、§9 分工、校稿 | 三人 | |
 
 ## 6. 還沒確定的
-1. 最後被評分的 code 是「freeze 前最後一筆」還是各 tier 的提交都算（tier-submissions README 第 3 點）。如果只看最後一筆，12/15 那筆要放 FP32 還是 FP16 版，要先決定。
+1. 最後被評分的 code 是「freeze 前最後一筆」還是各 tier 的提交都算（tier-submissions README 第 3 點）。如果只看最後一筆，12/15 那筆要放 FP32 還是 FP16 版，要先決定。**12/2 已決定**：一個 engine 用 `--precision` 切換；T4 在 12/14 前於 T4 上過 gate 就交 FP16 的 T4，否則交最好的 FP32 tier（T3 或 T2）。分工照 proposal；格式交 PDF（[Project-Team-13_Design_Spec.pdf](Project-Team-13_Design_Spec.pdf)，用 `python build_pdf.py` 從 `design_spec.md` 產生）。
 2. FP16 和 FP32 各自的「best valid run」都會上 board（spec §7），但 final code 只有一份，兩條路徑最好在同一個 engine 裡用 `--precision` 切換。
 3. 老師 12/1 說 design spec 可以「do the best you can」，代表後面實作偏離 spec 不扣分？沒有明說。spec §8 說 tier 會對照 design spec 驗證，所以 spec 裡要把 T1–T4 都寫到。
