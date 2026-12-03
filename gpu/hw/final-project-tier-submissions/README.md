@@ -61,6 +61,7 @@ spec 原文：「A solid team reaches Tier 3 with good Nsight Compute evidence; 
 | Tier | 交件時間（Pacific） | 檔案 | 參數 | leaderboard |
 |---|---|---|---|---|
 | T0 | 11/22（日）9:43 PM PST（Canvas submitted_at 2026-11-23T05:43:59Z；attempt 1；Miles 代表 Project Team 13 交） | [submissions/Project-Team-13_T0_20261123T054313Z.zip](submissions/Project-Team-13_T0_20261123T054313Z.zip)（Canvas file 156598555，159,544 bytes，SHA-256 `FC78218D…6E17A6E`）；kit v07 原封不動的 `starter/`，comment「Tier0 - smoke test (unmodified starter), team Project-Team-13, fp32, batch 32」 | team `Project-Team-13`、fp32、batch 32、tier 0 | 交件時 board 最後更新 11/22 05:14 UTC，還沒出現；其他 6 組 T0 是 16.3–16.4 images/s、top-1/top-5 err 19.20%/3.20% |
+| T1 | 12/2（三）9:56 PM PST（Canvas submitted_at 2026-12-03T05:56:48Z；attempt 2；Project Team 13 小組提交；late false） | [submissions/Project-Team-13_T1_20261203T055511Z.zip](submissions/Project-Team-13_T1_20261203T055511Z.zip)（Canvas file 156992178，162,020 bytes，SHA-256 `0e3f9605…6b2252e9`）；engine repo `t1` tag（commit c589d65 的 `starter/`）；comment「Tier1 - im2row + SMEM-tiled SGEMM with fused bias/residual/ReLU epilogue, team Project-Team-13, fp32, batch 100, engine args --conv tiled」 | team `Project-Team-13`、fp32、batch 100、tier 1、`--engine-args "--conv tiled"` | 待評分。本機 RTX 3050：dev 158.9 images/s（T0 direct 12.0），zip 解壓後只 build sm_75 跑 `check.py` debug `--layers` 和 dev gate 都 PASS；細節見 engine repo `notes/T1.md` |
 
 ## 注意事項
 - 每份提交都要標 tier（spec.md）。
