@@ -104,3 +104,9 @@ L9 講義 p5 把 Canvas 原文編成 Q1–Q4，所以 Canvas 第 4 項的「Part
 - **新時程**：T1 12/6（日）、T2 12/8（二）、T4 第一版 12/10（四，趕 12/11 那輪評分）、T3 12/11（五）、T4 調參 12/12–14、12/15 5 PM 前交最後一筆。
 - **實測發現的 FP16 風險**：starter 開 `ENABLE_FP16` 跑 `check.py --layers --precision fp16`，每層誤差都過，但 per-layer `top5` 要求和 reference 完全一致，debug 第 4 張圖 class 663 和 483 只差 1.7e-3 而對調 → FAIL（輸出在 `D:\resnet18\meas\fp16_check_*.txt`）。leaderboard 上還沒有 FP16 的提交。
 - **要在 Teams 問助教的兩件事（Miles 負責）**：(1) FP16 的 per-layer `top5` 是否應該完全一致；(2) 還沒交 T3 之前能不能先宣告 T4。
+
+## 8. 繳交紀錄
+
+| 時間（PT） | 內容 |
+|---|---|
+| 12/2（三）9:29 PM PST（Canvas `submitted_at` 2026-12-03T05:29:54Z） | Attempt 1，online upload，`Project-Team-13_Design_Spec.pdf`（Canvas file 156990622，630,095 bytes，和 commit 686cab9 的 PDF 相同，SHA-256 開頭 `97521ef30da84abe`）。Canvas 提示這次提交算給整個 Project Teams 組（group 1459373「Project Team 13」）；沒有遲交。作業允許無限次重交，lock 12/14 11:59 PM PST |
