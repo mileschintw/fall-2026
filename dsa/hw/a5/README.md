@@ -176,11 +176,23 @@ autograder：GitHub Actions，Python 3.11，任何分支 push 都會跑（workfl
 5. **Part 2 的「Speed」規則怎麼測**：只說時間和樹高成正比，沒說測法；`time` 可以 import，但 suite 要在約 10 秒內跑完。
 6. **repo 邀請**：11/3 Piazza「A5 Invites」有同學說邀請還沒發（`digests/2026-11-03.md`）；11/4 已看到你的 repo 建立，應該沒問題。
 
+## Canvas 連結晚交（2026-12-02）
+- 狀況：code 在截止前就交了（最後一次 push f6498b8，11/21 4:26 PM PST，Actions success），但忘了在 Canvas 交 repo URL；12/2 使用者補交，Canvas 會標 late。
+- 依 repo README「Submit」，評分看的是**截止前最後一次 push 到 `master`**，所以 code 本身是準時的，Canvas 的 late 只是連結晚交。A4 已經用掉免罰延期，所以要讓 grader 知道這次不是 code 遲交，免得被扣 -25%/天。
+- Piazza @88（cid mwvvh2wrrs53w6，Zixuan Shao，11/25）是同樣的狀況，12/2 讀取時沒有老師回覆，也沒有 followup。
+- Canvas 補交時間：12/2 4:18 PM PST（Attempt 1，網址 https://github.com/uw-python-fall2026/assignment-5-mileschintw，Canvas 標 Late）。
+- 做法：在 Canvas submission comment 留言（grader 打分時會看到）；Piazza 不另開新文，只在 @88 加一則 followup。**12/2 兩則都已發出**（使用者要求代發）：Canvas comment 12/2 4:22 PM PST（Attempt 1 Feedback）；Piazza @88 followup 以本名 Tsung-Wei Chin 發。原文：
+
+> **Canvas comment**：Hi, my A5 code was pushed to GitHub before the deadline — the last commit is f6498b8 ("Fill in AI note answer 4"), pushed 11/21 at 4:26 PM PST, about 31 hours before the 11/22 11:59 PM deadline, and its Actions run passed. I forgot to submit the repo link on Canvas and only added it today (12/2), which is why it shows as late. Could you please grade it as on time based on the GitHub push? Sorry for the oversight, and thank you!
+
+> **Piazza @88 followup**：Same situation here — my last A5 push (f6498b8) was on 11/21, before the deadline, but I only submitted the repo link on Canvas today. I left a submission comment on Canvas as well. Thanks!
+
 ## 改版紀錄
 | 日期 | 變動 |
 |---|---|
 | 2026-11-04 | 第一次整理 |
 | 2026-11-18 | repo 檔案 `part1/ANALYSIS.md`、`part1/bst.py` 改了：是你 11/17 push 的「Complete part1」，不是作業說明改版（Canvas 說明、各 part README、tests、配分都沒變）。補上進度說明（Part 1 tests 本機全過、Part 2 未開始、Actions run failure） |
 | 2026-11-23 | repo 檔案 `part2/AI_NOTE.md`、`part2/test_bst.py` 改了：是你 11/21 push 的 Part 2 作答（5e0ad2e、f6498b8），不是作業說明改版（Canvas 說明、各 part README、tests、配分都沒變）。更新進度：四個檔案都交了，最後一次 push 的 Actions run success |
+| 2026-12-02 | 新增「Canvas 連結晚交」：push 時間、Piazza @88、Canvas comment 與 Piazza followup（12/2 已發出）|
 
 DSA 課用了 AI 要附 chat session 或註明。

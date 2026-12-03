@@ -280,9 +280,9 @@
   "due": "2026-11-22T23:59:59-08:00",
   "due_label": "11/22（日） 11:59 PM PST",
   "points": 100,
-  "status": "未交",
-  "done": false,
-  "note": "",
+  "status": "已交（Canvas 連結晚交）",
+  "done": true,
+  "note": "code 最後一次 push f6498b8 在 11/21 4:26 PM PST（截止前約 31 小時）；忘了在 Canvas 交 repo URL，12/2 使用者補交，Canvas 會標 late。Piazza @88 有同學同樣狀況，12/2 讀取時老師還沒回。 12/2 4:18 PM PST 在 Canvas 補交連結；4:22 PM 留 submission comment 說明 code 準時，並在 @88 加 followup（見 dsa/hw/a5/README.md「Canvas 連結晚交」）。",
   "canvas_id": 11814818
  },
  {
