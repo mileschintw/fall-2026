@@ -52,6 +52,8 @@ def conv_stats(c, B, eb):
     M, N, K = B * ohw * ohw, cout, k * k * cin
     flop = 2 * M * N * K
     x_in = B * ihw * ihw * cin * eb
+    if k < s:                                      # 1x1 stride 2 reads only every s-th pixel in each direction
+        x_in = M * cin * eb
     w = N * K * eb
     out = M * N * eb
     sk = out if skip else 0

@@ -30,6 +30,8 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; backgr
 pre { background: #f6f6f6; border: 1px solid #ddd; padding: 5pt 7pt; font-size: 8.2pt; line-height: 1.3;
       page-break-inside: avoid; white-space: pre-wrap; }
 pre code { background: none; padding: 0; font-size: 8.2pt; }
+p:has(+ pre), p:has(+ table), p:has(+ ul), p:has(+ ol) { break-after: avoid; }
+h2, h3 { break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 5pt 0 7pt; font-size: 7.9pt; line-height: 1.25;
         page-break-inside: auto; }
 thead { display: table-header-group; }

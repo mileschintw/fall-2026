@@ -95,3 +95,12 @@ L9 講義 p5 把 Canvas 原文編成 Q1–Q4，所以 Canvas 第 4 項的「Part
 1. 最後被評分的 code 是「freeze 前最後一筆」還是各 tier 的提交都算（tier-submissions README 第 3 點）。如果只看最後一筆，12/15 那筆要放 FP32 還是 FP16 版，要先決定。**12/2 已決定**：一個 engine 用 `--precision` 切換；T4 在 12/14 前於 T4 上過 gate 就交 FP16 的 T4，否則交最好的 FP32 tier（T3 或 T2）。分工照 proposal；格式交 PDF（[Project-Team-13_Design_Spec.pdf](Project-Team-13_Design_Spec.pdf)，用 `python build_pdf.py` 從 `design_spec.md` 產生）。
 2. FP16 和 FP32 各自的「best valid run」都會上 board（spec §7），但 final code 只有一份，兩條路徑最好在同一個 engine 裡用 `--precision` 切換。
 3. 老師 12/1 說 design spec 可以「do the best you can」，代表後面實作偏離 spec 不扣分？沒有明說。spec §8 說 tier 會對照 design spec 驗證，所以 spec 裡要把 T1–T4 都寫到。
+
+## 7. 12/2 晚上兩輪 review 後的變更（已寫進 design_spec.md）
+
+- **第一輪（獨立 reviewer）**：§6.2 改成 stage 1–3 是 L1/TEX-bound（不是 latency-bound）；§6.4 改用同一次執行的數字比較（per-op、整個 pass、host 三者差 < 0.02%，原本的「launch gap 3.4%」是跨次執行的變異）；補 CPU reference 每個 shape class 的時間；統一 go/no-go 為 12/14。
+- **第二輪（Fable）**：修正 1×1 s2 的 implicit AI（`shape_table.py` 改成只算讀到的像素，FP32 下限變成 2,232 images/s，和 spec 的 2,231 一致）、two-stage K4 要 XOR swizzle 才放得下 2 blocks/SM、im2row 總成本 1.89 GB／11.8 ms per batch 64。
+- **採納的設計建議**：FP16 線從 12/3 開始並行（Eric 先做 standalone GEMM 和 exact-integer 測試）；K2 的 gather 寫成共用的 16-byte chunk loader，K4 的 3×3 和 1×1 直接 implicit、只有 stem 用 explicit im2row；K 走訪順序改 channel-tile 在外、N-major raster；batch 預設 100（stage 4 填充 98%，整除 500），掃 {64, 100, 250, 500}，拿掉 split-K；非 conv kernel 從 T2 起就換；N = 64 加 256×64 tile 候選；T3 降為 FP32 保底、只做一組設定；stem implicit 列為 T5。
+- **新時程**：T1 12/6（日）、T2 12/8（二）、T4 第一版 12/10（四，趕 12/11 那輪評分）、T3 12/11（五）、T4 調參 12/12–14、12/15 5 PM 前交最後一筆。
+- **實測發現的 FP16 風險**：starter 開 `ENABLE_FP16` 跑 `check.py --layers --precision fp16`，每層誤差都過，但 per-layer `top5` 要求和 reference 完全一致，debug 第 4 張圖 class 663 和 483 只差 1.7e-3 而對調 → FAIL（輸出在 `D:\resnet18\meas\fp16_check_*.txt`）。leaderboard 上還沒有 FP16 的提交。
+- **要在 Teams 問助教的兩件事（Miles 負責）**：(1) FP16 的 per-layer `top5` 是否應該完全一致；(2) 還沒交 T3 之前能不能先宣告 T4。
