@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-05T07:08:23-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "GPU leaderboard 本組 T3 overall #1（1,049 img/s）；Panopto 需重新登入",
+  "output": "digests/2026-12-05.md"
+ },
+ {
   "at": "2026-12-04T18:09:36-08:00",
   "task": "截止提醒",
   "status": "ok",
