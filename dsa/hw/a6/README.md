@@ -9,7 +9,7 @@
 | 繳交方式 | commit 並 push 到 `uw-python-fall2026/assignment-6-mileschintw` 的 **`master`**；**以截止前最後一次 push 評分**。push 後看 repo 的 **Actions** 分頁。A4、A5 的週規劃另外提醒到 Canvas 交 repo URL（見「還不確定的地方」） |
 | 要交的東西 | `priority_queue.py`（Part 1，8 個函式）、`helpdesk_sim.py`（Part 2，`simulate`）、`ANALYSIS.md`（Part 3，6 節）、`AI_NOTE.md`（4 題）<br>只改這四個檔案；不要改 tests、提供的 helper、`compare.py`、`scenarios.py` 和 `.github` workflow，老師跑的是原檔 |
 
-Repo 在 2026-11-21 6:47 PM PST 建立（`digests/2026-11-22.md`）。**進度（12/3 07:44 PST 抓取的 repo）**：`priority_queue.py`（Part 1，8 個函式加 `_swap`／`_sift_up`／`_sift_down`／`_remove_at`）和 `helpdesk_sim.py`（Part 2，`simulate`）已經 push；**`ANALYSIS.md`（25 分）和 `AI_NOTE.md`（10 分）還是 starter**。Actions 的分數這裡沒抓，到 repo 的 Actions 分頁確認 Part 1、2 是否全過。**12/9（三）就是期末**（實體，Piazza @90），`ANALYSIS.md` §6 的手 trace 正好是期末練習。
+Repo 在 2026-11-21 6:47 PM PST 建立（`digests/2026-11-22.md`）。**進度（12/6 07:44 PST 抓取的 repo）**：四個要交的檔案都已經 push。`priority_queue.py`（Part 1）、`helpdesk_sim.py`（Part 2）12/3 前就交了；`ANALYSIS.md`（25 分）六節都寫了（12993 bytes，沒有剩下的「(write here)」）；`AI_NOTE.md`（10 分）四題都答了。**Canvas 12/6 顯示 `submitted`**（`digests/2026-12-06.md`）。Actions 的分數這裡沒抓，到 repo 的 Actions 分頁確認 75 分全過、`check_note.py` 也過。12/11 前還能再 push 修改（以最後一次 push 評分）。**12/9（三）就是期末**（實體，Piazza @90），`ANALYSIS.md` §6 的手 trace 正好是期末練習。
 
 ## 學習目標
 （repo README 開頭、「AI, and the final」）
@@ -190,5 +190,6 @@ autograder：GitHub Actions，Python 3.11，任何分支 push 都會跑（workfl
 |---|---|
 | 2026-11-23 | 第一次整理 |
 | 2026-12-03 | repo 檔案 `helpdesk_sim.py`、`priority_queue.py` 改了（你 push 了 Part 1、2 的實作；題目規格沒變）。更新進度；截止改採 Piazza @90 的 12/11（五），Canvas 仍 12/6 |
+| 2026-12-06 | repo 檔案 `AI_NOTE.md`、`ANALYSIS.md` 改了（你 push 了 Part 3 和 AI note，四個檔案都交了；題目規格沒變）。更新進度；Canvas 顯示 submitted |
 
 DSA 課用了 AI 要附 chat session 或註明。

@@ -1,6 +1,6 @@
 # A6: Heaps
 
-> 來源：Canvas assignment 11814820（https://canvas.uw.edu/courses/1917417/assignments/11814820），抓取 2026-12-03 07:44 PST。
+> 來源：Canvas assignment 11814820（https://canvas.uw.edu/courses/1917417/assignments/11814820），抓取 2026-12-06 07:44 PST。
 > 這個檔案由 `scripts/assignment_specs.py` 產生，內容是原文，每次來源有變動就整份重寫，不要手改。整理過的版本在 README.md。
 
 - 截止（Canvas `due_at`）：2026-12-06 (Sun) 11:59 PM PST
@@ -177,8 +177,8 @@ original files.
 
 - [`.github/workflows/classroom.yml`](repo/.github/workflows/classroom.yml)（5687 bytes，blob 6a1151e）
 - [`.gitignore`](repo/.gitignore)（58 bytes，blob 538248f）
-- [`AI_NOTE.md`](repo/AI_NOTE.md)（954 bytes，blob a7c0e28）
-- [`ANALYSIS.md`](repo/ANALYSIS.md)（3324 bytes，blob 4a04981）
+- [`AI_NOTE.md`](repo/AI_NOTE.md)（2899 bytes，blob ebd0b1c）
+- [`ANALYSIS.md`](repo/ANALYSIS.md)（12993 bytes，blob 997ff12）
 - [`check_note.py`](repo/check_note.py)（1360 bytes，blob d6f5810）
 - [`compare.py`](repo/compare.py)（3215 bytes，blob 7af6b7d）
 - [`helpdesk_sim.py`](repo/helpdesk_sim.py)（2312 bytes，blob eba41ef）

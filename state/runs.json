@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-06T07:45:21-08:00",
+  "task": "作業說明",
+  "status": "warn",
+  "summary": "dashboard 沒更新：ArtifactData 工具不存在（改版：dsa/a6）",
+  "output": "dsa/hw/README.md"
+ },
+ {
+  "at": "2026-12-06T07:45:15-08:00",
+  "task": "作業說明",
+  "status": "new",
+  "summary": "改版：dsa/a6（ANALYSIS.md、AI_NOTE.md 已 push，四檔都交了）",
+  "output": "dsa/hw/README.md"
+ },
+ {
   "at": "2026-12-06T07:09:04-08:00",
   "task": "晨報",
   "status": "warn",
