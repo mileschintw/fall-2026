@@ -124,9 +124,9 @@
   "due": "2026-11-20T23:59:59-08:00",
   "due_label": "11/20（五） 11:59 PM PST",
   "points": 10,
-  "status": "已交",
+  "status": "已評分",
   "done": true,
-  "note": "Final Project 是固定題目：ResNet-18 inference engine（forward only，T0–T5 分 tier 提交、各 tier 排 leaderboard），不是自選題目。PDF 最多 2 頁；Canvas id 11810636，due_at 2026-11-21T07:59:59Z（原預估 11/17）；組別 11/18 重置後要重加。各階段比重未定（Canvas 10 pts）",
+  "note": "Final Project 是固定題目：ResNet-18 inference engine（forward only，T0–T5 分 tier 提交、各 tier 排 leaderboard），不是自選題目。PDF 最多 2 頁；Canvas id 11810636，due_at 2026-11-21T07:59:59Z（原預估 11/17）；組別 11/18 重置後要重加。各階段比重未定（Canvas 10 pts）；12/6 晨報：Canvas sub=graded",
   "canvas_id": 11810636
  },
  {
@@ -306,9 +306,9 @@
   "due": "2026-12-11T23:59:59-08:00",
   "due_label": "12/11（五）（Piazza @90；時間未明講）",
   "points": 100,
-  "status": "未交",
-  "done": false,
-  "note": "12/3 晨報：Piazza @90 老師公告 A6 延到學期最後一天 12/11（五）；Canvas due_at 仍是 2026-12-07T07:59:59Z（12/6 11:59 PM PST），依可信度規則採 Piazza，Canvas 未同步前保守仍可 12/6 交",
+  "status": "已交",
+  "done": true,
+  "note": "12/3 晨報：Piazza @90 老師公告 A6 延到學期最後一天 12/11（五）；Canvas due_at 仍是 2026-12-07T07:59:59Z（12/6 11:59 PM PST），依可信度規則採 Piazza，Canvas 未同步前保守仍可 12/6 交；12/6 晨報：Canvas sub=submitted",
   "canvas_id": 11814820
  },
  {
