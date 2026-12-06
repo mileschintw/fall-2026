@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-06T08:09:59-08:00",
+  "task": "截止提醒",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在",
+  "output": ""
+ },
+ {
+  "at": "2026-12-06T08:09:55-08:00",
+  "task": "截止提醒",
+  "status": "ok",
+  "summary": "沒有新東西（48h 內無未交到期；A6、Design Spec 已交）",
+  "output": ""
+ },
+ {
   "at": "2026-12-06T07:45:21-08:00",
   "task": "作業說明",
   "status": "warn",
