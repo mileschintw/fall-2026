@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-06T21:05:10-08:00",
+  "task": "週規劃",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在",
+  "output": "digests/2026-12-06-weekly.md"
+ },
+ {
+  "at": "2026-12-06T21:05:09-08:00",
+  "task": "週規劃",
+  "status": "ok",
+  "summary": "下週重點：12/9 DSA 期末實體；GPU T4/T5 待評分，12/10 開工 Final Report",
+  "output": "digests/2026-12-06-weekly.md"
+ },
+ {
   "at": "2026-12-06T18:09:01-08:00",
   "task": "截止提醒",
   "status": "ok",

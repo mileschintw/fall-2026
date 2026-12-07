@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T21:04:16.013403-08:00",
+ "fetched_at": "2026-12-06T21:03:58.305085-08:00",
  "stats": {
   "GPU": {
    "raw": 12,
@@ -399,15 +399,6 @@
    "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=12&year=2026#calendar_event_5120550"
   },
   {
-   "course": "GPU",
-   "summary": "Project - Design Specifications [EE P 524 A]",
-   "start": "2026-12-04T00:00:00-08:00",
-   "all_day": true,
-   "location": null,
-   "kind": "due",
-   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=12&year=2026#assignment_11810630"
-  },
-  {
    "course": "DSA",
    "summary": "Adrienne's OH  [EE P 590 A]",
    "start": "2026-12-05T09:30:00-08:00",
@@ -417,13 +408,13 @@
    "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=12&year=2026#calendar_event_5131641"
   },
   {
-   "course": "DSA",
-   "summary": "A6: Heaps [EE P 590 A]",
+   "course": "GPU",
+   "summary": "Project - Design Specifications [EE P 524 A]",
    "start": "2026-12-06T00:00:00-08:00",
    "all_day": true,
    "location": null,
    "kind": "due",
-   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=12&year=2026#assignment_11814820"
+   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=12&year=2026#assignment_11810630"
   },
   {
    "course": "DSA",
@@ -451,6 +442,15 @@
    "location": null,
    "kind": "due",
    "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=12&year=2026#assignment_11793720"
+  },
+  {
+   "course": "DSA",
+   "summary": "A6: Heaps [EE P 590 A]",
+   "start": "2026-12-11T00:00:00-08:00",
+   "all_day": true,
+   "location": null,
+   "kind": "due",
+   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917417&month=12&year=2026#assignment_11814820"
   },
   {
    "course": "DSA",
