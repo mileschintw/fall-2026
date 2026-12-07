@@ -626,7 +626,7 @@
   "slug": "a6",
   "dir": "dsa/hw/a6",
   "name": "A6: Heaps",
-  "due_at": "2026-12-07T07:59:59Z",
+  "due_at": "2026-12-12T07:59:59Z",
   "fp": {
    "text": "e3b0c44298fc1c14",
    "links": [],
@@ -649,7 +649,7 @@
     "scan_heap_pq.py": "004481fa782ae871047e86e38d50012947be41b4",
     "scenarios.py": "92cd71eb588f0754e4885af1917c45b48a9849dd"
    },
-   "due_at": "2026-12-07T07:59:59Z"
+   "due_at": "2026-12-12T07:59:59Z"
   },
   "files": [
    "repo/.github/workflows/classroom.yml",
@@ -669,11 +669,10 @@
    "repo/scenarios.py",
    "spec.md"
   ],
-  "archived_at": "2026-12-06T07:44:51-08:00",
+  "archived_at": "2026-12-07T07:44:13-08:00",
   "summary_done": true,
   "changes": [
-   "repo 檔案 AI_NOTE.md 改了",
-   "repo 檔案 ANALYSIS.md 改了"
+   "due_at 2026-12-07T07:59:59Z → 2026-12-12T07:59:59Z"
   ],
   "history": [
    {
@@ -694,6 +693,12 @@
     "changes": [
      "repo 檔案 AI_NOTE.md 改了",
      "repo 檔案 ANALYSIS.md 改了"
+    ]
+   },
+   {
+    "at": "2026-12-07T07:44:13-08:00",
+    "changes": [
+     "due_at 2026-12-07T07:59:59Z → 2026-12-12T07:59:59Z"
     ]
    }
   ]

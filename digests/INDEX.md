@@ -9,12 +9,13 @@
 - 週規劃：12/6 日 21:05 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在 → [2026-12-06-weekly.md](2026-12-06-weekly.md)
 - 截止提醒：12/6 日 18:09 ✅ 沒有新東西（48h 內的 Design Spec、A6 都已交；DSA Final 12/9、GPU freeze 12/15） → —
 - 上課筆記：12/3 四 10:11 🆕 DSA 12/02 Class 16：BFS/DFS 程式、parent 回推路徑、Dijkstra；講義未發布 → [notes.md](../dsa/lectures/2026-12-02/notes.md)
-- 作業說明：12/6 日 07:45 ⚠️ dashboard 沒更新：ArtifactData 工具不存在（改版：dsa/a6） → [README.md](../dsa/hw/README.md)
+- 作業說明：12/7 一 07:44 🆕 改版：dsa/a6（Canvas 截止同步為 12/11 五 11:59 PM PST） → [README.md](../dsa/hw/README.md)
 
 ## 紀錄
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/7 一 07:44 | 作業說明 | 🆕 | 改版：dsa/a6（Canvas 截止同步為 12/11 五 11:59 PM PST） | [README.md](../dsa/hw/README.md) |
 | 12/7 一 07:08 | 晨報 | ⚠️ | Panopto 需要重新登入；其餘來源沒有新東西（DSA Final 12/9） | [2026-12-07.md](2026-12-07.md) |
 | 12/7 一 07:08 | 晨報 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（Panopto 需重新登入） | [2026-12-07.md](2026-12-07.md) |
 | 12/6 日 21:05 | 週規劃 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在 | [2026-12-06-weekly.md](2026-12-06-weekly.md) |

@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-07T07:44:37-08:00",
+  "task": "作業說明",
+  "status": "new",
+  "summary": "改版：dsa/a6（Canvas 截止同步為 12/11 五 11:59 PM PST）",
+  "output": "dsa/hw/README.md"
+ },
+ {
   "at": "2026-12-07T07:08:08-08:00",
   "task": "晨報",
   "status": "warn",
