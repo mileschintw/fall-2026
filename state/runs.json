@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-07T07:08:08-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "Panopto 需要重新登入；其餘來源沒有新東西（DSA Final 12/9）",
+  "output": "digests/2026-12-07.md"
+ },
+ {
+  "at": "2026-12-07T07:08:08-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（Panopto 需重新登入）",
+  "output": "digests/2026-12-07.md"
+ },
+ {
   "at": "2026-12-06T21:05:10-08:00",
   "task": "週規劃",
   "status": "warn",
