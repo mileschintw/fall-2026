@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-08T07:08:19-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA 複習資料上線；Panopto 需重新登入）",
+  "output": "digests/2026-12-08.md"
+ },
+ {
+  "at": "2026-12-08T07:08:14-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "DSA 期末複習 cheat sheet＋Review 錄影上線；Final 明天 4:30 PM；Panopto 需重新登入",
+  "output": "digests/2026-12-08.md"
+ },
+ {
   "at": "2026-12-07T18:09:26-08:00",
   "task": "截止提醒",
   "status": "new",
