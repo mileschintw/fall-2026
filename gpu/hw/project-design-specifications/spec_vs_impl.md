@@ -13,8 +13,8 @@ A/B 的數字是 interleaved、每輪輪換順序、同一輪內配對比較，b
 | Tier | Kernel | 交出（Pacific） | engine args, batch | T4 速度 |
 |---|---|---|---|---|
 | T0 | starter `conv_direct` | 11/22 9:43 PM | fp32, 32 | 18.6（官方） |
-| T1 | K1：im2row ＋ 32×32×32 SMEM-tiled SGEMM，fused epilogue | 12/2 9:56 PM | fp32 `--conv tiled`, 100 | 約 198（用 nsys 的 GPU 時間換算，12/7） |
-| T2 | K2：implicit GEMM，chunk loader，channel-outer K order | 12/3 11:04 PM | fp32 `--conv implicit`, 100 | 約 261（同上） |
+| T1 | K1：im2row ＋ 32×32×32 SMEM-tiled SGEMM，fused epilogue | 12/2 9:56 PM | fp32 `--conv tiled`, 100 | 198.5（grader mode，12/7 tier ablation） |
+| T2 | K2：implicit GEMM，chunk loader，channel-outer K order | 12/3 11:04 PM | fp32 `--conv implicit`, 100 | 258.9（同上） |
 | T3 | K3：K2 ＋ 2-D register tiling（128×128 / 128×64，8×8 per thread） | 12/4 12:19 AM | fp32 `--conv regtile`, 100 | 1,049.4（官方）；1,068.8（12/5 自己的 sweep，steady） |
 | T4 | K4：fp16 `mma.sync.m16n8k8` implicit GEMM，XOR swizzle，fp32 accumulate | 12/5 4:00 PM | fp16 `--conv tc --dbuf off`, 250 | 3,876.0（grader mode） |
 | T5（已交） | T4 ＋ fusion（stem＋maxpool、head、patch kernel、staged epilogue …） | 12/6 3:22 AM（attempt 6） | fp16，不帶 args，250 | 5,771.2（grader mode） |
@@ -22,7 +22,9 @@ A/B 的數字是 interleaved、每輪輪換順序、同一輪內配對比較，b
 
 - 官方數字來自 leaderboard。board 最後更新是 12/4 10:25 PM PST，T4 和 T5 還沒評分。
 - T1、T2 和 T3 在同一輪評分，board 只留每隊最好的一筆，所以 T1、T2 沒有官方數字。
-- T1、T2 是 12/7 用 nsys 量各 tier 的每層 GPU 時間（`meas/t5-aws/20261207_nsys_tiers/`）換算出來的。同一個方法算 T0 得到 19、T3 得到 1,076，和 board 上的數字相符。用 grader 方式在同一台機器上量所有 tier 的 ablation，原本要跑，但 instance 因為 AWS internal error 掛掉，沒跑成。
+- T1、T2 的數字來自 12/7 晚上的 tier ablation：所有 tier 在同一台 instance（EC2AMAZ-1OCTK6A）上，用 grader 方式量 4 rounds（`meas/t5-aws/20261207_ab_t5r_t4_b250_grader/`）。
+  - 同一次量測的其他 tier：T0 18.6、T3 1,065.5、T4 3,792.5、T5 已交 5,584.2、f67616f 6,652.2。
+  - T0 和 T3 和 board 相符。早上用 nsys GPU 時間估的 T1 約 198、T2 約 261（`meas/t5-aws/20261207_nsys_tiers/`）也相符。
 
 ## 2. 對照表
 
@@ -30,7 +32,7 @@ A/B 的數字是 interleaved、每輪輪換順序、同一輪內配對比較，b
 |---|---|---|---|
 | 時程 | T1 12/6 … T4 tuned 12/12–14，T5 只在 T4 穩定後才做 | T0–T5 在 11/22–12/6 交完。T5 繼續調到 12/7（T4 session 2–7） | 進度比計畫快 |
 | 最終 engine | T4 fp16 過 gate 就交 fp16，否則交最好的 fp32 tier | fp16 T5，一個 engine 包含所有路徑（`--conv direct/tiled/implicit/regtile/tc`） | fp16 在 T4 過 gate |
-| 預設 batch | 100 | 250（T4、T5 都是） | 12/6 T4 session 2：b250 比 b100 快 0.8%。12/7 用 f67616f 量，兩者在誤差內打平（grader 6,706 對 6,724，steady 6,792 對 6,803）；b500 是 6,685。**final engine 要再量一次** |
+| 預設 batch | 100 | 250（T4、T5 都是） | 12/6 T4 session 2：b250 比 b100 快 0.8%。12/7 早上用 f67616f 量，兩者在誤差內打平（grader 6,706 對 6,724，steady 6,792 對 6,803）；b500 是 6,685。12/7 晚上 grader 18 rounds：b250 比 b100 +1.3%（95% 區間 −3.0 到 +5.6%，11/18 輪勝），不比 b100 差，**維持 250** |
 | K1（T1） | 32×32×32，one output per thread，W tile 轉置 ＋ padding | 照 spec | — |
 | K2（T2） | implicit gather，16 / 32 tile 依 shape 選 | 照 spec（`--tile`，預設依 shape 查表） | — |
 | K3（T3） | 128×128 / 128×64，BK 8，8×8，padding 或 swizzle | 照 spec，用 padding（每列補 4 個 float） | fp16 regtile 在 debug image 4 的 top-5 對調（T4 12/5），所以 fp16 只走 tc |
@@ -79,6 +81,15 @@ NCU 會固定時脈、每個 kernel 之間清空 cache，所以它的計時也�
 
 - f67616f 對已交的 T5：b250 grader +16.2%，steady +16.9%。
 - 不同 instance 之間差距約 10%：t5sub 的 b100 grader 在 T8G7N2G 是 5,335，在 GBE55RM 是 5,902。
+- 12/7 晚上在另一台 instance（EC2AMAZ-1OCTK6A）上，所有 tier 一起量（grader，4 rounds）。f67616f 是 6,652.2，是 T0 的 358 倍。每一步都 4 輪全勝，和前一個 tier 比：
+
+  | 步驟 | T0→T1 | T1→T2 | T2→T3 | T3→T4 | T4→T5 已交 | T5 已交→f67616f |
+  |---|---|---|---|---|---|---|
+  | 變化 | +967% | +30.4% | +312% | +256% | +47% | +19.4% |
+
+- 同一台 instance 上，每個 tier 第一個 batch 的 Nsight Compute 也量了（`meas/t5-aws/20261207_ncu_tiers/`）。
+  - 卡住 conv 的地方一路換：T0 是 L1 延遲，T1、T2 是 L1 和 LSU，T3 是 FMA，T4 以後是 L1/shared 加 tensor pipe。
+  - f67616f 的 kernel 加總是 tensor-core 上限的 56%。
 
 ## 和 12/6 版的差別
 
