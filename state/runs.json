@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-08T10:10:06-08:00",
+  "task": "上課筆記",
+  "status": "warn",
+  "summary": "需要重新登入：Panopto（DSA 12/07 筆記未做）",
+  "output": ""
+ },
+ {
+  "at": "2026-12-08T10:10:06-08:00",
+  "task": "上課筆記",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（需要重新登入：Panopto，DSA 12/07 未做）",
+  "output": ""
+ },
+ {
   "at": "2026-12-08T08:09:29-08:00",
   "task": "截止提醒",
   "status": "ok",
