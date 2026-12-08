@@ -7,7 +7,7 @@
 ## 最新狀態
 - 晨報：12/8 二 07:08 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA 複習資料上線；Panopto 需重新登入） → [2026-12-08.md](2026-12-08.md)
 - 週規劃：12/6 日 21:05 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在 → [2026-12-06-weekly.md](2026-12-06-weekly.md)
-- 截止提醒：12/7 一 18:09 🆕 DSA Final 12/9（三）4:30 PM PST 剩 46h（48h 提醒，實體考） → —
+- 截止提醒：12/8 二 08:09 ✅ 沒有新東西（DSA Final 12/9 4:30 PM 剩 32h，24h 門檻未到） → —
 - 上課筆記：12/3 四 10:11 🆕 DSA 12/02 Class 16：BFS/DFS 程式、parent 回推路徑、Dijkstra；講義未發布 → [notes.md](../dsa/lectures/2026-12-02/notes.md)
 - 作業說明：12/8 二 07:44 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在（作業說明沒有新東西） → —
 
@@ -15,6 +15,7 @@
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/8 二 08:09 | 截止提醒 | ✅ | 沒有新東西（DSA Final 12/9 4:30 PM 剩 32h，24h 門檻未到） | — |
 | 12/8 二 07:44 | 作業說明 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（作業說明沒有新東西） | — |
 | 12/8 二 07:44 | 作業說明 | ✅ | 沒有新東西 | — |
 | 12/8 二 07:08 | 晨報 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA 複習資料上線；Panopto 需重新登入） | [2026-12-08.md](2026-12-08.md) |
