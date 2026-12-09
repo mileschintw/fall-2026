@@ -4,9 +4,10 @@
 
 ## 目前位置
 - 下一步：期末衝刺（12/9 三 4:30 PM PST 實體）。學生自己用 [DSA Final Sprint](https://claude.ai/artifact/GHNxFtfqTVXNadKPFuyNQM)（`modules/final-sprint.html`）由上往下讀：考點清單 → Heap tracer → A6 PQ → Hash tracer → Graph tracer → 成本表 → 必背 code（勾「遮住程式」手寫）→ 模擬題 49 題（前 15 題是 cheat sheet 原題）。學生回來時先問模擬題做到第幾題、哪幾題按了「不會」，從那幾題的節開始講。
-- 待補材料：12/7 複習課（Class 17，Panopto delivery `1186d202-89cb-4a74-9bd7-b51a003e27f1`）逐字稿沒抓到，Panopto 登入過期；12/8 已開 `pw_run.py --login panopto` 視窗等學生登入。抓到後看老師有沒有講題型／小抄／教室，補進衝刺頁「考點清單」。
+- 12/7 複習課已整合（Panopto delivery 是 `eb7d8853-96bd-405d-bb5e-b51a002fe6d3`，晨報記的 `1186d202-…` 是 Canvas 的 id，Panopto 不認）。重點：linear probing 不考（[01:06:13]）、build heap 的級數推導不考（[01:40:12]）、Dijkstra 圖約 5–6 個點（[00:37:11]）、同一間教室 4:30、100 分換算成 120。老師在找去年期末考，Piazza／Canvas 出現就拿來做。
+- 模擬題現在 50 題；標「probing 不考」的 4 題（9、10、26、28）放最後。
 - 期末之後：問長期目標。
-- 上次上課：2026-12-08 18:14 PT 期末衝刺頁（0 分鐘互動）
+- 上次上課：2026-12-08 19:21 PT 補 12/7 複習課（0 分鐘互動）
 - 累計上課分鐘：30
 
 ## 模組

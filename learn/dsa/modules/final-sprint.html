@@ -132,9 +132,9 @@ footer{padding-block:26px;font-size:13px;color:var(--mut)}
 <div class="topg">
 <div class="card">
 <div class="facts">
-<div class="fact"><b>12/9 Wed 4:30 PM</b><span>PST，到教室考（平常週三線上，這天要到校）</span></div>
+<div class="fact"><b>12/9 Wed 4:30 PM</b><span>PST，週一上課的同一間教室（12/7 [01:47:04]「same time, 4:30, right here」）</span></div>
 <div class="fact"><b>紙筆，無 AI</b><span>Canvas New Quizzes 只是時段，4:30–6:30</span></div>
-<div class="fact"><b>120 分 · 20%</b><span>作業 65%、期中 15%</span></div>
+<div class="fact"><b>120 分 · 20%</b><span>考卷若是 100 分會換算成 120（12/7 [01:47:59]）</span></div>
 </div>
 <p style="margin-bottom:6px"><b>考卷只問三件事</b>（cheat sheet p1）</p>
 <ol class="qt">
@@ -168,7 +168,11 @@ footer{padding-block:26px;font-size:13px;color:var(--mut)}
 <div>
 <h3>明說會考／要會</h3>
 <ul>
-<li>手動在<b>小圖</b>上跑 Dijkstra，一列完成一個點（12/2 [01:51:02]）</li>
+<li>手動在<b>小圖</b>上跑 Dijkstra，一列完成一個點，並用 parent 回推路徑。12/7 [00:37:11]：「考試會要你做剛剛那樣的事」，圖大概是 4 個點再「多一兩個」</li>
+<li>判斷一個 <b>list</b> 是不是 min-heap、insert 後寫每次 swap 的 list、remove min 後寫每次 swap 的 list（12/7 [01:17:07] 現場做 cheat sheet Q1–Q3，說「what you might see on the test」）</li>
+<li>build heap（heapify）：倒著 bubble down、從 n // 2 − 1 開始、為什麼是 O(n) 而不是 O(n log n)（12/7 [01:32:02]–[01:39:01]）</li>
+<li>hash table：為什麼平均 O(1)、hash function 要 deterministic／fast／well distributed、collision、chaining、load factor 和 resize（12/7 [00:41:02]–[01:11:04]）</li>
+<li>priority queue 是 ADT、heap 是具體實作；Dijkstra 也可以每次掃 list 找最小值，只是比較慢（12/7 [00:13:03]、[00:38:14]）</li>
 <li>分辨 BFS / DFS / Dijkstra 用的是 queue / stack / heap（12/2 [01:51:02]）</li>
 <li><code>has_edge</code> 回傳 1 是什麼、為什麼 <code>KeyError</code>、成本多少（11/30 [01:24:02]：「預期可以出在 final」）</li>
 <li>build heap 為什麼是 O(n)、為什麼要從尾巴 bubble down（11/16 [01:40:04] 陷阱題）</li>
@@ -179,12 +183,16 @@ footer{padding-block:26px;font-size:13px;color:var(--mut)}
 <div>
 <h3>明說不考</h3>
 <ul>
+<li><b>Linear probing</b>：「I will not put linear probing on the test」（12/7 [01:06:13]）。open addressing 的概念、α ≤ 1、約 0.75 就 resize 還是要懂；cheat sheet Q9–Q10 的 probing trace 可以放最後做</li>
+<li>build heap 是 O(n) 的級數推導：「This is not for the test」（12/7 [01:40:12]）。只要會用一句話說明</li>
+<li>quadratic probing 這類其他 probe 順序：只是提到名字（12/7 [01:02:04]）</li>
 <li>DAG、topological sort：「not anything that will be on the test」（12/2 [01:16:00]）</li>
 <li>把真實問題轉成 graph 的建模（11/30 [00:25:05]）</li>
 <li>discrete math、set theory 證明（11/30 [00:29:04]）</li>
 </ul>
 <div class="trap"><p><b>來源不一致</b>：12/2 課堂說 reachability／connected components 那段「只是介紹名詞」；但 12/7 的 cheat sheet checklist 列了「Find connected components」。cheat sheet 比較新，當作要會（DFS 從每個沒看過的點出發，數幾次）。</p></div>
-<p class="small">12/7 複習課（Class 17）的錄影還沒轉成文字：Panopto 登入過期。cheat sheet 和 Review_scribbles 已經整合進來；板書第 1 頁寫的 Final Topics 就是 Heaps、Hashtables、Graphs。</p>
+<div class="trap"><p><b>cheat sheet 和課堂不一致時聽課堂的</b>：老師說 cheat sheet 是她請 Claude 從筆記生成的，「I don't love it」（12/7 [01:44:07]）。所以 cheat sheet 有 linear probing，但老師在同一堂課說不考。</p></div>
+<p class="small">12/7 複習課（Class 17）：老師列的 Final Topics 只有 Heaps、Hash tables、Graphs，「主要是後半段，前半段的東西因為疊在一起還是會用到」（[00:11:00]）。她在找去年期末考的電子檔，找到會分享（[01:46:04]）。</p>
 </div>
 </div>
 </div></section>
@@ -286,7 +294,8 @@ def pq_change_priority(pq, item, new_priority):
 <li>key 必須 hashable：int、str、tuple 可以；list、dict、set 不行，因為內容改了 hash 就變，會去錯的 slot 找。</li>
 <li><b>Load factor α = n / m</b>。chaining：α 就是平均 chain 長度，成本 O(1 + α)。open addressing：α ≤ 1。</li>
 <li><b>Resize</b>：buckets 約加倍，<b>每個 key 都要用新的 m 重算</b>，因為 <code>hash % m</code> 隨 m 改變。單次 O(n)，攤平後 put 仍 O(1)（跟 dynamic array doubling 同理）。</li>
-<li>何時 resize：cheat sheet 說 chaining α 過 1、open addressing 約 2/3；11/23 課堂說 chaining 約 3–4、open addressing 0.75 或 0.6。考試照題目給的門檻。</li>
+<li>何時 resize：課堂（11/23、12/7 [01:04:04]–[01:09:00]）說 open addressing 約 <b>0.75</b>，chaining 約 <b>3</b>（chaining 的 α 通常 &gt; 1，&lt; 1 代表有空 bucket；每個 bucket 3–5 個掃起來很快）。cheat sheet 寫的是 chaining 過 1、open addressing 約 2/3。考試照題目給的門檻。</li>
+<li>chaining 的存取時間可以說是 O(α)，也就是 O(n / m)（12/7 [01:11:04] 學生提問，老師說不算錯）。</li>
 </ul>
 </div>
 <div>
@@ -305,6 +314,7 @@ def pq_change_priority(pq, item, new_priority):
 </div>
 
 <h3>Hash tracer：probe 順序一格一格亮</h3>
+<p class="small">linear probing 老師說不考（12/7 [01:06:13]），先練 chaining 的範例；probing 的範例是讓你看懂 open addressing 和 tombstone。</p>
 <div class="lab" id="xl">
 <div class="ctl">
 <select id="xpre" aria-label="範例">
@@ -596,14 +606,14 @@ def dijkstra(graph, start):
 
 <section id="quiz"><div class="w">
 <h2>模擬題：先在紙上做，再看答案</h2>
-<p>前 15 題是老師 cheat sheet 的原題（標 CS），其他是從課堂例子和作業改的。按「會／不會」會記在這個瀏覽器裡。</p>
+<p>前 15 題是老師 cheat sheet 的原題（標 CS），其他是從課堂例子和作業改的。標「probing 不考」的放最後做。按「會／不會」會記在這個瀏覽器裡。</p>
 <div class="ctl"><span class="score" id="qs"></span><button id="qreset">清除紀錄</button><button id="qwrong">只看不會的</button></div>
 <div class="chips" id="qchips"></div>
 <div id="qlist"></div>
 </div></section>
 
 <footer><div class="w">
-<p>來源：Canvas「EE 590a Final exam review cheat sheet.pdf」（12/7）、Review_scribbles.pdf（12/7 板書）、midterm_fall2026_solutions.pdf、Class 11 講義、<code>dsa/lectures/2026-11-04 … 2026-12-02/notes.md</code>、A6 README 與 ANALYSIS.md。時間戳是 Panopto 錄影的位置。12/7 複習課逐字稿尚未整合。</p>
+<p>來源：12/7 複習課（Class 17）Panopto 字幕、Canvas「EE 590a Final exam review cheat sheet.pdf」（12/7）、Review_scribbles.pdf（12/7 板書）、midterm_fall2026_solutions.pdf、Class 11 講義、<code>dsa/lectures/2026-11-04 … 2026-12-02/notes.md</code>、A6 README 與 ANALYSIS.md。時間戳是 Panopto 錄影的位置。</p>
 </div></footer>
 
 <script>
@@ -825,8 +835,8 @@ const Q=[
 ['A6 PQ','CS','A6 的 PQ 有 position dict。change_priority 有它和沒它各是多少？為什麼？','有：O(log n)。dict O(1) 找到 index，bubble up／down O(log n)。沒有：O(n)，要掃整個 heap list 找 item。'],
 ['Hash','CS','chaining，5 個 bucket，slot = key % 5。insert 12, 7, 20, 3, 17, 25。畫出 buckets，算 load factor。','bucket 0：20, 25。bucket 2：12, 7, 17。bucket 3：3。bucket 1、4 空。α = 6/5 = 1.2。'],
 ['Hash','CS','把上一題 resize 成 10 個 bucket。每個 key 去哪？最長的 chain？','key % 10：20 → 0、12 → 2、3 → 3、25 → 5、7 → 7、17 → 7。最長 chain 2（bucket 7）。α = 0.6。'],
-['Hash','CS','linear probing，7 slots，h(k) = k % 7。insert 10, 3, 17, 24, 5，然後 search 31。各試了哪些 slot？','10：slot 3。3：試 3，放 4。17：試 3、4，放 5。24：試 3、4、5，放 6。5：試 5、6，繞回 0 放下。表：[5, –, –, 10, 3, 17, 24]。search 31（31 % 7 = 3）：試 3、4、5、6、0、1，slot 1 空：不存在，6 次 probe。'],
-['Hash','CS','上一題的表，delete 3 時把 slot 4 清空。search 24 會怎樣？tombstone 怎麼修？','search 24 從 slot 3（10）開始，slot 4 空就停，回報「不存在」，但 24 在 slot 6。tombstone 表示「這裡有過東西，繼續找」，search 會繼續到 5、6 找到 24。'],
+['Hash','CS · probing 不考','linear probing，7 slots，h(k) = k % 7。insert 10, 3, 17, 24, 5，然後 search 31。各試了哪些 slot？','10：slot 3。3：試 3，放 4。17：試 3、4，放 5。24：試 3、4、5，放 6。5：試 5、6，繞回 0 放下。表：[5, –, –, 10, 3, 17, 24]。search 31（31 % 7 = 3）：試 3、4、5、6、0、1，slot 1 空：不存在，6 次 probe。'],
+['Hash','CS · probing 不考','上一題的表，delete 3 時把 slot 4 清空。search 24 會怎樣？tombstone 怎麼修？','search 24 從 slot 3（10）開始，slot 4 空就停，回報「不存在」，但 24 在 slot 6。tombstone 表示「這裡有過東西，繼續找」，search 會繼續到 5、6 找到 24。'],
 ['Hash','CS','為什麼 list 不能當 dict key，tuple 可以？','key 的 slot 來自它的 hash。list 放進去之後還能改，hash 會變，table 會去錯的 slot 找。Python 直接拒絕（TypeError: unhashable type）。tuple 不能改。'],
 ['Graph','CS','undirected：A–B, A–C, B–D, C–D, C–E, D–F, E–F。寫 adjacency list，從 A 做 BFS，寫每步的 queue，以及每個點的 hops 和 parent。','A: B, C。B: A, D。C: A, D, E。D: B, C, F。E: C, F。F: D, E。<br>取 A，queue [B, C]。取 B，[C, D]。取 C，[D, E]。取 D，[E, F]。取 E，[F]。取 F，空。順序 A, B, C, D, E, F。<br>hops：A 0；B、C 1；D、E 2；F 3。parent：B、C ← A；D ← B；E ← C；F ← D。到 F 的路：A, B, D, F。'],
 ['Graph','CS','同一張圖從 A 做 DFS。為什麼 D 比 C 先？','A, B, D, C, E, F。DFS 從 A 先走 B，繼續往深處 B → D，才退回來。C 是從 D 走到的，不是從 A。'],
@@ -842,16 +852,16 @@ const Q=[
 ['Heap','課堂','heapsort 的成本？stable 嗎？','build O(n) + n 次 remove-min 各 O(log n) = O(n log n)，任何輸入都是。不是 stable：相同值出來的順序可能跟進去時不同。'],
 ['A6 PQ','A6','空的 PQ 依序 insert a 5、b 3、c 8、d 1。寫 heap（[priority, order, item]）和 position。然後 change_priority(a, 0)，再寫一次。','order：a 0、b 1、c 2、d 3。<br>insert 後：heap = [[1,3,d], [3,1,b], [8,2,c], [5,0,a]]，position = {d: 0, b: 1, c: 2, a: 3}。（b 跟 a 換；d 在 index 3 先跟 a、再跟 b 換）<br>change_priority(a, 0)：a 在 index 3 → [0,0,a]，跟 parent b(3) 換，再跟 d(1) 換。heap = [[0,0,a], [1,3,d], [8,2,c], [3,1,b]]，position = {a: 0, d: 1, c: 2, b: 3}。'],
 ['A6 PQ','A6','remove 中間的某個 item 時，為什麼換進來的 entry 可能要往「上」走？舉例。','換進來的是最後一個 entry，它來自別的子樹，可能比新位置的 parent 還小。例：heap [1, 10, 2, 11, 12, 3]，remove 11（index 3）：跟最後的 3 換、pop，3 到 index 3，parent 是 10，3 &lt; 10，要往上。'],
-['Hash','課堂','11/23：linear probing，9 slots，h(x) = x % 9。insert 42, 12, 5, 33, 7, 2, 86, 10。畫表，α？search 86 幾次 probe？','42 → 6、12 → 3、5 → 5、33 → 6 撞 → 7、7 → 7 撞 → 8、2 → 2、86 → 5, 6, 7, 8 都滿，繞回 0、10 → 1。表 [86, 10, 2, 12, –, 5, 42, 33, 7]，α = 8/9。search 86：5, 6, 7, 8, 0，5 次。'],
+['Hash','課堂 · probing 不考','11/23：linear probing，9 slots，h(x) = x % 9。insert 42, 12, 5, 33, 7, 2, 86, 10。畫表，α？search 86 幾次 probe？','42 → 6、12 → 3、5 → 5、33 → 6 撞 → 7、7 → 7 撞 → 8、2 → 2、86 → 5, 6, 7, 8 都滿，繞回 0、10 → 1。表 [86, 10, 2, 12, –, 5, 42, 33, 7]，α = 8/9。search 86：5, 6, 7, 8, 0，5 次。'],
 ['Hash','課堂','11/23：chaining 5 個 bucket，放 42, 84, 23, 11, 6, 14, 26, 68 後 α = 8/5 = 1.6，resize 成 10。新的 bucket？α？','11 → 1、6 → 6、26 → 6、42 → 2、23 → 3、68 → 8、84 → 4、14 → 4。α = 0.8。10 是 5 的倍數，所以分布改善有限（課堂觀察）。'],
-['Hash','複習板書','10 slots linear probing：put(6)、put(12)、put(26)，然後 get(26)。各在哪？get 試哪些 slot？','6 → slot 6、12 → slot 2、26 % 10 = 6 撞到 → slot 7。get(26)：試 6（是 6，不是）→ 7 找到。'],
+['Hash','12/7 課堂 · probing 不考','10 slots linear probing：put(6)、put(12)、put(26)，然後 get(26)。各在哪？get 試哪些 slot？','6 → slot 6、12 → slot 2、26 % 10 = 6 撞到 → slot 7。get(26)：試 6（是 6，不是）→ 7 找到。'],
 ['Hash','課堂','下列 hash function 各違反哪個條件？h(x) = 1、h(x) = random()、h(x) = 下一個空格、h(x) = len(x)','h(x)=1：deterministic、fast，但分布最差，全部同一格。random：不 deterministic。下一個空格：同一個 key 兩次會到不同地方，不 deterministic。len(x)：deterministic、夠快，分布看輸入（很多同長度字串就擠在一起）。'],
 ['Hash','課堂','hash table 的 get 什麼時候會變 O(n)？怎麼避免？','所有 key 擠進同一個 bucket（例如 h(x) = x、m = 7，key 全是 7 的倍數）：chain 長度 n，或 probing 走過一整串 cluster。靠好的 hash function 分散，加上 α 太高就 resize。'],
 ['Graph','老師點名','graph = {"Ballard": {"Fremont": 1, "Downtown": 1}, …}。<code>graph["Ballard"]["Fremont"]</code> 回傳什麼？<code>graph["Ballard"]["U District"]</code> 呢？怎麼寫 has_edge，成本？','1，是 weight（預設 1），不是 True。第二個丟 KeyError：Ballard 的內層 dict 沒有 "U District" 這個 key。has_edge：<code>return src in graph and dest in graph[src]</code>，兩次 dict 查詢，O(1) 平均，因為 dict 是 hash table。'],
 ['Graph','課堂','西雅圖地圖 V = 7、E = 9。degree 總和？Downtown 的 degree？用 matrix 和 list 存各要多少空間？','degree 總和 2E = 18。Downtown 5（Ballard、Capitol Hill、Fremont、SoDo、West Seattle）。matrix 7 × 7 = 49 格（O(V²)）；list 約 V + 2E = 7 + 18（O(V + E)）。'],
 ['Graph','課堂','西雅圖地圖從 Ballard 做 BFS（字母序）。visit 順序和 hops？U District 也是 2 hops，為什麼最後才 visit？','Ballard, Downtown, Fremont, Capitol Hill, SoDo, West Seattle, U District。hops：Ballard 0；Downtown、Fremont 1；其他 2。U District 是從 Fremont 發現的，Fremont 排在 Downtown 後面，所以它排在 Downtown 的鄰居後面。'],
 ['Graph','課堂','西雅圖地圖從 Ballard 跑 Dijkstra（權重是分鐘）。到 West Seattle 最短多少？為什麼 BFS 的路不對？','依序完成 Ballard 0、Fremont 8、U District 18、Downtown 23、SoDo 29、Capitol Hill 30、West Seattle 41。路：Ballard, Fremont, Downtown, SoDo, West Seattle = 8 + 15 + 6 + 12 = 41。BFS 給的是 edge 最少的 Ballard, Downtown, West Seattle = 25 + 20 = 45。'],
-['Graph','複習板書','有向圖 A→C 4、A→B 2、B→C 1、C→D 2、B→D 6，從 A 跑 Dijkstra。表格和 parent？','完成 A(0)：B 2、C 4。完成 B(2)：C 4→3（parent B）、D 6。完成 C(3)：D 6→5（parent C）。完成 D(5)。最終 A 0、B 2(A)、C 3(B)、D 5(C)。路 A, B, C, D。'],
+['Graph','12/7 課堂','有向圖 A→C 4、A→B 2、B→C 1、C→D 2、B→D 6，從 A 跑 Dijkstra。表格和 parent？','完成 A(0)：B 2、C 4。完成 B(2)：C 4→3（parent B）、D 6。完成 C(3)：D 6→5（parent C）。完成 D(5)。最終 A 0、B 2(A)、C 3(B)、D 5(C)。路 A, B, C, D。'],
 ['Graph','課堂','有向圖裡，A 能走到 E，代表 E 能走到 A 嗎？要怎麼確定？','不一定，edge 是單向的。從 E 做 BFS／DFS，看 A 有沒有被 visit。（11/30 練習：從 E 出發走不到 A、B）'],
 ['Graph','課堂','edges A–B, A–C, B–C, D–E, F–G，共 7 個點。有幾個 connected component？怎麼用程式數？','3 個：{A, B, C}、{D, E}、{F, G}。依序看每個點，還沒看過就 count += 1，從它做 DFS 把整個 component 標成看過。總成本 O(V + E)。'],
 ['Graph','課堂','12/2 課堂 BFS 加 parent 後跑出無窮迴圈。原因？','同一個點被放進 queue 好幾次，每次都覆寫 parent，parent 鏈繞成 cycle，回推路徑時停不下來。修法：enqueue 前檢查，只在第一次發現時設 parent。'],
@@ -865,7 +875,8 @@ const Q=[
 ['Code','寫程式','寫 bubble_down(a, i)（min-heap，heap 是 Python list）。','見「必背 code」。重點：smallest 從 i 開始；left、right 都要 &lt; n 才比較；跟較小的換；沒換就 return。'],
 ['Code','寫程式','寫 bfs(graph, start)，回傳 hops 和 parent。graph 是 dict of dicts。','見「必背 code」。重點：deque、popleft；sorted 鄰居；v not in hops 才設 hops、parent、append。'],
 ['Code','寫程式','寫 chaining hash table 的 ht_get(ht, key)，ht["buckets"] 是 list of lists of [key, value]。找不到 raise KeyError。','<code>b = ht["buckets"][hash(key) % len(ht["buckets"])]</code>，for k, v in b：k == key 就 return v；迴圈結束 raise KeyError(key)。'],
-['Code','寫程式','寫 path_to(parent, target)：沿 parent 回到起點，回傳從起點到 target 的 list。','path = []；while target is not None：append，target = parent[target]；return path[::-1]。']];
+['Code','寫程式','寫 path_to(parent, target)：沿 parent 回到起點，回傳從起點到 target 的 list。','path = []；while target is not None：append，target = parent[target]；return path[::-1]。'],
+['Heap','12/7 課堂','priority queue 和 heap 是同一個東西嗎？Dijkstra 一定要用 heap 嗎？','不是。priority queue 是 ADT：只承諾 insert 和「每次拿出最重要的」，不規定怎麼做。heap 是具體的資料結構（complete binary tree + order rule），剛好很適合實作 PQ：insert、remove 都 O(log n)。Dijkstra 也可以把 dist 放在 list，每次掃一遍找最小，能用但比較慢（每次 O(V)，總共 O(V²)）。']];
 const TOP=['全部',...new Set(Q.map(q=>q[0]))];
 let qf='全部',onlyBad=false,mark={};
 try{mark=JSON.parse(localStorage.getItem('dsa-final-quiz-v1')||'{}')}catch(e){mark={}}
