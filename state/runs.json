@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-08T18:09:46-08:00",
+  "task": "截止提醒",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA Final 剩 22h 已推播）",
+  "output": ""
+ },
+ {
+  "at": "2026-12-08T18:09:42-08:00",
+  "task": "截止提醒",
+  "status": "new",
+  "summary": "DSA Final 12/9 4:30 PM 剩 22h（24h 提醒已推播）",
+  "output": ""
+ },
+ {
   "at": "2026-12-08T10:10:06-08:00",
   "task": "上課筆記",
   "status": "warn",
