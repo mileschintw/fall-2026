@@ -1,0 +1,1077 @@
+=== p1 ===
+EE   525   A/B 
+Applied High - Performance GPU 
+Computing 
+LECTURE 10 : Tuesday, December 8, 2026 
+Instructor: Dr. Colin Reinhardt 
+University of Washington   -   Professional Masters Program 
+Autumn 2026
+
+=== p2 ===
+Lecture   10   : Outline 
+   Final Project Topics 
+   Team   Presentations   Guidelines 
+   Final Report Requirements 
+   Flash Attention and Mamba 
+   Introduction 
+   Parallel Reductions on the GPU 
+   Warp shuffles 
+   Parallel Scan (Prefix - sum) on the GPU 
+   Monoid operators 
+   Flash Attention Cuda kernel (simplified) 
+   Mamba Cuda kernel (simplified)
+
+=== p3 ===
+Project: Team Presentations 
+Topics to Include : 
+•   Discuss each tier you submitted 
+•   Code   review of kernels 
+•   Describe the kernel design and structure 
+•   Discuss key   code   section s 
+•   Discuss how you performed optimization 
+•   Show   Nsight Compute profiling results 
+•   Discuss   various key metrics and show how they … 
+•   Guided your optimizations 
+•   Confirm   your   measured results 
+•   Discuss challenges encountered during the project 
+•   If   overcome,   how   did   you   do   it? 
+•   If not, what was the outcome or status?
+
+=== p4 ===
+Project: Final Report 
+This is essentially a written/formatted version of your team ’ s oral presentation . 
+Items to Include: 
+•   Summary of all tiers submitted 
+•   (and corresponding kernel source code file names) 
+•   Discuss   each tier you submitted 
+•   Code review of kernels 
+•   Describe the kernel design and structure 
+•   Discuss key code   sections 
+•   Discuss   strengths   of your   implementation(s) and areas which could be 
+further improved 
+•   Discuss how you performed optimization 
+•   Show Nsight Compute profiling results 
+•   Discuss various key metrics and show how they … 
+•   Guided your optimizations 
+•   Confirm your measured results 
+•   Discuss challenges   encountered   during work on the final project 
+•   If overcome, how did you do it? 
+•   If not, what was the outcome or status?
+
+=== p5 ===
+FlashAttention   and Mamba 
+Parallel GPU r eductions, scans, and two fused kernels 
+3   1   4   1   5   9   2   6 
+4   5   14   8 
+9   22 
+31 
+one associative operator, parallel   trees : the shape of   (almost)   everything in this lecture
+
+=== p6 ===
+Four ideas,   Two Algorithms 6 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+1   Fuse to   stay on chip 
+and   keep the big 
+intermediate   from 
+materializing 
+The N   ×   N attention weights or 
+the B   ×   L   ×   D   ×   N states are 
+produced, used and discarded 
+inside one kernel; they are 
+never written to HBM. 
+FA: P never written 
+Mamba: h never written 
+2   Find the associative 
+operator 
+A sequential - looking 
+dependency becomes a 
+reduction or a scan once the 
+right operator is found. 
+Softmax   hides a commutative 
+one; 
+A state - space model   linear 
+recurrence hides a non - 
+commutative one. 
+FA: (m,   ℓ , O) 
+Mamba: (a, b) 
+4   Recompute in the 
+backward pass 
+Store O(N) statistics, not the 
+O(N ² ) or O(LDN) intermediate; 
+R erun the cheap forward 
+computation inside the 
+backward kernel. 
+FA: L = m + log   ℓ 
+Mamba: rerun the scan 
+3   Choose the parallel 
+ax e s 
+Pick what a thread block owns 
+so the accumulator stays in 
+registers and the GPU stays full. 
+FA 2 : one Q tile 
+Mamba: one (sequence, channel) 
+Thesis:   FlashAttention   and Mamba are the same four decisions made twice   — 
+once   for a commutative reduction over keys, once for a non - commutative scan over time. 
+.
+
+=== p7 ===
+Two   foundational   problems : 
+reduction   and scan 
+7 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+//   Reduction : n values   - > 1 value 
+float   reduce _sum (const float* x, int n) { 
+float acc = 0.0f;   // identity for + 
+for (int   i   = 0;   i   < n; ++ i )   { 
+acc   = acc + x[ i ];   } 
+return acc; 
+} 
+//   Inclusive scan : n values   - > n running totals 
+void scan(const float* x, float* y, int n) { 
+float acc = 0.0f; 
+for (int   i   = 0;   i   < n; ++ i ) { 
+acc = acc + x[ i ]; y[ i ] = acc; 
+} 
+} 
+i   0   1   2   3   4   5   6   7 
+x[i]   3   1   4   1   5   9   2   6 
+inclusive   3   4   8   9   14   23   25   31 
+exclusive   0   3   4   8   9   14   23   25 
+The reduction ( 31 ) is the last entry of the inclusive scan. 
+The exclusive scan starts at the identity and answers "what comes before   i ?" 
+Reductions in disguise 
+dot products, norms, 
+softmax   normalizers, 
+loss   values, 
+row   max / row sum of an attention tile 
+Scans in disguise 
+memory offsets, stream compaction, 
+radix   sort, segmented sums for   MoE   routing   — 
+and   running a linear recurrent model forward in time (Mamba)
+
+=== p8 ===
+What an operator must satisfy 8 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+Associative 
+(a   ⊕   b)   ⊕   c = a   ⊕   (b   ⊕   c). 
+Grouping does not matter, so the work can be 
+split. 
+The   one property every parallel reduction and 
+scan needs. 
+Commutative 
+a   ⊕   b = b   ⊕   a. 
+Order does not matter. 
+Not   needed by the algorithms   —   but silently 
+assumed by some fast   implementations 
+Identity 
+e   ⊕   a = a   ⊕   e = a. 
+The starting value, 
+the   first entry of an exclusive scan, 
+and   what a thread with no element contributes. 
+operator   ⊕   type   associative   commutative   identity 
++,   × , max, min,   AND,   OR   numbers / bool   yes   yes   0, 1, −∞, +∞, true, false 
+string concatenation   string   yes   no: "ab" ≠ "ba"   empty string 
+matrix multiplication   n   ×   n matrices   yes   no, in general   I 
+subtraction   number   no: (5−3)−1 ≠ 5−(3−1)   no   none 
+average of two values   number   no: avg(avg(1,3),5) = 3.5 ≠ 2.5   yes   none 
+A type with an associative operator and an identity is called a   monoid   —   just a name for "what a tree reduction needs".
+
+=== p9 ===
+Parallel reduction is a tree 9 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+level   0 : inputs   3   1   4   1   5   9   2   6 
+level   1 :   4 
+combines   4   5   14   8 
+level   2 :   2 
+combines   9   22 
+level   3 :   1   combine   31 
+•   Only associativity was used.   Level 1 computed 
+(x0   ⊕   x1), (x2   ⊕   x3), …   —   the elements never 
+changed order. 
+•   Work   is unchanged, depth collapses. 
+•   4   + 2 + 1 = 7 = n − 1   combine   ops 
+•   in   log2 8 = 3   steps 
+•   Work - efficient , logarithmic depth. 
+•   Padding   uses the identity.   n not a power of 
+two → pad with e; e   ⊕   x = x. 
+Two - Level Reduction Shape: 
+With   p processors and n   ≫   p: 
+each processor folds n/p elements sequentially in registers, then a tree over the p partials   —   about n/p + log 2   p steps. 
+The sequential loop is the cheapest level (no communication); the tree is for combining across processors . 
+Every GPU reduction and scan in this lecture is this two - level shape, applied at thread, warp, block and grid level.
+
+=== p10 ===
+Block reduction in shared memory 10 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+__global__   void   reduce_block (const   float*   x,   f loat*   partial,   int   n) 
+{ 
+extern   __shared__   float   s[];   //   one   slot   per   thread 
+int   tid   =   threadIdx.x ; 
+float   acc   =   0.0 f; 
+//   Step   A:   sequential   fold 
+for   (int   i   =   blockIdx.x   *   blockDim.x   +   tid ;   i   <   n;   i   +=   blockDim.x   *   gridDim.x ) 
+acc   =   acc   +   x[ i ]; 
+s[ tid ]   =   acc; 
+__ syncthreads (); 
+//   Step   B:   tree   in   SMEM 
+for   (int   st   =   blockDim.x   /   2 ;   st   >   0 ;   st   >>=   1 )   { 
+if   ( tid   <   st)   s[ tid ]   =   s[ tid ]   +   s[ tid   +   st]; 
+__ syncthreads ();   //   one   level   per   barrier 
+} 
+if   ( tid   ==   0 )   partial[ blockIdx.x ]   =   s[ 0 ]; 
+} 
+Thread   0   computes ((x 0 +x 4 )+(x 2 +x 6 ))+((x 1 +x 5 )+(x 3 +x 7 )): the elements are permuted. 
+This   tree assumes a commutative operator. 
+The in - order alternative pairs adjacent elements (stride doubling) but leaves active threads scattered across warps.
+
+=== p11 ===
+Warp shuffles and warp - level reduction 11 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+Cuda   intrinsic   lane   i   receives from   if absent 
+__shfl_down_sync(m, v, off)   lane i + off   its own v 
+__shfl_up_sync(m, v, off)   lane i − off   its own v 
+__shfl_xor_sync(m, v, k)   lane i XOR k   always exists 
+__device__   float   warp_sum (float   v)   { 
+for   (int   off   =   16;   off   >   0;   off   >>=   1)   //   16,8,4,2,1 
+v   =   v   +   __ shfl_down_sync (0xffffffff,   v,   off); 
+return   v;   //   lane   0   holds   the   sum 
+} 
+Mask   0 xffffffff : all   32   lanes must execute the call; 
+No   shared memory, no barrier: five instructions. 
+8 - lane toy warp, offsets   4 ,   2 ,   1   (values   3 1 4 1 5 9 2 6 ) 
+after   l0   l1   l2   l3   l4   l5   l6   l7 
+start   3   1   4   1   5   9   2   6 
+off 4   8   10   6   7   10   18   4   12 
+off 2   14   17   16   25   14   30   8   24 
+off 1   31   33   41   39   44   38   32   48 
+Lanes   4 – 7   combined with themselves at the first step (no lane   i   +   4 ), 
+so only   lane   0   is meaningful. 
+Unwinding   lane   0 : ((x 0   + x 4 ) + (x 2   + x 6 )) + ((x 1   + x 5 ) + (x 3   + x 7 ))   — 
+the same permuted order as the shared - memory tree. 
+This   idiom assumes commutativity.
+
+=== p12 ===
+W arp   shuffle pattern s, and   properties 12 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+Ascending offsets   1 ,   2 ,   4 : in - order windows, lane   0   valid 
+after   l0   l1   l2   l3   l4   l5   l6   l7 
+start   3   1   4   1   5   9   2   6 
+off 1   4   5   5   6   14   11   8   12 
+off 2   9   11   19   17   22   23   16   24 
+off 4   31   34   35   41   44   47   32   48 
+After offset 2, lane 0 = x0+x1+x2+x3, lane 1 = x1+…+x4: contiguous windows, 
+left to right. 
+Lane   0 ends with x0   ⊕   ⋯   ⊕   x7 in order:   associativity only . 
+Butterfly, masks   1 ,   2 ,   4   ( shfl_xor ): every lane gets the total 
+after   l0   l1   l2   l3   l4   l5   l6   l7 
+start   3   1   4   1   5   9   2   6 
+xor 1   4   4   5   5   14   14   8   8 
+xor 2   9   9   9   9   22   22   22   22 
+xor 4   31   31   31   31   31   31   31   31 
+Lane   0   combines in input order, but lane   1   computes ((x 1 +x 0 )+(x 3 +x 2 ))+ … : lane 
+i   swaps   operands at level k when bit k of   i   is set. 
+All   lanes must agree, so   commutativity is required . 
+pattern   offsets   who holds the result   operator must be 
+shfl_down , descending   16, 8, 4, 2, 1   lane 0   associative + commutative 
+shfl_down , ascending   1, 2, 4, 8, 16   lane 0   associative only → LinRec (Mamba) 
+shfl_xor   butterfly   1, 2, 4, 8, 16   every lane (free broadcast)   associative + commutative → row max / sum ( FlashAttention )
+
+=== p13 ===
+A block reduction built from warp   reductions   : 2 level pattern 
+13 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+__device__   float   block_sum (float   v)   {   //   Step   B 
+__shared__   float   warp_total [32];   //   <=   32   warps 
+int   lane   =   threadIdx.x   %   32,   warp   =   threadIdx.x   /   32; 
+v   =   warp_sum (v );   //   level   1:   my   warp's   32   v's 
+if   (lane   ==   0)   warp_total [warp]   =   v; 
+__ syncthreads ();   //   the   only   barrier 
+int   nwarps   =   ( blockDim.x   +   31)   /   32;   //   ceiling   division 
+v   =   ( threadIdx.x   <   nwarps )   ?   warp_total [ threadIdx.x ] 
+:   0.0f;   //   identity   pad 
+if   (warp   ==   0)   v   =   warp_sum (v);   //   level   2:   warp   0 
+return   v;   //   thread   0   valid   result 
+} 
+the wrapper   kernel 
+__global__   void   reduce_kernel (const   float*   x,   float*   partial,   int   n) 
+{ 
+float   v   =   0.0f;   //   Step   A:   each   thread   folds 
+for   (int   i   =   blockIdx.x   *   blockDim.x   +   threadIdx.x ;   i   <   n; 
+i   +=   blockDim.x   *   gridDim.x )   v   =   v   +   x[ i ]; 
+v   =   block_sum (v);   //   Step   B 
+if ( threadIdx.x   ==   0)   partial[ blockIdx.x ]   =   v; 
+} 
+//   demo:   reduce_kernel <Op,   PATTERN>   in   01_reduce_scan_ops.cu 
+1   Two levels, one barrier 
+Shuffles inside each warp; 
+shared memory once to pass ≤ 32 partials; 
+shuffles again in warp 0. 
+2   The identity pads 
+Lanes of warp 0 beyond nwarps must contribute 
+something; only the identity changes nothing: (−∞, 0) for 
+LogSumExp, (1, 0) for LinRec. 
+3   No lane or warp id goes in 
+v is this thread's own value, assigned by the wrapper's 
+fold. A shuffle is collective over the caller's warp: lane i is 
+whoever executes as lane i. Ids are needed only where 
+data leaves the warp   —   the slot warp_total[warp] and 
+the one lane that writes. 
+Across   multiple   blocks : 
+a   second kernel over the partials, an atomic (commutative only; float bits vary run to run), or a "last block done" counter.
+
+=== p14 ===
+Scan:   inclusive   ---   Hillis - Steele (Kogge - Stone) 14 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+Hillis – Steele (Kogge – Stone): combine with the element   2 ^k to the left 
+step   i0   i1   i2   i3   i4   i5   i6   i7 
+start   3   1   4   1   5   9   2   6 
+dist 1   3   4   5   5   6   14   11   8 
+dist 2   3   4   8   9   11   19   17   22 
+dist 4   3   4   8   9   14   23   25   31 
+Each element participates at every step: ≈ n log2 n work, log2 n depth. 
+Inclusive   result . 
+Hillis – Steele   Blelloch   (= Brent – Kung with exclusive output) 
+needs   associativity   associativity + identity 
+best use   within a warp: n = 32, 5 shuffles, the extra work is free   across a block or an array, where work dominates
+
+=== p15 ===
+Scan:   exclusive   ---   Blelloch   (Brent - Kung) 
+15 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+Shaded cells are the ones written at each step; every other cell carries its value down unchanged. 
+In   the down - sweep each parent sends its value left and its value - plus - left - child right, so the last row is the exclusive scan
+
+=== p16 ===
+Scan on   GPU : thread → warp → block   ( → grid ) 16 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+__device__   float   warp_scan_inclusive (float   v)   { 
+int   lane   =   threadIdx.x   %   32; 
+for   (int   off   =   1;   off   <   32;   off   <<=   1)   {   //   1,2,4,8,16 
+float   left   =   __ shfl_up_sync (0xffffffff,   v,   off); 
+if   (lane   >=   off)   v   =   left   +   v;   //   left   operand   first 
+} 
+return   v;   //   every   lane:   its   inclusive   prefix 
+} 
+1 thread   scan its K consecutive elements sequentially in registers; keep 
+the total 
+2   warp   shuffle - scan the thread totals; 
+exclusive   = previous lane's inclusive (identity on lane 0) 
+3 block   warp 0 scans the ≤ 32 warp totals; one barrier before, one after
+
+=== p17 ===
+Scan on GPU: thread → warp → block → grid 17 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+Across the grid: block j needs the total of blocks 0 … j − 1 
+strategy   how   used by 
+three kernels   reduce each chunk → scan the chunk totals → re - scan 
+with carries; reads the input twice   teaching code 
+single pass, look - back   each block publishes total then prefix with a status flag; 
+later blocks look back 
+CUB DeviceScan (Merrill & 
+Garland 2016) 
+sequential carry   one block walks the array chunk by chunk, carrying the 
+running prefix; parallel only across independent arrays 
+Mamba: B   ×   D independent 
+scans 
+Every level combines left to right, so the whole construction is valid for a non - commutative operator 
+—   which is why it   works for Mamba ’ s   LinRec .
+
+=== p18 ===
+The operator   become s   a parameter 18 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+struct Sum { 
+typedef   float V; 
+__device__   static V op(V a, V b) { return a + b; } 
+__device__   static V identity() { return 0.f; } 
+}; 
+struct   ArgMax   {   // first non - scalar type 
+struct   V {   float v; int   i ; }; 
+__device__   static V op(V a, V b) { 
+if ( a.v   !=   b.v ) return   a.v   >   b.v   ? a : b; 
+return   a.i   <   b.i   ? a : b;   // tie - break 
+} 
+__device__   static V identity() 
+{   return { - INFINITY, INT_MAX}; } 
+}; 
+struct   MeanParts   {   //   average is not associative, 
+struct   V {   float sum; int count; }; // ( sum,count ) is 
+__device__   static V op(V a, V b) 
+{   return { a.sum   +   b.sum ,   a.count   +   b.count }; } 
+__device__   static V identity() { return {0.f, 0}; } 
+}; 
+•   The compiler   inlines   op : the   Sum   instantiation compiles to the hand - written kernel. 
+•   A struct is shuffled word by word: 
+•   shfl _down_any   copies it to   unsigned[] , 
+•   shuffles   each word, copies back. 
+template <class Op> 
+__device__   typename   Op:: V   warp _reduce ( typename   Op::V v) 
+{ 
+for (int off = 1; off < 32; off <<= 1)   // ordered 
+v = Op::op(v,   shfl_down_any (v, off)); 
+return v;   // lane   0   valid 
+} 
+template <class Op>   //generic   version of   prev 
+__device__   typename   Op:: V   block _reduce ( typename   Op::V v) 
+{ 
+__shared__   typename   Op::V   warp_total [32]; 
+int lane =   threadIdx.x   % 32, warp =   threadIdx.x   / 32; 
+int   nwarps   = ( blockDim.x   + 31) / 32; 
+v =   warp_reduce <Op>(v); 
+if (lane == 0)   warp_total [warp] = v; 
+__ syncthreads (); 
+v = ( threadIdx.x   <   nwarps ) ?   warp_total [ threadIdx.x ] 
+: Op::identity(); 
+if (warp == 0) v =   warp_reduce <Op>(v); 
+return v;   // thread 0 
+} 
+//   usage examples 
+// float   s =   block_reduce <Sum>(x); 
+//   ArgMax ::V a =   block_reduce < ArgMax >({x,   i });
+
+=== p19 ===
+BREAK 
+10 Minutes
+
+=== p20 ===
+Flash Attention: 
+attention   fundamentals 
+20 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+Q, K, V are N   ×   d with d = 64 or 128; 
+N   is the sequence length, thousands to hundreds of thousands. 
+•   Softmax :   A   soft lookup : the weights are positive, sum to one, and favor the 
+largest score sharply (two units above the rest ≈ 7 ×   the weight). 
+•   Each   row is independent   —   the fact every parallelization choice rests on. 
+•   B   ×   H independent copies per layer (batch   ×   heads). 
+•   Causal   masking sets   s_ij   = −∞ for j >   i . 
+•   Subtracting   the row maximum before exponentiating changes nothing (the 
+factor cancels) and prevents overflow. 
+Worked example: q = (2, 1) against four keys, d = 2, scale dropped 
+key   k_j   v_j   s_j = q·k_j   e^{s_j − 4}   p_j 
+1   (1, 0)   (1, 0)   2   0.1353   0.0871 
+2   (0, 1)   (0, 1)   1   0.0498   0.0321 
+3   (1, 1)   (1, 1)   3   0.3679   0.2369 
+4   (2, 0)   (2, 2)   4   1.0000   0.6439 
+Key 4 dominates; key 2 is nearly ignored. 
+Keep these numbers: 
+the online   softmax   slide recomputes them two keys at a time.
+
+=== p21 ===
+Compute Costs i n   standard attention 21 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+pass   FLOPs   HBM traffic (elements)   bound by 
+S = QKᵀ   2N²d   write N²   compute 
+softmax (+ mask, dropout)   ~ 5N² 
+( ≈ 11N² with exp, div = 4) 
+read N², write N² 
+—   per pass   memory 
+O = PV   2N²d   read N²   compute 
+total   4N²d + O(N²)   ≥ 4N² 
+( 6N² for a 3 - pass   softmax )   memory 
+14 μs 
+4N²d = 4.3 GFLOP at 312 
+TFLOP/s (16 - bit tensor 
+cores) 
+≈ 90 μs 
+4 N²   ×   2 bytes = 134 MB at 
+1.5 TB/s   —   before mask, 
+dropout, or a 3 - pass softmax 
+N = 4096, d = 64, one head, A100. 
+Arithmetic   intensity ≈ 32 FLOP/byte   for   ridge point   ~ 200 : 
+the   tensor cores wait for S and P. 
+The memory wall 
+•   S and P each hold N² values: 4096²   ×   2 B =   32 MB per head ; 
+•   8   sequences   ×   32 heads   ×   2 matrices =   16 GB for one layer   when both are kept for 
+the backward pass. 
+•   At   N = 32,768 one matrix of one head   is 2 GB . 
+•   Quadratic   memory , not quadratic FLOPs, capped context length. 
+The lever is bytes, not FLOPs. 
+Avoid writing S and P at all, even at the price of more 
+arithmetic   —   and the only way to do that is one fused 
+kernel that keeps every intermediate in SRAM: "IO - aware".
+
+=== p22 ===
+Tiling, and the obstacle in the middle 22 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+K1   K2   K3   K4 Kᵀ 
+Q_i 
+Q 
+S_i1   S_i2   S_i3   S_i4 
+S = QKᵀ, never written 
+V1 
+V2 
+V3 
+V4 
+V 
+O_i 
+O 
+One Q tile ( B_r   rows) sweeps the K and V tiles ( B_c   rows each). 
+S _ij   =   Q_iK_j ᵀ is   B_r   ×   B_c   and needs only   Q_i   and   K_j ; 
+O _i   =   Σ_j   P̃ _ ijV_j   accumulates over j   —   already the shape of a reduction. 
+With   d =   64   and tiles of   128 : 
+Q _i ,   K_j ,   V_j   are   16   KB each,   S_ij   64   KB   —   one SM's shared memory. 
+The obstacle 
+•   Softmax   is a   row   operation:   p_rj   needs the row max   m_r   and row sum 
+ℓ_r over   all   j   —   every tile. 
+•   Recall w orked   example, two keys per tile: 
+•   tile   1 (scores 2, 1) sees a max of 2 and would compute e^{0}, e^{−1}; 
+the true max 4 arrives in tile 2, so those terms are too large by exactly 
+e^{4−2} = 7.39. 
+Three passes is not good enough 
+•   Safe   softmax : 
+•   pass   1 row max, 
+•   pass   2 row sum, 
+•   pass   3 weights   ×   V. 
+•   Tiled , that never writes S   —   but   reads K   3 x ( Nxd ) . 
+•   What   we want: a partial result that can be   corrected   by a known 
+factor when a larger score arrives. 
+•   That   correction is the next slide.
+
+=== p23 ===
+Online   softmax : (m, ℓ) becomes (m, ℓ, O) 
+23 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+Slot by slot:   O·e^m   =   O₁e ^{m₁} +   O₂e ^{m₂}, the sum of the true numerators. 
+Associative and commutative, identity (−∞, 0, 0). 
+Output row = O / ℓ, once at the end. 
+The   attention   worke d   example,   now   two   keys at a time 
+m   ℓ   O 
+tile 1 (keys 1, 2)   2   e⁰ + e⁻¹ = 1.3679   1·(1,0) + 0.3679·(0,1) = (1, 0.3679) 
+tile 2 (keys 3, 4)   4   e⁻¹ + e⁰ = 1.3679   0.3679·(1,1) + 1·(2,2) = (2.3679, 
+2.3679) 
+combined   4   0.1353 ·1.3679 + 1.3679 = 1.5530   0.1353 ·(1, 0.3679) + (2.3679, 
+2.3679) = (2.5032, 2.4177) 
+The factor 0.1353 = e^{2−4} is the correction   factor 
+O / ℓ = (1.6118, 1.5568): the same output, 
+nothing   from tile 1 was revisited after tile 2 arrived. 
+running form: one triple per row, folded tile by tile 
+m_new   =   max(m,   rowmax ( S_ij )) 
+alpha   =   exp(m   -   m_new )   //   rescale   old 
+P~   =   exp( S_ij   -   m_new )   //   this   tile 
+l   =   alpha*l   +   rowsum (P~) 
+O   =   alpha*O   +   P~   @   V_j 
+m   =   m_new 
+Per row: m, ℓ scalars and O a d - vector, for all   B_r   rows at once. 
+rowmax   and   rowsum   are small reductions across the tile's columns   —   the 
+warp shuffles of slide 10 . 
+Associativity makes the fold correct; 
+commutativity   is what later   lets   split blocks combine their triples in any 
+order
+
+=== p24 ===
+FlashAttention   v1 forward, step by step 
+24 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+1   Tile sizes from   SRAM   limitations 
+B_c   =   ⌈ M/4d ⌉ ,   B_r   = min( ⌈ M/4d ⌉ , d): 
+one K tile, one V tile, one Q tile and one O tile must fit in M elements of SRAM. 
+2   Initialize the identity triple in HBM 
+O = 0 (N   ×   d), ℓ = 0 (N), m = −∞ (N). 
+3   Outer loop over K/V tiles j 
+load K_j, V_j to SRAM once. 
+4   Inner loop over Q tiles i 
+load   Q_i ,   O_i ,   ℓ _ i ,   m_i ;   S_ij   =   Q_iK_j ᵀ on chip; mask / dropout on the tile; 
+m̃   =   rowmax ,   P̃   =   e ^{ S − m̃ },   ℓ̃   =   rowsum ; 
+combine   with the running triple; write   O_i ,   ℓ _ i ,   m_i   back. 
+5   Finish 
+return O; 
+save   L = m + log   ℓ   (one number per row) for the backward pass. 
+Counting the traffic 
+•   K, V read once: 2Nd. 
+•   Per outer   iteration   (K/V tiles) 
+•   every   Q_i   read, 
+•   every   O_i   read and written: ≈   3Nd , 
+•   done   T_c   = N/ B_c   times. 
+•   Total ≈ 2Nd + 3N²d/ B_c   ≈   12 N²d²/M 
+•   with   B_c   ≈ M/4d: the paper's Θ(N²d²/M). 
+Against Θ(N² + Nd )   ~   Θ( N²) 
+•   N = 4096, d = 64, M = 100 KB: T_c = 21, ≈ 16.5 M 
+elements vs ≥ 67 M for the standard path (4N²), 
+before mask and dropout. 
+•   Memory: two N - vectors. The paper proves a matching 
+lower bound for d ≤ M ≤ Nd. 
+~ 4 ×   fewer   elements   of memory traffic
+
+=== p25 ===
+FlashAttention   v1 /v2 : 
+Algorithm Flowcharts
+
+=== p26 ===
+FlashAttention - 2: three systems   changes   –   same math 26 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+v1: outer loop over K/V, inner over Q   v2: outer loop over Q, inner over K/V 
+block 1 
+block   2 
+block 3 
+block 4 
+one block per head; O_i, m_i,   ℓ _i go back to HBM after every 
+tile 
+one block per Q tile; (m, ℓ, O) stay in registers; grey tiles 
+(causal) never visited 
+1 Cut non - matmul work 
+A100: 312 TFLOP/s matmul vs 19.5 TFLOP/s FP32 
+scalar   —   one scalar op costs 16 matmul FLOPs. Keep 
+O unnormalized and divide once at the end; store 
+only L = m + log ℓ. 
+2 Swap loops, parallelize the sequence 
+Grid = (Q tiles)   ×   heads   ×   batch instead of heads   × 
+batch: a long sequence with a small batch now fills 
+every SM. Causal masking becomes free skipping   — 
+half the work. 
+3 Split warps by rows, not keys 
+v 1   split K _ j across warps ,   so row max / sum and the 
+partial   P̃ V_j were combined through shared 
+memory. v 2   gives each warp whole rows: no cross - 
+warp reduction, fewer barriers. 
+Result 
+•   ~2 ×   over v1: 225 TFLOP/s on A100 
+•   head dimension up to 256; multi - 
+query / grouped - query attention 
+•   backward: K/V tiles outer, blocks over 
+column tiles, dQ by atomics
+
+=== p27 ===
+flash_fwd_teaching   (1 of 2): setup and loop 
+27 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+template   <int   D_,   int   BC_> 
+__global__   void   flash_fwd_teaching(const   float*   Q,   const   float*   K, 
+const   float*   V,   float*   O,   float*   L,   int   N,   float   scale,   int   causal)   { 
+__shared__   float   Ks[BC_][D_],   Vs[BC_][D_]; 
+const   int   row   =   blockIdx.x   *   blockDim.x   +   threadIdx.x;   //   my   query 
+float   q[D_]; 
+for (int   c   =   0 ; c   <   D_; ++c)   q[c]   = (row   <   N) ?   Q[row*D_+c]*scale :   0 .f; 
+float   m   =   - INFINITY,   l   =   0 .f,   o[D_];   //   the   identity   triple 
+for   (int   c   =   0 ;   c   <   D_;   ++c)   o[c]   =   0 .f; 
+const   int   last_row   =   min(N,   (int)((blockIdx.x+ 1 )   *   blockDim.x))   -   1 ; 
+const   int   n_keys   =   causal   ?   last_row   +   1   :   N;   //   skip   masked   tiles 
+for   (int   j 0   =   0 ;   j 0   <   n_keys;   j 0   +=   BC_)   {   //   fold   over   key   tiles 
+for   (int   idx   =   threadIdx.x;   idx   <   BC_   *   D_;   idx   +=   blockDim.x)   { 
+const   int   r   =   idx   /   D_,   c   =   idx   %   D_,   key   =   j 0   +   r;   //   stage   K,   V 
+Ks[r][c]   = (key   <   N) ?   K[key*D_ +   c]   :   0 .f; 
+Vs[r][c]   =   (key   <   N)   ?   V[key*D_   +   c]   :   0 .f; 
+} 
+__syncthreads(); 
+//   ...   scores,   combine,   barrier:   next   slide 
+} 
+if   (row   <   N)   {   for   (c)   O[row*D_+c]   =   o[c]   /   l;   L[row]   =   m   +   logf(l);   } 
+} 
+Where things live 
+•   q[D] ,   o[D] ,   m ,   l : registers, for the whole 
+sweep 
+•   Ks ,   Vs : shared memory,   8   KB at D =   32 , 
+BC =   32 
+•   S and P: nowhere 
+Numbers (sm_ 75 , D =   32 ) 
+•   143 registers / thread, 0 spills 
+•   64 rows per block → occupancy limited 
+by registers (slide 42) 
+•   demo 04 spreads the row over a warp: 61 
+registers
+
+=== p28 ===
+flash_fwd_teaching   (2 of 2): the combine 28 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+float   s[BC_],   mj   =   - INFINITY;   //   my   row   of   S_ij 
+for   (int   r   =   0 ;   r   <   BC_;   ++r)   { 
+float   acc   =   0 .f; 
+for   (int   c   =   0 ;   c   <   D_;   ++c)   acc   +=   q[c]   *   Ks[r][c]; 
+const   int   key   =   j 0   +   r; 
+const   bool   masked   =   key   >=   N   ||   (causal   &&   key   >   row); 
+s[r]   =   masked   ?   - INFINITY   :   acc; 
+mj   =   fmaxf ( mj ,   s[r]); 
+} 
+const   float   m_new   =   fmaxf (m,   mj );   //   ----   the   operator 
+const   float   alpha   =   ( m_new   ==   - INFINITY)   ?   1 .f   :   __ expf (m - m_new ); 
+l   *=   alpha; 
+for   (int   c   =   0 ;   c   <   D_;   ++c)   o[c]   *=   alpha;   //   rescale   old   terms 
+for   (int   r   =   0 ;   r   <   BC_;   ++r)   { 
+const   float   p   =   __ expf (s[r]   -   m_new );   //   0   for   masked   keys 
+l   +=   p; 
+for   (int   c   =   0 ;   c   <   D_;   ++c)   o[c]   +=   p   *   Vs[r][c]; 
+} 
+m   =   m_new ; 
+__ syncthreads ();   //   before   the   next   tile   overwrites   Ks,   Vs 
+1   The operator 
+Lines   10 – 13   are (m,   ℓ , O)   ⊕   tile: rescale by α = 
+e^{m   −   m_new}, then add the tile's terms 
+relative to m_new. 
+2   The guard 
+A row whose keys were all masked so far has m 
+= m_new = −∞; without the guard α would be 
+NaN.
+
+=== p29 ===
+Mamba:   Why   look beyond attention 29 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+4 N ² d 
+FLOPs per head per layer: double the context, 
+quadruple the attention work 
+tens of GB 
+KV cache per sequence for a 70B model at 32K 
+context   —   read in full for every generated 
+token 
+O(1) 
+per - token cost and memory of a recurrent 
+model: update h_t from h_{t−1} and x_t, 
+nothing to cache 
+Why recurrent models lost the first time 
+•   The update   h_t   = f(h_{t−1},   x_t ) is   sequential : no parallel training, 
+so no use of what makes attention fast on GPUs. 
+•   A   fixed - size state   forgets ; quality fell behind attention on long 
+inputs. 
+What Mamba sets out to do 
+•   Keep the recurrent shape for its inference cost. 
+•   Make the update   linear   in h   —   then by slide   15   the whole sequence 
+of states is a scan and training is parallel. 
+•   Let the update's coefficients   depend on the input , so the model 
+chooses what to remember and forget: the ingredient classical linear 
+recurrences lacked.
+
+=== p30 ===
+State space models from scratch 
+30 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+N = 1, A = −1/RC, B = 1/RC, C = 1 is the RC low - pass filter: a leaky integrator 
+driven by the input. A must have negative real part. 
+zero - order hold; Mamba keeps the exact Ā and the Euler   B̄ 
+x_t   B̄ _t   +   state h_t   C_t   y_t 
+delay Ā_t 
+one channel; with A diagonal each of the N coordinates of h runs its own copy at its own 
+rate A_n 
+Δ is a gate (A =   − 1 ) 
+Δ   Ā = e^{−Δ}   B̄   = Δ   behaviour of h_t = Ā h_{t − 1 } +   B̄   x_t 
+0.1   0.905   0.1   keeps 90% of the state, admits little: 
+remember 
+0.5   0.607   0.5   an exponential moving average 
+1   0.368   1   mostly the new input 
+2   0.135   2   state nearly erased: reset to the input 
+A small step freezes the state and ignores the token; a large step flushes the 
+state and loads the token. 
+In S 4   the gate is one fixed number per channel. In Mamba it is computed from 
+the token   —   the whole architectural change (slide   32 ).
+
+=== p31 ===
+Diagonal A, channels, and sizes 31 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+A bank of filters 
+A = diag(A ₁   …   A_N) with A_n <   0 : the coordinates never interact: 
+N decay rates   ⇒   the state holds the input's history at N time scales at 
+once: a bank of RC filters read out through C. Init A_n = −(n + 1); 
+parameterize A = −e^{A_log} to stay negative. 
+Channels 
+•   A layer has D channels, each a separate scalar signal with its own row 
+of A and its own Δ; B and C are N - vectors shared across channels. 
+•   Per sequence:   D   ×   N independent scalar recurrences   of length L   —   all 
+the parallelism we could want, and none of it along time. 
+symbol   meaning   typical 
+B   sequences in the batch   8 – 64 
+L   sequence length   2,048   –   1,000,000 
+D   channels = 2   ×   d_model   5,120 (Mamba - 2.8B) 
+N   state size per channel   16 
+Δ   step size per channel (per token in 
+Mamba)   learned, > 0 
+If the states were stored: B   ×   L   ×   D   ×   N numbers 
+one sequence, L = 2,048, D = 5,120, N = 16: 168 million floats = 671 MB per 
+layer   —   sixteen times larger than x, Δ or y (42 MB each). Keeping this out of 
+memory is the entire kernel design (slide 34).
+
+=== p32 ===
+S4: a time - invariant SSM is a convolution 
+32 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+a causal convolution of x with the impulse response   K̄   —   valid only if Ā,   B̄ , C are the same at 
+every t, so the coefficient of x_{t − k} depends on the lag k alone. 
+Worked: A =   − 1 , Δ =   0.5 , C =   1   ⇒   Ā =   0.6065 ,   B̄   =   0.5 ; x = ( 1 ,   0 ,   0 ,   2 ) 
+impulse response   K̄   = ( 0.5 ,   0.303 ,   0.184 ,   0.112 ,   … ), each term   0.6065   ×   the last 
+t   recurrence h_t = 0.6065 h_{t−1} + 0.5 x_t   convolution Σ_k   K̄ _k x_{t − k} 
+1   0.500   0.5   ×   1 = 0.500 
+2   0.303   0.303   ×   1 = 0.303 
+3   0.184   0.184   ×   1 = 0.184 
+4   0.6065   ×   0.184 + 0.5   ×   2 = 1.112   0.112   ×   1 + 0.5   ×   2 = 1.112 
+Same numbers two ways: four dependent steps, or four independent outputs from four 
+inputs. 
+Two modes 
+•   Train   in convolution mode: y =   K̄   ∗   x for all t at once, O(L 
+log L) with an FFT. 
+•   Infer   in recurrence mode: one step per token, O(N) 
+work, O(N) state, no cache. 
+What time invariance costs 
+•   Every token is treated identically: Δ, B, C cannot react 
+to what the token   is . 
+•   Fine for audio and time series (S4's record results); a 
+handicap for language: selective copying and induction 
+are unsolvable by an LTI model at any size.
+
+=== p33 ===
+Selection: let the token set the gate 33 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+then   Ā_t   = e^{ Δ_t   A},   B̄ _t   =   Δ_t   B_t   per token. 
+A   stays a learned per - channel constant ; 
+softplus   keeps Δ >   0   so every   Ā_t   lies in ( 0 ,   1 ). 
+quantity   S4   Mamba   effect 
+Δ_t   fixed per channel   large to   keep , 
+≈   0 to skip 
+how much of the state is 
+overwritten 
+B_t   one write vector   per token   which coordinates the token 
+is written into 
+C_t   one read vector   per token   which coordinates feed this 
+token's output 
+What it buys 
+•   Selective copying:   Δ_t   large on the tokens to 
+keep,   ≈   0   on the rest. 
+•   Induction :   C_t   reads what   B_t   wrote at 
+the earlier occurrence. 
+•   Language   modeling matching Transformers of 
+~ 2 ×   the size; ~ 5 ×   inference throughput   —   no KV 
+cache. 
+What it breaks 
+•   Ā_t ,   B̄ _t   differ per step: the coefficient of x_{t − k} 
+is   C_t   Ā_t   ⋯   Ā_{t − k+ 1 }   B̄ _{t − k}, depends on t, 
+not only on k. No impulse response, no FFT. 
+•   What   remains is the recurrence   h_t   =   Ā_t 
+h_{t − 1 } +   B̄ _t   x_t ,   y_t   =   C_t   ·   h_t   —   the 
+sequential loop that made RNNs slow. Unless it 
+is a scan.
+
+=== p34 ===
+The   selecti on   recurrence is a   LinRec   scan 
+34 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+Worked: A =   − 1 , B_t = C_t =   1 , x = ( 1 ,   0 ,   0 ,   2 ), the model's gate Δ = ( 1 ,   0.1 ,   0.1 ,   2 ) 
+t   x_t   Δ_t   a_t = e^{−Δ_t}   b_t = Δ_t x_t   h_t = a_t h_{t−1} + b_t   what happened 
+1   1   1   0.368   1   1.000   token written 
+2   0   0.1   0.905   0   0.905   skipped, state kept 
+3   0   0.1   0.905   0   0.819   skipped, state kept 
+4   2   2   0.135   4   0.135   ×   0.819 + 4 = 4.111   flushed, token written 
+Scan of the pairs: (0.368, 1) → (0.333, 0.905) → (0.301, 0.819) → (0.041, 4.111): 
+the   second components are the states. 
+Tree: (0.368,1) ⊕ (0.905,0) = (0.333, 0.905); (0.905,0) ⊕ (0.135,4) = (0.122, 4); (0.333,0.905) ⊕ (0.122,4) = (0.041, 
+4.111)   ✓ . 
+Reversed : (0.905,0) ⊕ (0.368,1) = (0.333, 1)   ✗   -   not commutative . 
+With N =   16 
+each coordinate n has its own a_{ t,n }, b_{ t,n }; 
+afterwards   y_t   =   Σ_n   C_{ t,n } h_{ t,n }. 
+Per   batch:   B   ×   D   ×   N independent scans   of 
+length L.
+
+=== p35 ===
+Mamba   1 / 2   : 
+Algorithm Flowcharts
+
+=== p36 ===
+The fused kernel: never write h 
+36 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+naive: three kernels, the state through HBM twice 
+x, Δ, A, B, C 
+B·L·D   discretize   Ā,   B̄ 
+B·L·D·N   scan   h 
+B·L·D·N   readout ·C   y 
+B·L·D 
+fused: one kernel, the state never written 
+x, Δ, A, B, C 
+B·L·D 
+discretize   →   scan   →   readout, in registers and shared memory 
+Ā,   B̄   and h exist only on the SM 
+y 
+B·L·D 
+shaded = tensor in HBM, outlined = kernel on the SMs. L = 2,048, D = 5,120, N = 16: each B·L·D·N tensor is 671 MB per sequen ce;   x, Δ, y are 42 MB each. 
+≈ 20 ×   fewer bytes 
+the two B·L·D·N tensors are gone; traffic falls by 
+about a factor of N. The paper measures the 
+fused scan at   20 – 40 ×   the naive one. 
+Recompute Ā,   B̄ 
+one exponential per (t, n), scalar work the scan 
+does anyway   —   far cheaper than writing and 
+reading them. 
+Backward recomputes h 
+nothing of size B·L·D·N is saved; the backward 
+reloads the inputs, reruns the forward scan on 
+chip, then runs the reverse scan.
+
+=== p37 ===
+Mapping the scan onto the GPU 
+37 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+Grid = (B, D) 
+one thread block per (sequence, channel). B =   8 , D 
+=   5,120   →   40,960   blocks, each with N =   16   scans to 
+run and nothing to say to any other block. The 
+hardest part of a device - wide scan   —   the cross - 
+block carry   —   never arises. 
+Chunks with a carried pair 
+each thread holds K consecutive steps in registers 
+(K = 16 in production); a block covers THREADS   ×   K 
+steps (≈ 2,048); a longer sequence is walked chunk 
+by chunk with the running (a, b) carried in shared 
+memory. 
+Order - preserving scan 
+within a chunk: thread fold   →   warp shuffle scan   → 
+scan of warp totals (slide   13 ), left to right at every 
+level. CUB   BlockScan   with   SSMScanOp ; never the 
+butterfly. 
+The N loop and the readout 
+coordinates handled one at a time: discretize (one 
+exp   per (t, n)), scan, then y_t += C_{t,n} h_{t,n} 
+while h is still in registers; y written once at the end 
+of the chunk. 
+Layouts and loads 
+x, Δ, y are (B, D, L), B and C are (B, N, L): 
+consecutive time steps contiguous. A direct 
+blocked load is uncoalesced (lanes   4 K bytes apart); 
+production uses   BlockLoad   WARP_TRANSPOSE   — 
+the striped → blocked transpose. 
+Arithmetic 
+32 - bit for the scan even with 16 - bit inputs; 0 < a_t 
+< 1 by parameterization, so prefix products decay 
+instead of overflowing.
+
+=== p38 ===
+selective_scan_teaching   ( 1   of   2 ): structure 
+38 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+template   <int   K,   int   NTHREADS,   int   N> 
+__global__   void   selective_scan_teaching (const   float*   x,   const   float*   delta, 
+const   float* A,   const float*   Bm,   const   float*   Cm,   float*   y,   int L)   { 
+const   int   b   =   blockIdx.x ,   d   =   blockIdx.y ,   Dn   =   gridDim.y ; 
+constexpr   int   CHUNK   =   NTHREADS   *   K; 
+const   float*   xb   =   x   +   (( size_t )b   *   Dn   +   d)   *   L;   //   this   channel's   row 
+const   float*   db   =   delta   +   (( size_t )b   *   Dn   +   d)   *   L; 
+float*   yb   =   y   +   (( size_t )b   *   Dn   +   d)   *   L; 
+__shared__   LinRec ::V   carry[N];   //   running   pair   per   coordinate 
+if   ( threadIdx.x   <   N)   carry[ threadIdx.x ]   =   LinRec ::identity(); 
+__ syncthreads (); 
+for (int   c0   =   0;   c0   <   L; c0   +=   CHUNK)   {   //   chunks,   in   time   order 
+const   int   t0   =   c0   +   threadIdx.x   *   K; 
+float   xk [K],   dk[K],   yk [K]; 
+for   (int   k   =   0;   k   <   K;   ++k)   {   //   blocked   load   (COALESCED:   via   SMEM) 
+const   int   t   =   t0   +   k; 
+xk [k]   =   (t   <   L)   ?   xb [t]   :   0.f; 
+dk[k]   =   (t   <   L)   ?   db [t]   :   0.f; 
+yk [k]   =   0.f; 
+} 
+//   ...   N   scans   and   the   readout:   next   slide 
+for   (int   k   =   0;   k   <   K;   ++k)   if   (t0   +   k   <   L)   yb [t0   +   k]   =   yk [k]; 
+} 
+} 
+Grid and block 
+•   grid (B, D): one block per channel of one 
+sequence 
+•   128   threads   ×   K =   8   steps: chunks of 
+1,024 
+•   carry[N] :   16   pairs in shared memory 
+Numbers (sm_ 75 ) 
+•   70 registers / thread, 0 spills 
+•   384 B shared (12.7 KB with the transpose 
+tiles) 
+•   direct load: 32 lanes 32 B apart   —   the 
+profiler will show it
+
+=== p39 ===
+selective_scan_teaching ( 2   of   2 ): the scans 
+39 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+for   (int   n   =   0;   n   <   N;   ++n)   {   //   one   scalar   scan   per   coordinate 
+const   float   An   =   A[d   *   N   +   n]; 
+const   float*   Bn   =   Bm +   ((size_t)b   *   N   +   n)   *   L; 
+const   float*   Cn   =   Cm   +   ((size_t)b   *   N   +   n)   *   L; 
+LinRec::V   e[K]; 
+for   (int   k   =   0;   k   <   K;   ++k)   {   //   discretize   on   the   fly 
+const   int   t   =   t0   +   k; 
+e[k]   =   (t   <   L)   ?   LinRec::V{   __expf(dk[k]   *   An),   dk[k]   *   Bn[t]   *   xk[k]   } 
+:   LinRec::identity(); 
+} 
+block_scan_inclusive<LinRec,   K>(e,   carry[n]);   //   carry   on   the   left 
+for   (int   k   =   0;   k   <   K;   ++k)   //   read   out   while   h   is   in   registers 
+if   (t0   +   k   <   L)   yk[k]   +=   Cn[t0   +   k]   *   e[k].b; 
+} 
+1   e[k].b is h_{t,n} 
+the second component of the running 
+composition from the start of the sequence, 
+because the carry was folded in on the left. 
+2   Identity for the tail 
+steps beyond L contribute ( 1 ,   0 ), which leaves 
+the composition unchanged   —   the padding rule 
+of slide   6 . 
+Fuse three steps   every intermediate is N ×   larger than the I/O; 
+recomputing Ā costs one exp the scan was doing anyway   Parallelize across (B, D)   tens of thousands of independent scans: no cross - block 
+carry at all 
+Order - preserving scan   LinRec is not commutative: ascending shuffles and CUB 
+BlockScan, never the butterfly   K steps per thread   the sequential fold is the cheapest level and divides the 
+combines by K 
+32 - bit scan, a_t   ∈   (0, 1)   prefix products over thousands of steps decay instead of 
+overflowing   Recompute in backward   O(B L D) saved instead of O(B L D N): the FlashAttention 
+trade with h in the role of P
+
+=== p40 ===
+FlashAttention and Mamba, side by side 
+40 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+FlashAttention   Mamba selective scan 
+the intermediate never written   P: N   ×   N per head (32 MB at N = 4,096)   h: B   ×   L   ×   D   ×   N (671 MB per sequence at L = 2,048) 
+the sequential - looking step   softmax needs the whole row before any output   h_t needs h_{t−1} 
+the operator   (m, ℓ, O): LogSumExp with an O slot   —   commutative   (a, b): affine composition   —   not commutative 
+what it encodes   a sum of exponentials, stably   the composition of maps h   ↦   ah + b 
+the pattern   reduction over key tiles: a fold; a tree for split - KV   scan over time: a tree inside a chunk, a carry across chunks 
+parallel axis across blocks   (Q tile, head, sequence)   (sequence, channel) 
+in registers   one (m, ℓ, O) per query row   K steps' (a, b) and y per thread; the carry per coordinate 
+does order matter?   no   —   any grouping, any order   yes   —   time order at every level 
+tensor - core part   the two tile multiplies   none in Mamba - 1; the intra - chunk product in Mamba - 2 
+backward recomputes from   Q, K and the row statistic L   x, Δ, A, B, C: the forward scan rerun on chip 
+stability device   subtract the running maximum   0 < a_t < 1 by parameterization; 32 - bit scan 
+gain reported   2 – 4 ×   end to end, 7.6 ×   on the kernel (v1); 2 ×   more (v2)   20 – 40 ×   over the naive scan; 5 ×   inference throughput vs 
+Transformer
+
+=== p41 ===
+Takeaways   (revisit our original thesis) 41 
+UW ECE · GPU Computing (Au26) · Lecture 10 · FlashAttention and Mamba 
+•   A   generalized   monoid   operator   is a struct with op() and identity().   One   warp_reduce , one 
+block_reduce , one   block_scan   can   serve   every monoid; the ascending - offset shuffle keeps 
+order, the butterfly and descending offsets need commutativity. 
+•   Softmax   hides a commutative reduction.   (m,   ℓ , O) encodes a sum of exponentials stably; 
+FlashAttention   is a tiled GEMM feeding a fold of that triple over key tiles, so the N   ×   N matrix is never 
+written. v 2   changed only where data lives and which unit does the work. 
+•   A   linear recurrence hides a non - commutative scan.   (a, b) composes affine maps; Mamba's selective 
+scan runs it per (sequence, channel) with a carried pair, so the B   ×   L   ×   D   ×   N state is never written. 
+•   Recompute   in the backward.   Store L per row, or nothing of size L·D·N; spend FLOPs to save bytes   — 
+because both kernels are bandwidth - bound .
+
+=== p42 ===
+References and further reading 
+42 
+UW ECE · GPU Computing (Au 26 ) · Lecture   10   · FlashAttention and Mamba 
+Foundations and the course documents 
+•   Preliminaries: Reductions, Scans, and User - Defined Operators on GPUs   and 
+FlashAttention and Mamba: From the Papers to the LogSumExp and LinRec Kernels 
+—   the course documents behind this lecture 
+•   Hwu, Kirk, El Hajj,   Programming Massively Parallel Processors , 4th ed., ch. 10 – 11 
+(reduction, prefix sum) 
+•   M. Harris,   Optimizing Parallel Reduction in CUDA , NVIDIA, 2007 
+•   G. E. Blelloch,   Prefix Sums and Their Applications , CMU - CS - 90 - 190, 1990   —   the 
+linear - recurrence - as - scan construction 
+•   D. Merrill, M. Garland,   Single - pass Parallel Prefix Scan with Decoupled Look - back , 
+NVIDIA, 2016   —   CUB DeviceScan 
+•   M. Milakov, N. Gimelshein,   Online normalizer calculation for softmax , 
+arXiv:1805.02867, 2018 
+•   CUDA C++ Programming Guide: warp shuffle functions; CUB   BlockReduce , 
+BlockScan ,   BlockLoad 
+Papers, code, profiling 
+•   T. Dao, D. Fu, S. Ermon, A. Rudra, C.   Ré ,   FlashAttention : Fast and Memory - Efficient 
+Exact Attention with IO - Awareness ,   NeurIPS   2022, arXiv:2205.14135 
+•   T. Dao,   FlashAttention - 2: Faster Attention with Better Parallelism and Work 
+Partitioning , ICLR 2024, arXiv:2307.08691 
+•   J. Shah, G.   Bikshandi , Y. Zhang, V. Thakkar, P. Ramani, T. Dao,   FlashAttention - 3 , 
+NeurIPS   2024, arXiv:2407.08608 
+•   A. Gu, K. Goel, C.   Ré ,   Efficiently Modeling Long Sequences with Structured State 
+Spaces   (S4), ICLR 2022, arXiv:2111.00396 
+•   A. Gu, T. Dao,   Mamba: Linear - Time Sequence Modeling with Selective State Spaces , 
+arXiv:2312.00752, 2023 
+•   T. Dao, A. Gu,   Transformers are SSMs   (Mamba - 2 / SSD), ICML 2024, 
+arXiv:2405.21060 
+•   Source: github.com/Dao - AILab/flash - attention ( csrc / flash_attn / src / ); 
+github.com/state - spaces/mamba ( csrc / selective_scan / ) 
+•   Nsight Compute Kernel Profiling Guide and Metrics Reference, NVIDIA 
+FlashAttention   1 ,   2 ,   3   (and now   4 )   —   github.com/Dao - AILab/flash - attention 
+Mamba and Mamba - 2   —   github.com/state - spaces/mamba

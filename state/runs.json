@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-09T10:12:48-08:00",
+  "task": "上課筆記",
+  "status": "new",
+  "summary": "GPU 12/08 L10 筆記：FlashAttention、Mamba（reduction／scan、monoid operator）",
+  "output": "gpu/lectures/2026-12-08/notes.md"
+ },
+ {
   "at": "2026-12-09T08:09:24-08:00",
   "task": "截止提醒",
   "status": "ok",
