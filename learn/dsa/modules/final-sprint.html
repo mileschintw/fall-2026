@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Final Sprint</title>
+<meta name="claude:search" content="A one-night study page for a data structures final exam on paper: heaps, hash tables and graphs, plus a short first-half refresher. It has step-by-step tracers for heap insert, remove-min and build-heap, a hash table with chaining or linear probing, and BFS, DFS and Dijkstra on small graphs, then code to write from memory and practice questions with answers. Looks like a clean exam booklet with a sky-blue header band and orange highlights. Also known as a cram sheet or final review guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday study tool, the night before a paper exam: calm, dense, exact
+   IDEA the exam booklet itself: every trace is written as the rows the grader wants to see
+   PICTURE three live tracers (heap tree + list, hash slots, graph with frontier) drawn large
+   COLOUR sky #4fb3e8 band, white sheet, ink #10223a, orange #ff7a1a for "on the exam"; night #0b1726
+   TYPE Outfit 800 titles + Inter / Noto Sans TC body, JetBrains Mono for code and lists
+   LAYOUT sky band with facts and scope bars; sticky section links; each topic = summary, tracer, traps, code */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--paper:light-dark(#f3f6f9,#102036);--ink:light-dark(#10223a,#e6edf6);--mut:light-dark(#4f5f75,#9fb0c6);
+--rule:light-dark(#d9e1ea,#22344d);--sky:light-dark(#4fb3e8,#1c5f86);--skyt:light-dark(#dff1fb,#14324a);--or:light-dark(#e8650c,#ff9a4d);--ors:light-dark(#fff0e4,#3a2414);
+--gr:light-dark(#16794a,#5fd39c);--grs:light-dark(#e2f5ea,#133626);--rd:light-dark(#c0322a,#ff8077);--rds:light-dark(#fde6e3,#3d1d1b);
+--f-d:"Outfit","Noto Sans TC","Microsoft JhengHei",sans-serif;--f-b:"Inter","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Consolas,"Noto Sans TC",monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-b);overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.top{background:var(--sky);color:#0b1d33;padding-block:28px 30px}
+:root[data-theme=dark] .top{color:#eaf4fb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{color:#eaf4fb}}
+h1{font:800 clamp(32px,5vw,50px)/1.05 var(--f-d);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0 0 18px;max-width:64ch;font-size:17px}
+.topg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.topg{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);color:var(--ink);border-radius:12px;padding:16px 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:0 0 14px}
+.fact b{display:block;font:800 20px/1.2 var(--f-d)}
+.fact span{font-size:13px;color:var(--mut)}
+.qt{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.qt li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:start}
+.qt i{font:800 18px/1.4 var(--f-d);font-style:normal;color:var(--or)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar div{height:22px;border-radius:5px;background:var(--rule);position:relative}
+.bar div span{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--or)}
+.bar div span.lo{background:var(--sky)}
+.small{font-size:13px;color:var(--mut)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.tabs .w{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.tabs a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:7px}
+nav.tabs a:hover,nav.tabs a:focus-visible{background:var(--skyt);outline:none}
+section{padding-block:34px;border-bottom:1px solid var(--rule)}
+section:nth-of-type(even){background:var(--paper)}
+h2{font:800 clamp(26px,3.6vw,36px)/1.1 var(--f-d);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h3{font:600 19px/1.3 var(--f-d);margin:24px 0 8px}
+p{margin:0 0 10px;max-width:74ch}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:3px 0}
+code,.m{font-family:var(--f-m);font-size:.9em}
+code{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+section:nth-of-type(even) code{background:var(--bg)}
+pre{font:13.5px/1.55 var(--f-m);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:0 0 12px}
+section:nth-of-type(even) pre{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.tbl{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}
+th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex{border-left:4px solid var(--or);background:var(--ors);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.trap{border-left:4px solid var(--rd);background:var(--rds);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.ok{border-left:4px solid var(--gr);background:var(--grs);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.ex p,.trap p,.ok p{margin:0}
+.src{font:12px/1.4 var(--f-m);color:var(--mut);overflow-wrap:anywhere}
+.lab{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:8px 0 18px}
+section:nth-of-type(odd) .lab{background:var(--paper)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button,select,input{font:inherit;font-size:15px;color:var(--ink)}
+button{min-height:40px;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input{min-height:40px;border:1px solid var(--rule);border-radius:8px;padding:6px 9px;background:var(--bg)}
+input{width:7em}
+input.wide{width:min(100%,16em)}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:var(--f-m)}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.cell{min-width:46px;text-align:center;border:1px solid var(--rule);border-radius:6px;padding:4px 6px 2px;background:var(--bg);font:600 15px/1.3 var(--f-m)}
+.cell small{display:block;font:400 11px/1.2 var(--f-m);color:var(--mut)}
+.cell.h{background:var(--ors);border-color:var(--or)}
+.cell.p{background:var(--skyt);border-color:var(--sky)}
+.cell.t{color:var(--mut);font-style:italic}
+.cell.probe{animation:pr .5s ease both}
+@keyframes pr{from{transform:translateY(-6px);background:var(--or)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.cell.probe{animation:none}}
+.msg{font-size:15px;min-height:3em;margin:6px 0 0;padding:8px 12px;border-radius:8px;background:var(--skyt)}
+.log{font:13px/1.5 var(--f-m);max-height:180px;overflow:auto;margin:8px 0 0;padding:8px 10px;border:1px solid var(--rule);border-radius:8px}
+.log div.cur{background:var(--ors)}
+.gl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.gl{grid-template-columns:minmax(0,1fr)}}
+.fr{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;align-items:center}
+.fr .cell{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid var(--ink)}
+.cover pre{filter:blur(5px);transition:filter .2s;cursor:pointer}
+.cover pre.show{filter:none}
+.q{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 0 10px;background:var(--bg)}
+.q h4{margin:0 0 6px;font:600 15px/1.4 var(--f-b)}
+.q h4 em{font-style:normal;color:var(--or);font-size:13px;margin-right:6px}
+.q .a{display:none;border-top:1px dashed var(--rule);margin-top:8px;padding-top:8px}
+.q.open .a{display:block}
+.q .qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.q.good{border-color:var(--gr)}
+.q.bad{border-color:var(--rd)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button.on{background:var(--ink);color:var(--bg)}
+.score{font:800 22px/1.2 var(--f-d)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.pick div{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.pick b{display:block}
+footer{padding-block:26px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.bar{grid-template-columns:6.5em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<h1>DSA 期末衝刺</h1>
+<p class="lede">12/9（三）紙筆考。後半段（heap、hash table、graph）是主角，前半段是工具。每一題都要寫出中間步驟：老師說 partial credit 在中間。</p>
+<div class="topg">
+<div class="card">
+<div class="facts">
+<div class="fact"><b>12/9 Wed 4:30 PM</b><span>PST，到教室考（平常週三線上，這天要到校）</span></div>
+<div class="fact"><b>紙筆，無 AI</b><span>Canvas New Quizzes 只是時段，4:30–6:30</span></div>
+<div class="fact"><b>120 分 · 20%</b><span>作業 65%、期中 15%</span></div>
+</div>
+<p style="margin-bottom:6px"><b>考卷只問三件事</b>（cheat sheet p1）</p>
+<ol class="qt">
+<li><i>1</i><span><b>Trace</b>：手動跑演算法，每個中間狀態都寫出來（heap 每次 swap 後的 list、BFS 每一步的 queue、Dijkstra 一列完成一個點）。graph 鄰居一律照<b>字母序</b>。</span></li>
+<li><i>2</i><span><b>寫一個短 function</b>：用課堂的風格（node dict、heap 是 list、graph 是 dict of dicts）。期中改分只看邏輯，不看語法。</span></li>
+<li><i>3</i><span><b>Cost + why</b>：Big-O 加一句理由，例如「每次 bubble down 往下一層，總共 log n 層」。</span></li>
+</ol>
+</div>
+<div class="card">
+<p style="margin-bottom:8px"><b>範圍與比重</b>（12/2 課堂 [01:55:00]：整學期，偏重後半）</p>
+<div class="bars">
+<div class="bar"><span>Heap / PQ / A6</span><div><span style="width:95%"></span></div></div>
+<div class="bar"><span>Graph</span><div><span style="width:90%"></span></div></div>
+<div class="bar"><span>Hash table</span><div><span style="width:80%"></span></div></div>
+<div class="bar"><span>Big-O / 成本表</span><div><span style="width:60%"></span></div></div>
+<div class="bar"><span>BST / AVL / tree</span><div><span class="lo" style="width:32%"></span></div></div>
+<div class="bar"><span>List / stack / queue</span><div><span class="lo" style="width:20%"></span></div></div>
+</div>
+<p class="small" style="margin:10px 0 0">橘色＝後半段主題；藍色＝前半段，「不會特別出，但 fair game」（11/16 [01:45:09]）。長度是依 cheat sheet 篇幅和老師說的話估的。</p>
+</div>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="章節"><div class="w">
+<a href="#scope">考點清單</a><a href="#heap">Heap</a><a href="#pq">A6 PQ</a><a href="#hash">Hash table</a><a href="#graph">Graph</a><a href="#cost">成本表</a><a href="#first">前半段</a><a href="#code">必背 code</a><a href="#quiz">模擬題</a>
+</div></nav>
+
+<section id="scope"><div class="w">
+<h2>老師說會考、不會考的</h2>
+<div class="two">
+<div>
+<h3>明說會考／要會</h3>
+<ul>
+<li>手動在<b>小圖</b>上跑 Dijkstra，一列完成一個點（12/2 [01:51:02]）</li>
+<li>分辨 BFS / DFS / Dijkstra 用的是 queue / stack / heap（12/2 [01:51:02]）</li>
+<li><code>has_edge</code> 回傳 1 是什麼、為什麼 <code>KeyError</code>、成本多少（11/30 [01:24:02]：「預期可以出在 final」）</li>
+<li>build heap 為什麼是 O(n)、為什麼要從尾巴 bubble down（11/16 [01:40:04] 陷阱題）</li>
+<li>A6 講明：trace heap、寫短 heap code、說明成本；<code>ANALYSIS.md</code> §6 就是期末題型</li>
+<li>cheat sheet p13–14 的 checklist（下面每一節都有對應）</li>
+</ul>
+</div>
+<div>
+<h3>明說不考</h3>
+<ul>
+<li>DAG、topological sort：「not anything that will be on the test」（12/2 [01:16:00]）</li>
+<li>把真實問題轉成 graph 的建模（11/30 [00:25:05]）</li>
+<li>discrete math、set theory 證明（11/30 [00:29:04]）</li>
+</ul>
+<div class="trap"><p><b>來源不一致</b>：12/2 課堂說 reachability／connected components 那段「只是介紹名詞」；但 12/7 的 cheat sheet checklist 列了「Find connected components」。cheat sheet 比較新，當作要會（DFS 從每個沒看過的點出發，數幾次）。</p></div>
+<p class="small">12/7 複習課（Class 17）的錄影還沒轉成文字：Panopto 登入過期。cheat sheet 和 Review_scribbles 已經整合進來；板書第 1 頁寫的 Final Topics 就是 Heaps、Hashtables、Graphs。</p>
+</div>
+</div>
+</div></section>
+
+<section id="heap"><div class="w">
+<h2>Heap：complete tree 存在 list 裡</h2>
+<div class="two">
+<div>
+<ul>
+<li><b>Shape</b>：complete binary tree，最後一層由左填。所以高度約 log₂ n，不用 rotation。</li>
+<li><b>Order</b>（min-heap）：parent ≤ children。最小值永遠在 index 0。<b>左右 sibling 沒有順序，heap 不是排序好的。</b></li>
+<li>parent <code>(i - 1) // 2</code>，children <code>2i + 1</code>、<code>2i + 2</code>。leaf 是 index <code>n // 2</code> 以後。</li>
+<li>insert：append 到尾巴 → bubble up。O(log n)。</li>
+<li>remove-min：存 root → <code>pop()</code> 最後一個 → 若還有東西就放到 root → bubble down（跟<b>較小</b>的 child 換）。O(log n)。</li>
+<li>build heap：從 <code>n // 2 - 1</code> 倒著到 0，每個 bubble down。O(n)。</li>
+</ul>
+</div>
+<div>
+<div class="trap"><p><b>bubble down 四個常見 bug</b>（11/16、11/18 課堂現場踩到）：(1) 一律跟 left 換；(2) 沒檢查 child index <code>&lt; n</code>；(3) 寫成 <code>&lt; len(a) - 1</code>，最後一個 child 永遠比不到（11/18 heapsort 排錯就是這個）；(4) 只有一個元素時 <code>a[0] = a.pop()</code> 會 IndexError，要先 pop、還有東西才放回 root。</p></div>
+<div class="ex"><p><b>陷阱題</b>：「leaf 不做，只做 n/2 個 node，所以 O(n)？」不對，n/2 · log n 還是 O(n log n)。O(n) 的理由是：一半 node 是 leaf 不動，1/4 最多 1 次 swap，1/8 最多 2 次……總和 n/4·1 + n/8·2 + n/16·3 + … &lt; n。n = 15 時 build 最多 11 次 swap，15 次 insert 最多 34 次。</p></div>
+</div>
+</div>
+
+<h3>Heap tracer：每一次 swap 都看得到</h3>
+<div class="lab" id="hl">
+<div class="ctl">
+<select id="hpre" aria-label="範例">
+<option value="0">cheat sheet Q2：[2,4,3,8,5,6] insert 1</option>
+<option value="1">cheat sheet Q3：[1,4,2,8,5,6,3] remove min</option>
+<option value="2">cheat sheet Q4：build [9,7,5,3,1,8]</option>
+<option value="3">11/16 講義：build [9,4,7,1,8,2,6,3,5]</option>
+<option value="4">cheat sheet：insert 5,3,8,1</option>
+<option value="5">Class 11 CYK：[3,6,5,9,8] insert 4</option>
+<option value="6">Class 11 CYK：[3,6,5,9,8] remove min</option>
+</select>
+<button id="hload">載入範例</button>
+</div>
+<div class="ctl">
+<label>list <input class="wide" id="harr" value="2, 4, 3, 8, 5, 6"></label>
+<button id="hset">設成這個 list</button>
+<label>x <input id="hx" type="number" value="1"></label>
+<button id="hins">insert x</button><button id="hrem">remove min</button><button id="hbld">build heap</button>
+</div>
+<div class="fig" id="hfig" style="min-height:260px"><svg id="hsvg" role="img" aria-label="heap 的樹狀圖"></svg></div>
+<div class="cells" id="hcells"></div>
+<div class="ctl"><button id="hprev">← 上一步</button><button class="pri" id="hnext">下一步 →</button><button id="hall">跳到最後</button><span class="small" id="hpos"></span></div>
+<p class="msg" id="hmsg"></p>
+<div class="log" id="hlog"></div>
+</div>
+
+<h3>用 heap 解的三種題</h3>
+<div class="tbl"><table>
+<thead><tr><th>題型</th><th>做法</th><th class="n">成本</th></tr></thead>
+<tbody>
+<tr><td>Heapsort</td><td>build heap，再 remove-min n 次。任何輸入都是 O(n log n)；<b>not stable</b>（相同值出來的順序可能變）。課堂版是「全部 insert 再全部 pop」，同樣 O(n log n)。</td><td class="n">O(n log n)</td></tr>
+<tr><td>Top k largest（stream）</td><td>留一個大小 k 的 <b>min</b>-heap，root 是「要打敗的那個」。新值比 root 大就 <code>heapreplace</code>。</td><td class="n">O(n log k)</td></tr>
+<tr><td>Merge k sorted lists</td><td>heap 放 (value, 第幾個 list, 位置)，pop 最小的輸出，同一個 list 的下一個 push 進去。</td><td class="n">O(N log k)</td></tr>
+</tbody></table></div>
+<p><code>heapq</code>：<code>heappush</code>、<code>heappop</code>、<code>heapify</code>（O(n)）、<code>heapreplace</code>、<code>nlargest</code>、<code>nsmallest</code>。只有 min-heap（要 max 就存負號），不能改 priority。tuple 逐項比：急診室 push (2,'flu')、(1,'heart attack')、(3,'sprained ankle')、(2,'broken arm')，pop 出來是 heart attack、broken arm、flu、sprained ankle（同 priority 比第二項字母）。item 是 dict 時平手會 TypeError，所以塞一個 counter：<code>(priority, counter, item)</code>。</p>
+</div></section>
+
+<section id="pq"><div class="w">
+<h2>A6：可以改 priority 的 PQ 靠 position dict</h2>
+<div class="two">
+<div>
+<p>pq 是 dict：<code>'heap'</code> 是 entries <code>[priority, order, item]</code> 的 min-heap；<code>'position'</code> 是 <code>item → index</code>；<code>'counter'</code> 給每次 insert 一個 order。priority 相同時 order 小的先出（先到先服務）。</p>
+<ul>
+<li><b>change priority</b>：position 查 index O(1) → 改 priority → sift up 再 sift down（只有一個會動）→ O(log n)。</li>
+<li><b>remove 任意 item</b>：跟最後一個換、pop、刪 position，換進來的那個<b>可能要往上</b>，不只往下。O(log n)。</li>
+<li>沒有 position dict：找 item 要掃整個 list，O(n)。</li>
+<li>所有移動都經過 <code>_swap</code>，它同時更新兩個 position；insert 和 pop 時也要記得更新 position。</li>
+<li>Dijkstra 用這個 PQ 時，relax 就是 <code>pq_change_priority</code>（decrease key），每個點只有一個 entry。</li>
+</ul>
+</div>
+<div>
+<div class="ex"><p><b>你在 ANALYSIS §6 錯過的地方</b>：position dict 存的是 <b>index</b>，不是 priority。你把 r 寫成 9（priority），正確是 5（index）。考場上寫 position 前，先在每個 entry 上方標 index。</p></div>
+<pre>def _swap(pq, i, j):
+    heap, pos = pq['heap'], pq['position']
+    heap[i], heap[j] = heap[j], heap[i]
+    pos[heap[i][2]] = i          # 兩個都要更新
+    pos[heap[j][2]] = j
+
+def pq_change_priority(pq, item, new_priority):
+    i = pq['position'][item]     # KeyError if missing
+    pq['heap'][i][0] = new_priority
+    _sift_down(pq, _sift_up(pq, i))</pre>
+<p class="small">如果某次 swap 忘了更新 position：之後 change／remove 會去改到<b>別的 item</b> 的 entry，heap 和 position 對不起來，<code>assert_pq_valid</code> 會抓到。</p>
+</div>
+</div>
+</div></section>
+
+<section id="hash"><div class="w">
+<h2>Hash table：key → slot，平均 O(1)</h2>
+<div class="two">
+<div>
+<ul>
+<li>slot = <code>hash(key) % m</code>，m 是 slot／bucket 數。課堂用 identity hash：<code>h(x) = x</code>（小整數的 Python hash 就是自己）。</li>
+<li>好的 hash function：<b>deterministic</b>、<b>fast</b>、<b>分布均勻</b>。反例：<code>h(x)=1</code>（全擠一格）、<code>h(x)=rand</code> 或「下一個空格」（不 deterministic）、<code>h(x)=len(x)</code>（看輸入，可能分布差）。</li>
+<li>key 必須 hashable：int、str、tuple 可以；list、dict、set 不行，因為內容改了 hash 就變，會去錯的 slot 找。</li>
+<li><b>Load factor α = n / m</b>。chaining：α 就是平均 chain 長度，成本 O(1 + α)。open addressing：α ≤ 1。</li>
+<li><b>Resize</b>：buckets 約加倍，<b>每個 key 都要用新的 m 重算</b>，因為 <code>hash % m</code> 隨 m 改變。單次 O(n)，攤平後 put 仍 O(1)（跟 dynamic array doubling 同理）。</li>
+<li>何時 resize：cheat sheet 說 chaining α 過 1、open addressing 約 2/3；11/23 課堂說 chaining 約 3–4、open addressing 0.75 或 0.6。考試照題目給的門檻。</li>
+</ul>
+</div>
+<div>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Separate chaining</th><th>Open addressing（linear probing）</th></tr></thead>
+<tbody>
+<tr><td>一格放</td><td>一條 (key, value) list</td><td>一個 key</td></tr>
+<tr><td>collision</td><td>接在 list 後面</td><td>試下一格 <code>(h(k)+i) % m</code>，到底繞回 0</td></tr>
+<tr><td>search 停在</td><td>bucket 的 list 掃完</td><td>找到 key，或遇到<b>空格</b></td></tr>
+<tr><td>delete</td><td>從 list 移掉</td><td>放 <b>tombstone</b>，不能清空</td></tr>
+<tr><td>α 上限</td><td>沒有</td><td>1</td></tr>
+<tr><td>問題</td><td>chain 太長</td><td>clustering：半滿約 2.5 probes／miss，90% 滿約 50</td></tr>
+</tbody></table></div>
+<div class="trap"><p><b>為什麼要 tombstone</b>：search 遇到空格就停。如果 delete 把格子清空，後面原本因 collision 往下放的 key 會被判成「不存在」。tombstone 表示「這裡曾經有東西，繼續找」。</p></div>
+</div>
+</div>
+
+<h3>Hash tracer：probe 順序一格一格亮</h3>
+<div class="lab" id="xl">
+<div class="ctl">
+<select id="xpre" aria-label="範例">
+<option value="0">cheat sheet Q7：chaining m=5，12 7 20 3 17 25</option>
+<option value="1">cheat sheet Q9：probing m=7，10 3 17 24 5</option>
+<option value="2">11/23 課堂：probing m=9，42 12 5 33 7 2 86 10</option>
+<option value="3">11/18 課堂：chaining m=7，42 6 15 12 84 3</option>
+<option value="4">11/23 課堂：chaining m=5，42 84 23 11 6 14 26 68</option>
+<option value="5">複習板書：probing m=10，6 12 26</option>
+</select>
+<button id="xload">載入範例</button>
+</div>
+<div class="ctl">
+<label>方法 <select id="xmode"><option value="chain">chaining</option><option value="probe">linear probing</option></select></label>
+<label>m <input id="xm" type="number" min="1" max="20" value="5"></label>
+<button id="xnew">清空重建</button>
+<label>key <input id="xk" type="number" value="31"></label>
+<button id="xput">put</button><button id="xget">search</button><button id="xdel">delete</button><button id="xres">resize ×2</button>
+</div>
+<div class="cells" id="xcells" aria-live="polite"></div>
+<p class="msg" id="xmsg"></p>
+<p class="small" id="xalpha"></p>
+</div>
+</div></section>
+
+<section id="graph"><div class="w">
+<h2>Graph：BFS 用 queue，DFS 用 stack，Dijkstra 用 heap</h2>
+<div class="two">
+<div>
+<ul>
+<li>詞彙：vertex、edge、neighbor（adjacent）、degree（undirected 時 degree 總和 = 2E）、path（長度 = edge 數）、cycle、connected／component、directed／undirected、weighted、sparse（E ≈ V）／dense（E ≈ V²）。tree = 沒有 cycle 的 connected graph，V − 1 條 edge。</li>
+<li>課堂存法：dict of dicts，<code>{'Ballard': {'Fremont': 8, 'Downtown': 25}, …}</code>，undirected edge 兩個方向都存。</li>
+<li><b>BFS</b>：edge 數最少（hops），不是權重最小。<b>enqueue 時就標 visited</b>，否則同一點會進 queue 好幾次；12/2 課堂 parent 被覆寫，回推時無窮迴圈。</li>
+<li><b>DFS</b>：一路走到底再退回。recursion 或 stack；用 stack 時鄰居要 <code>sorted(..., reverse=True)</code> 推進去才會照字母序拜訪。找 connected components：對每個還沒看過的點開一次 DFS。</li>
+<li><b>Dijkstra</b>：每次完成「還沒完成、dist 最小」的點，relax 它的 edge：<code>dist[u] + w &lt; dist[v]</code> 就更新 dist 和 parent。不能有負權重。O((V + E) log V)。</li>
+<li>路徑：沿 parent 走回起點，再反轉。</li>
+</ul>
+</div>
+<div>
+<div class="tbl"><table>
+<thead><tr><th>操作</th><th>Adjacency matrix</th><th>Adjacency list（dict of dicts）</th></tr></thead>
+<tbody>
+<tr><td>空間</td><td class="n">O(V²)</td><td class="n">O(V + E)</td></tr>
+<tr><td>u–v 有沒有邊</td><td class="n">O(1)</td><td class="n">O(1) 平均</td></tr>
+<tr><td>列出 u 的鄰居</td><td class="n">O(V)</td><td class="n">O(deg u)</td></tr>
+<tr><td>BFS / DFS 整個</td><td class="n">O(V²)</td><td class="n">O(V + E)</td></tr>
+</tbody></table></div>
+<div class="ex"><p><b>老師點名的 final 題</b>（11/30 [01:24:02]）：<code>graph['Ballard']['Fremont']</code> 回傳 1 → 那是 <b>weight</b>（預設 1），不是 True。<code>graph['Ballard']['U District']</code> → <b>KeyError</b>，因為 Ballard 的內層 dict 沒有這個 key。修法：先 <code>src in graph</code>、再 <code>dest in graph[src]</code>，兩次 dict 查詢都是 O(1) 平均，因為 dict 是 hash table。</p></div>
+<div class="trap"><p><b>負權重</b>：S→A 2、S→B 5、B→A −4、A→C 1。Dijkstra 先完成 A（2）再完成 C（3），之後才發現 S→B→A 只要 1，但 C 已經「定案」了；真正最短 S,B,A,C = 2。下面 tracer 選「負權重」可以看到。</p></div>
+</div>
+</div>
+
+<h3>Graph tracer：照考卷格式逐步寫</h3>
+<div class="lab" id="gl">
+<div class="ctl">
+<label>圖 <select id="gpre"></select></label>
+<label>演算法 <select id="galg"><option value="bfs">BFS（queue）</option><option value="dfs">DFS（recursion）</option><option value="dij">Dijkstra（heap）</option></select></label>
+<label>起點 <select id="gst"></select></label>
+<button id="grun">重新開始</button>
+</div>
+<div class="gl">
+<div>
+<div class="fig" id="gfig" style="min-height:320px"><svg id="gsvg" role="img" aria-label="graph 圖"></svg></div>
+<div class="legend"><span><i style="background:var(--bg)"></i>還沒碰到</span><span><i style="background:var(--skyt)"></i>在 frontier</span><span><i style="background:var(--or)"></i>現在處理</span><span><i style="background:var(--ink)"></i>完成／visited</span><span>橘色粗線＝parent</span></div>
+</div>
+<div>
+<p style="margin:0 0 4px"><b id="gfrl">queue</b></p>
+<div class="fr" id="gfr"></div>
+<div class="tbl" id="gtab" style="margin-top:10px"></div>
+</div>
+</div>
+<div class="ctl" style="margin-top:8px"><button id="gprev">← 上一步</button><button class="pri" id="gnext">下一步 →</button><button id="gall">跳到最後</button><span class="small" id="gpos"></span></div>
+<p class="msg" id="gmsg"></p>
+<div class="tbl" id="gdij"></div>
+</div>
+</div></section>
+
+<section id="cost"><div class="w">
+<h2>成本表：選結構就看你最常做哪個操作</h2>
+<div class="tbl"><table>
+<thead><tr><th>結構</th><th>找值</th><th>insert</th><th>delete</th><th>最小值</th><th>有順序？</th></tr></thead>
+<tbody>
+<tr><td>Unsorted list</td><td>O(n)</td><td>O(1) amortized（append）</td><td>O(n)</td><td>O(n)</td><td>否</td></tr>
+<tr><td>Sorted list</td><td>O(log n) binary search</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>是</td></tr>
+<tr><td>Linked list</td><td>O(n)</td><td>O(1) 在 head</td><td>O(1) 找到後</td><td>O(n)</td><td>否</td></tr>
+<tr><td>BST（不平衡）</td><td>O(h)，最壞 O(n)</td><td>O(h)</td><td>O(h)</td><td>O(h)</td><td>是</td></tr>
+<tr><td>AVL tree</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>是</td></tr>
+<tr><td>Min-heap</td><td>O(n)</td><td>O(log n)</td><td>O(log n) remove-min</td><td>O(1) peek</td><td>否</td></tr>
+<tr><td>Hash table（dict、set）</td><td>O(1) 平均，O(n) 最壞</td><td>O(1) 平均</td><td>O(1) 平均</td><td>O(n)</td><td>否</td></tr>
+</tbody></table></div>
+<div class="pick">
+<div><b>「看過沒？」</b>set；數字數 → dict</div>
+<div><b>一直拿最急的</b>heap；priority 會變 → heap + position dict</div>
+<div><b>stream 的前 k 大</b>大小 k 的 min-heap</div>
+<div><b>排序、最小 key、10 到 20 之間</b>AVL（平衡 BST）</div>
+<div><b>最少轉機／hops</b>BFS</div>
+<div><b>最便宜、最快（非負權重）</b>Dijkstra</div>
+<div><b>是不是全部連通</b>BFS／DFS 從任一點，看是否走遍；或數 component = 1</div>
+<div><b>一直從前面拿、後面放</b><code>collections.deque</code>（<code>list.pop(0)</code> 是 O(n)）</div>
+</div>
+<h3>Big-O 的理由要怎麼寫</h3>
+<ul>
+<li>O 是上界、Ω 是下界、Θ 兩者都是（tight）。成長順序：1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ。</li>
+<li>bubble up / down：「每一步往上（下）一層，complete tree 只有 log n 層。」</li>
+<li>build heap：「大部分 node 在底層幾乎不用動，每層 node 數 × 最多 swap 數的總和 &lt; n。」</li>
+<li>doubling resize：「一次 resize O(n)，但複製總數 1 + 2 + 4 + … + n &lt; 2n，攤到每次 append／put 是 O(1)。」</li>
+<li>BFS／DFS：「每個點進 frontier 一次 O(V)，每條 edge 從兩端各看一次 O(E)。」</li>
+<li>Dijkstra：「每條 edge 最多 push 一次，每次 push／pop 是 O(log V)。」</li>
+<li>證明 f(n) = O(g(n))：找 c、n₀ 使 n ≥ n₀ 時 f(n) ≤ c·g(n)。例：4n² + 10n + 3，c = 17、n₀ = 1（10n ≤ 10n²、3 ≤ 3n²）。</li>
+</ul>
+</div></section>
+
+<section id="first"><div class="w">
+<h2>前半段：後半段會用到的工具</h2>
+<p>細節在 <a href="https://claude.ai/artifact/YbhLzEk8ce1D5hPBfdm7BU">期中衝刺頁</a>（BST／AVL playground、traversal 動畫）。這裡只留期末會接到的。</p>
+<div class="two">
+<div>
+<h3>Tree</h3>
+<ul>
+<li>高度算 edge 數：單一 node 是 0、空樹 −1。n 個 node 的高度介於約 log₂ n 和 n − 1。</li>
+<li>preorder（node, L, R）、inorder（L, node, R）、postorder（L, R, node）、BFS（一層一層，用 queue）。BST 的 inorder = 排序。</li>
+<li>BST delete：0 個 child 直接拿掉；1 個 child 由 child 頂上；2 個 child 把 <b>successor</b>（右子樹最小）複製上來，再到右子樹刪 successor。</li>
+<li>排好序的資料插進 BST → 一條線，高度 n − 1，每個操作 O(n)。</li>
+<li>AVL：BF = 左高 − 右高，每個 node 都在 −1、0、1。在最低的不平衡 node 做 1 或 2 次 rotation（LL、RR、LR、RL）。z 和 child 的 BF <b>同號單旋、異號雙旋</b>。高度最多約 1.44 log₂ n。rotation 不會改變 inorder。</li>
+</ul>
+<div class="ex"><p><b>你之前錯過</b>：插入 1, 3, 2 後 node 3 只有左 child（2），BF = 左高 0 − 右高 (−1) = <b>+1</b>，不是 −1。z = 1 的 BF = −2，child 3 是 +1，異號 → RL 雙旋，結果 2 在 root。</p></div>
+</div>
+<div>
+<h3>List、stack、queue</h3>
+<ul>
+<li>Python list：append O(1) amortized；<code>insert(0, x)</code>、<code>pop(0)</code> O(n)；<code>x in lst</code> O(n)。</li>
+<li>alias：<code>b = a</code> 是同一個 list；<code>c = a[:]</code> 是複本。期中 2(d)：<code>b.append(4)</code> 後 <code>len(a), len(c)</code> 是 4 3。</li>
+<li>stack LIFO（list 的 append／pop）；queue FIFO（deque 的 append／popleft）。</li>
+<li>linked list：改 link 的順序很重要；刪第一個 node 時 head 也要改；記得維護 size。</li>
+<li>dynamic array：容量 1 開始 append 9 個 → 容量 16，複製 1 + 2 + 4 + 8 = 15 次。</li>
+</ul>
+<h3>期中考的題型（期末同一位出題）</h3>
+<p>T/F、選擇、填表 trace（array list 的 moves）、stack vs queue 移除順序、畫 doubly linked list 改 link、四種 traversal、BST 插入＋刪除、寫 <code>linked_list_remove_first</code>、寫 <code>count_leaves</code>（遞迴）、成本表、證明 Big-O、選結構並說理由。期末把這些換成 heap、hash、graph 版本。</p>
+</div>
+</div>
+</div></section>
+
+<section id="code"><div class="w">
+<h2>紙上要寫得出來的 code</h2>
+<p><label><input type="checkbox" id="cov" style="width:auto;min-height:0"> 遮住程式（自己先在紙上寫，再點開對答案）</label></p>
+<div class="two" id="codes">
+<div>
+<h3>Heap</h3>
+<pre>def bubble_up(a, i):
+    while i &gt; 0:                     # root 沒有 parent
+        parent = (i - 1) // 2
+        if a[parent] &lt;= a[i]:
+            return
+        a[i], a[parent] = a[parent], a[i]
+        i = parent
+
+def bubble_down(a, i):
+    n = len(a)
+    while True:
+        left, right = 2 * i + 1, 2 * i + 2
+        smallest = i
+        if left &lt; n and a[left] &lt; a[smallest]:     # &lt; n，不是 &lt; n - 1
+            smallest = left
+        if right &lt; n and a[right] &lt; a[smallest]:
+            smallest = right
+        if smallest == i:
+            return
+        a[i], a[smallest] = a[smallest], a[i]
+        i = smallest
+
+def heap_insert(a, x):
+    a.append(x)
+    bubble_up(a, len(a) - 1)
+
+def heap_remove_min(a):
+    if not a:
+        raise IndexError('remove from an empty heap')
+    smallest = a[0]
+    last = a.pop()                   # 先縮短
+    if a:                            # 只有一個元素時不放回
+        a[0] = last
+        bubble_down(a, 0)
+    return smallest
+
+def build_heap(a):
+    for i in range(len(a) // 2 - 1, -1, -1):
+        bubble_down(a, i)</pre>
+<h3>Hash table（chaining，課堂的 dict 風格）</h3>
+<pre>def create_ht(m=5):
+    return {'buckets': [[] for _ in range(m)], 'size': 0}
+
+def ht_put(ht, key, value):
+    b = ht['buckets'][hash(key) % len(ht['buckets'])]
+    for pair in b:
+        if pair[0] == key:
+            pair[1] = value          # 已經有：取代
+            return
+    b.append([key, value])
+    ht['size'] += 1
+    if ht['size'] / len(ht['buckets']) &gt; 1:   # load factor
+        ht_resize(ht)
+
+def ht_get(ht, key):
+    b = ht['buckets'][hash(key) % len(ht['buckets'])]
+    for k, v in b:
+        if k == key:
+            return v
+    raise KeyError(key)
+
+def ht_resize(ht):
+    new = [[] for _ in range(2 * len(ht['buckets']))]
+    for b in ht['buckets']:
+        for k, v in b:
+            new[hash(k) % len(new)].append([k, v])   # 用新的 m 重算
+    ht['buckets'] = new</pre>
+</div>
+<div>
+<h3>Graph</h3>
+<pre>def add_edge(graph, src, dest, weight=1, directed=False):
+    graph.setdefault(src, {})
+    graph.setdefault(dest, {})
+    graph[src][dest] = weight
+    if not directed:
+        graph[dest][src] = weight
+
+def has_edge(graph, src, dest):
+    return src in graph and dest in graph[src]    # O(1) 平均
+
+from collections import deque
+def bfs(graph, start):
+    hops = {start: 0}
+    parent = {start: None}
+    queue = deque([start])
+    while queue:
+        u = queue.popleft()
+        for v in sorted(graph[u]):
+            if v not in hops:        # enqueue 時就標記
+                hops[v] = hops[u] + 1
+                parent[v] = u
+                queue.append(v)
+    return hops, parent
+
+def path_to(parent, target):
+    path = []
+    while target is not None:
+        path.append(target)
+        target = parent[target]
+    return path[::-1]
+
+def dfs(graph, u, visited=None, order=None):
+    if visited is None:
+        visited, order = set(), []
+    visited.add(u)
+    order.append(u)
+    for v in sorted(graph[u]):
+        if v not in visited:
+            dfs(graph, v, visited, order)
+    return order
+
+def count_components(graph):
+    seen, count = set(), 0
+    for v in graph:
+        if v not in seen:
+            count += 1
+            seen.update(dfs(graph, v))
+    return count
+
+import heapq
+def dijkstra(graph, start):
+    dist = {start: 0}
+    parent = {start: None}
+    done = set()
+    heap = [(0, start)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if u in done:                # 舊的、比較長的 entry
+            continue
+        done.add(u)
+        for v, w in graph[u].items():
+            new = d + w
+            if v not in dist or new &lt; dist[v]:
+                dist[v] = new
+                parent[v] = u
+                heapq.heappush(heap, (new, v))
+    return dist, parent</pre>
+</div>
+</div>
+</div></section>
+
+<section id="quiz"><div class="w">
+<h2>模擬題：先在紙上做，再看答案</h2>
+<p>前 15 題是老師 cheat sheet 的原題（標 CS），其他是從課堂例子和作業改的。按「會／不會」會記在這個瀏覽器裡。</p>
+<div class="ctl"><span class="score" id="qs"></span><button id="qreset">清除紀錄</button><button id="qwrong">只看不會的</button></div>
+<div class="chips" id="qchips"></div>
+<div id="qlist"></div>
+</div></section>
+
+<footer><div class="w">
+<p>來源：Canvas「EE 590a Final exam review cheat sheet.pdf」（12/7）、Review_scribbles.pdf（12/7 板書）、midterm_fall2026_solutions.pdf、Class 11 講義、<code>dsa/lectures/2026-11-04 … 2026-12-02/notes.md</code>、A6 README 與 ANALYSIS.md。時間戳是 Panopto 錄影的位置。12/7 複習課逐字稿尚未整合。</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=a=>'['+a.join(', ')+']';
+
+/* ---------- heap tracer ---------- */
+const HP=[
+ {a:[2,4,3,8,5,6],op:'ins',x:1},
+ {a:[1,4,2,8,5,6,3],op:'rem'},
+ {a:[9,7,5,3,1,8],op:'bld'},
+ {a:[9,4,7,1,8,2,6,3,5],op:'bld'},
+ {a:[],op:'seq',xs:[5,3,8,1]},
+ {a:[3,6,5,9,8],op:'ins',x:4},
+ {a:[3,6,5,9,8],op:'rem'}];
+function bup(a,i,S){
+  while(i>0){const p=(i-1)>>1;
+    if(a[p]<=a[i]){S.push({a:[...a],h:[i,p],m:`${a[i]}（index ${i}）≥ parent ${a[p]}（index ${p}）：停。`});return}
+    [a[i],a[p]]=[a[p],a[i]];S.push({a:[...a],h:[p,i],m:`${a[p]} < parent ${a[i]}：交換 index ${i} 和 ${p} → ${L(a)}`});i=p}
+  S.push({a:[...a],h:[0],m:`到 root 了：停。`})}
+function bdown(a,i,S){
+  const n=a.length;
+  while(true){const l=2*i+1,r=2*i+2;let s=i;
+    if(l<n&&a[l]<a[s])s=l;
+    if(r<n&&a[r]<a[s])s=r;
+    if(s===i){S.push({a:[...a],h:[i],m:l>=n?`index ${i}（${a[i]}）沒有 child：停。`:`index ${i}（${a[i]}）的 children ${r<n?a[l]+'、'+a[r]:a[l]} 都不比它小：停。`});return}
+    const kids=r<n?`children ${a[l]}、${a[r]}，較小的是 ${a[s]}`:`只有 left child ${a[l]}`;
+    [a[i],a[s]]=[a[s],a[i]];S.push({a:[...a],h:[i,s],m:`${kids}：交換 index ${i} 和 ${s} → ${L(a)}`});i=s}}
+function hIns(a,x,S){a.push(x);S.push({a:[...a],h:[a.length-1],m:`insert ${x}：append 到 index ${a.length-1} → ${L(a)}`});bup(a,a.length-1,S)}
+function hRem(a,S){
+  if(!a.length){S.push({a:[],h:[],m:'heap 是空的：raise IndexError。'});return}
+  const top=a[0],last=a.pop();
+  S.push({a:[...a],h:[],m:`remove min：存下 root ${top}；pop() 拿出最後一個 ${last}，list 先縮短。`});
+  if(a.length){a[0]=last;S.push({a:[...a],h:[0],m:`把 ${last} 放到 root → ${L(a)}，開始 bubble down。`});bdown(a,0,S)}
+  S.push({a:[...a],h:[],m:`回傳 ${top}。heap 變成 ${L(a)}。`})}
+function hBld(a,S){
+  const st=(a.length>>1)-1;
+  S.push({a:[...a],h:[],m:`build heap：n = ${a.length}，leaf 跳過，從 n // 2 − 1 = ${st} 倒著到 0。`});
+  for(let i=st;i>=0;i--){S.push({a:[...a],h:[i],m:`從 index ${i}（${a[i]}）bubble down。`});bdown(a,i,S)}
+  S.push({a:[...a],h:[],m:`完成：${L(a)}`})}
+let hs={a:[2,4,3,8,5,6],S:[],k:0};
+function hRun(fn){const a=[...hs.a],S=[{a:[...a],h:[],m:`開始：${L(a)}`}];fn(a,S);hs={a,S,k:0};hShow()}
+function hDraw(st){
+  const s=$('hsvg'),W=s.clientWidth,H=s.clientHeight,a=st.a,n=a.length;
+  if(!W)return;
+  const lv=Math.max(1,Math.floor(Math.log2(Math.max(n,1)))+1),dy=(H-50)/Math.max(lv-1,1);
+  const pos=i=>{const d=Math.floor(Math.log2(i+1)),k=i-(2**d-1);return[(k+.5)*W/2**d,26+d*(lv>1?dy:0)]};
+  let e='',c='';
+  for(let i=1;i<n;i++){const[x,y]=pos(i),[px,py]=pos((i-1)>>1);e+=`<line x1="${px}" y1="${py}" x2="${x}" y2="${y}" stroke="var(--rule)" stroke-width="2"/>`}
+  for(let i=0;i<n;i++){const[x,y]=pos(i),h=st.h.includes(i);
+    c+=`<circle cx="${x}" cy="${y}" r="19" fill="${h?'var(--or)':'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)" style="stroke:none">${a[i]}</text><text x="${x+22}" y="${y-14}" font-size="11" fill="var(--mut)">${i}</text>`}
+  s.innerHTML=n?e+c:`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mut)">空的 heap</text>`}
+function hShow(){
+  const st=hs.S[hs.k];hDraw(st);
+  $('hcells').innerHTML=st.a.map((v,i)=>`<div class="cell${st.h.includes(i)?' h':''}">${v}<small>${i}</small></div>`).join('')||'<span class="small">[ ]</span>';
+  $('hmsg').textContent=st.m;$('hpos').textContent=`第 ${hs.k+1} / ${hs.S.length} 步`;
+  $('hlog').innerHTML=hs.S.slice(0,hs.k+1).map((t,i)=>`<div class="${i===hs.k?'cur':''}">${i}. ${esc(t.m)}</div>`).join('');
+  $('hlog').scrollTop=1e6}
+const hRO=new ResizeObserver(()=>hs.S.length&&hDraw(hs.S[hs.k]));hRO.observe($('hfig'));
+function hLoad(i){const p=HP[i];hs.a=[...p.a];$('harr').value=p.a.join(', ');
+  if(p.op==='ins'){$('hx').value=p.x;hRun((a,S)=>hIns(a,p.x,S))}
+  else if(p.op==='rem')hRun(hRem);
+  else if(p.op==='bld')hRun(hBld);
+  else hRun((a,S)=>p.xs.forEach(x=>hIns(a,x,S)))}
+const parseL=v=>v.split(/[\s,]+/).filter(Boolean).map(Number).filter(Number.isFinite);
+$('hload').onclick=()=>hLoad(+$('hpre').value);
+$('hset').onclick=()=>{hs.a=parseL($('harr').value);hRun(()=>{})};
+$('hins').onclick=()=>{const x=Number($('hx').value);if(Number.isFinite(x))hRun((a,S)=>hIns(a,x,S))};
+$('hrem').onclick=()=>hRun(hRem);
+$('hbld').onclick=()=>hRun(hBld);
+$('hnext').onclick=()=>{if(hs.k<hs.S.length-1){hs.k++;hShow()}};
+$('hprev').onclick=()=>{if(hs.k>0){hs.k--;hShow()}};
+$('hall').onclick=()=>{hs.k=hs.S.length-1;hShow()};
+
+/* ---------- hash tracer ---------- */
+const XP=[{mode:'chain',m:5,k:[12,7,20,3,17,25]},{mode:'probe',m:7,k:[10,3,17,24,5]},{mode:'probe',m:9,k:[42,12,5,33,7,2,86,10]},{mode:'chain',m:7,k:[42,6,15,12,84,3]},{mode:'chain',m:5,k:[42,84,23,11,6,14,26,68]},{mode:'probe',m:10,k:[6,12,26]}];
+const DEL='DEL';
+let xs={mode:'chain',m:5,t:[],n:0,path:[],hit:-1};
+function xNew(mode,m){xs={mode,m,t:mode==='chain'?Array.from({length:m},()=>[]):Array(m).fill(null),n:0,path:[],hit:-1}}
+function xPut(k,quiet){
+  const h=((k%xs.m)+xs.m)%xs.m;
+  if(xs.mode==='chain'){const b=xs.t[h];xs.path=[h];
+    if(b.includes(k)){xs.hit=h;return `${k} % ${xs.m} = ${h}：bucket ${h} 已經有 ${k}，取代 value，數量不變。`}
+    b.push(k);xs.n++;xs.hit=h;return `${k} % ${xs.m} = ${h}：接在 bucket ${h} 後面${b.length>1?'（collision）':''}。`}
+  let tomb=-1;xs.path=[];
+  for(let i=0;i<xs.m;i++){const j=(h+i)%xs.m;xs.path.push(j);const v=xs.t[j];
+    if(v===k){xs.hit=j;return `${k} 已經在 slot ${j}。`}
+    if(v===DEL){if(tomb<0)tomb=j;continue}
+    if(v===null){const at=tomb>=0?tomb:j;xs.t[at]=k;xs.n++;xs.hit=at;
+      return `${k} % ${xs.m} = ${h}，試 ${xs.path.join(' → ')}，放在 slot ${at}${tomb>=0?'（重用 tombstone，先確認後面沒有這個 key）':''}。`}}
+  if(tomb>=0){xs.t[tomb]=k;xs.n++;xs.hit=tomb;return `繞了一圈沒有空格，重用 tombstone slot ${tomb}。`}
+  xs.hit=-1;return `表滿了（α = 1），放不進去：要 resize。`}
+function xFind(k){
+  const h=((k%xs.m)+xs.m)%xs.m;
+  if(xs.mode==='chain'){const b=xs.t[h];xs.path=[h];const i=b.indexOf(k);xs.hit=i>=0?h:-1;
+    return i>=0?`${k} % ${xs.m} = ${h}，在 bucket ${h} 的第 ${i+1} 個找到（比了 ${i+1} 次）。`:`${k} % ${xs.m} = ${h}，bucket ${h} 掃完 ${b.length} 個都不是：不存在。`}
+  xs.path=[];
+  for(let i=0;i<xs.m;i++){const j=(h+i)%xs.m;xs.path.push(j);const v=xs.t[j];
+    if(v===k){xs.hit=j;return `${k} % ${xs.m} = ${h}，試 ${xs.path.join(' → ')}：在 slot ${j} 找到，${xs.path.length} 次 probe。`}
+    if(v===null){xs.hit=-1;return `${k} % ${xs.m} = ${h}，試 ${xs.path.join(' → ')}：slot ${j} 是空的，停，不存在（${xs.path.length} 次 probe）。`}}
+  xs.hit=-1;return `試了全部 ${xs.m} 格都沒有：不存在。`}
+function xDel(k){
+  const msg=xFind(k);
+  if(xs.hit<0)return msg+' 沒東西可刪。';
+  if(xs.mode==='chain'){const b=xs.t[xs.hit];b.splice(b.indexOf(k),1);xs.n--;return msg+` 從 list 移掉。`}
+  xs.t[xs.hit]=DEL;xs.n--;return msg+` 改成 tombstone（DEL），不清空，後面的 search 才不會提早停。`}
+function xResize(){
+  const old=xs.mode==='chain'?xs.t.flat():xs.t.filter(v=>v!==null&&v!==DEL);
+  const m=xs.m*2;xNew(xs.mode,m);const moves=old.map(k=>{xPut(k);return `${k}→${((k%m)+m)%m}`});xs.path=[];xs.hit=-1;
+  return `resize 到 m = ${m}，每個 key 用新的 m 重算：${moves.join('、')}。`}
+function xShow(msg){
+  const P=xs.path,last=P[P.length-1];
+  $('xcells').innerHTML=xs.t.map((v,i)=>{const pi=P.indexOf(i),cls=(i===xs.hit?' h':pi>=0?' p':'')+(pi>=0?' probe':'')+(v===DEL?' t':'');
+    const body=xs.mode==='chain'?(v.length?v.join(' → '):'·'):(v===null?'·':v===DEL?'DEL':v);
+    return `<div class="cell${cls}" style="${pi>=0?`animation-delay:${pi*.18}s`:''}">${body}<small>${i}</small></div>`}).join('');
+  if(msg!=null)$('xmsg').textContent=msg;
+  const a=xs.n/xs.m;$('xalpha').textContent=`n = ${xs.n}，m = ${xs.m}，load factor α = ${xs.n}/${xs.m} = ${a.toFixed(2)}`+(xs.mode==='probe'&&a>2/3?'　→ 超過 2/3，該 resize 了':xs.mode==='chain'&&a>1?'　→ 超過 1（cheat sheet 的門檻）':'')}
+function xLoad(i){const p=XP[i];xNew(p.mode,p.m);$('xmode').value=p.mode;$('xm').value=p.m;
+  const lines=p.k.map(k=>xPut(k));xs.path=[];xs.hit=-1;xShow('依序 put：'+lines.join(' '))}
+$('xload').onclick=()=>xLoad(+$('xpre').value);
+$('xnew').onclick=()=>{const m=Math.min(20,Math.max(1,parseInt($('xm').value)||5));xNew($('xmode').value,m);xShow('空表。')};
+const xk=()=>{const k=parseInt($('xk').value);return Number.isFinite(k)?k:null};
+$('xput').onclick=()=>{const k=xk();if(k!=null)xShow(xPut(k))};
+$('xget').onclick=()=>{const k=xk();if(k!=null)xShow(xFind(k))};
+$('xdel').onclick=()=>{const k=xk();if(k!=null)xShow(xDel(k))};
+$('xres').onclick=()=>xShow(xResize());
+
+/* ---------- graph tracer ---------- */
+const GP=[
+ {name:'cheat sheet Q12–13（無權重）',d:0,wt:0,st:'A',n:[['A',.08,.5],['B',.36,.15],['C',.36,.85],['D',.64,.15],['E',.64,.85],['F',.92,.5]],e:[['A','B'],['A','C'],['B','D'],['C','D'],['C','E'],['D','F'],['E','F']]},
+ {name:'cheat sheet Q14（Dijkstra）',d:0,wt:1,st:'A',alg:'dij',n:[['A',.08,.5],['B',.4,.12],['C',.4,.88],['D',.72,.35],['E',.93,.85]],e:[['A','B',4],['A','C',1],['B','C',2],['B','D',5],['C','D',8],['D','E',3],['C','E',10]]},
+ {name:'課堂練習 S…T（Dijkstra）',d:0,wt:1,st:'S',alg:'dij',n:[['S',.07,.5],['A',.36,.12],['B',.36,.88],['C',.66,.5],['T',.93,.5]],e:[['S','A',1],['S','B',4],['A','B',2],['A','C',6],['B','C',3],['C','T',1],['B','T',7]]},
+ {name:'12/7 板書：有向圖 Dijkstra',d:1,wt:1,st:'A',alg:'dij',n:[['A',.08,.55],['C',.45,.12],['B',.45,.88],['D',.88,.45]],e:[['A','C',4],['A','B',2],['B','C',1],['C','D',2],['B','D',6]]},
+ {name:'西雅圖地圖（11/30、12/2）',d:0,wt:1,st:'Ballard',n:[['Ballard',.1,.14,'Ba'],['Fremont',.38,.2,'Fr'],['U District',.75,.1,'UD'],['Capitol Hill',.8,.48,'CH'],['Downtown',.45,.5,'DT'],['SoDo',.52,.88,'SD'],['West Seattle',.12,.82,'WS']],e:[['Ballard','Downtown',25],['Ballard','Fremont',8],['Capitol Hill','Downtown',9],['Capitol Hill','U District',12],['Downtown','Fremont',15],['Downtown','SoDo',6],['Downtown','West Seattle',20],['Fremont','U District',10],['SoDo','West Seattle',12]]},
+ {name:'負權重（Dijkstra 會錯）',d:1,wt:1,st:'S',alg:'dij',n:[['S',.08,.5],['A',.48,.12],['B',.48,.88],['C',.9,.12]],e:[['S','A',2],['S','B',5],['B','A',-4],['A','C',1]]},
+ {name:'兩個 component（DFS）',d:0,wt:0,st:'A',alg:'dfs',n:[['A',.1,.25],['B',.35,.12],['C',.3,.6],['D',.65,.3],['E',.9,.2],['F',.8,.75],['G',.55,.85]],e:[['A','B'],['A','C'],['B','C'],['D','E'],['F','G']]}];
+let G=null,gs={S:[],k:0};
+function adj(g){const A={};g.n.forEach(v=>A[v[0]]={});g.e.forEach(([u,v,w])=>{A[u][v]=w??1;if(!g.d)A[v][u]=w??1});return A}
+const srt=o=>Object.keys(o).sort();
+function gBFS(g,s){const A=adj(g),hops={[s]:0},par={[s]:null},q=[s],S=[],done=[];
+  S.push({cur:null,fr:[...q],done:[],val:{...hops},par:{...par},m:`起點 ${s}：放進 queue 和 visited，hops 0。`});
+  while(q.length){const u=q.shift();done.push(u);const add=[],skip=[];
+    for(const v of srt(A[u])){if(!(v in hops)){hops[v]=hops[u]+1;par[v]=u;q.push(v);add.push(v)}else skip.push(v)}
+    S.push({cur:u,fr:[...q],done:[...done],val:{...hops},par:{...par},m:`取出 ${u}。`+(add.length?`新發現 ${add.join(', ')}（hops ${hops[u]+1}，parent ${u}），放到 queue 尾巴。`:'沒有新鄰居。')+(skip.length?` 已看過：${skip.join(', ')}。`:'')+` queue = [${q.join(', ')}]`})}
+  S.push({cur:null,fr:[],done:[...done],val:{...hops},par:{...par},m:`queue 空了。visit 順序 ${done.join(', ')}。`});return{S,vl:'hops',fl:'queue'}}
+function gDFS(g,s){const A=adj(g),vis=new Set(),ord=[],par={},S=[],cs=[];
+  const go=(u,p)=>{vis.add(u);ord.push(u);par[u]=p;cs.push(u);
+    S.push({cur:u,fr:[...cs],done:[...ord],val:Object.fromEntries(ord.map((v,i)=>[v,i+1])),par:{...par},m:`visit ${u}${p?`（從 ${p} 來）`:''}。call stack = [${cs.join(', ')}]`});
+    for(const v of srt(A[u]))if(!vis.has(v))go(v,u);
+    cs.pop();S.push({cur:cs[cs.length-1]??null,fr:[...cs],done:[...ord],val:Object.fromEntries(ord.map((v,i)=>[v,i+1])),par:{...par},m:`${u} 的鄰居都看過了，return${cs.length?`，回到 ${cs[cs.length-1]}`:''}。`})};
+  go(s,null);
+  const rest=g.n.map(v=>v[0]).filter(v=>!vis.has(v));
+  S.push({cur:null,fr:[],done:[...ord],val:Object.fromEntries(ord.map((v,i)=>[v,i+1])),par:{...par},m:`DFS 結束，順序 ${ord.join(', ')}。`+(rest.length?` 沒走到：${rest.join(', ')} → 不是 connected，要從它們再開一次 DFS 才能數完 component。`:' 全部走到：connected。')});
+  return{S,vl:'順序',fl:'call stack'}}
+function gDij(g,s){const A=adj(g),dist={[s]:0},par={[s]:null},done=[],H=[[0,s]],S=[],rows=[];
+  const row=f=>({f,d:Object.fromEntries(g.n.map(v=>[v[0],dist[v[0]]]))});
+  const hs=()=>[...H].sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1));
+  rows.push(row('start'));
+  S.push({cur:null,fr:hs(),done:[],val:{...dist},par:{...par},rows:[...rows],m:`dist[${s}] = 0，其他 ∞。heap = [(0, ${s})]`});
+  while(H.length){H.sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1));const[d,u]=H.shift();
+    if(done.includes(u)){S.push({cur:u,fr:hs(),done:[...done],val:{...dist},par:{...par},rows:[...rows],m:`pop (${d}, ${u})：${u} 已經完成，這是舊的較長 entry，跳過。`});continue}
+    done.push(u);const up=[],no=[];
+    for(const v of srt(A[u])){const w=A[u][v],nw=d+w;
+      if(!(v in dist)||nw<dist[v]){const was=v in dist?dist[v]:'∞';dist[v]=nw;par[v]=u;H.push([nw,v]);up.push(`${v} ${was}→${nw}`)}
+      else no.push(`${v}（${d}+${w}=${nw} 不比 ${dist[v]} 小）`)}
+    rows.push(row(`${u} (${d})`));
+    S.push({cur:u,fr:hs(),done:[...done],val:{...dist},par:{...par},rows:[...rows],m:`pop (${d}, ${u})：完成 ${u}，dist ${d} 定案。`+(up.length?` relax：${up.join('、')}。`:'')+(no.length?` 不更新：${no.join('、')}。`:'')})}
+  S.push({cur:null,fr:[],done:[...done],val:{...dist},par:{...par},rows:[...rows],m:`heap 空了。最短距離：${g.n.map(v=>`${v[0]} ${dist[v[0]]??'∞'}`).join('、')}。`});
+  return{S,vl:'dist',fl:'heap (dist, vertex)'}}
+function gDraw(){
+  const s=$('gsvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!G)return;
+  const st=gs.S[gs.k],P={},pad=34;G.n.forEach(v=>P[v[0]]=[pad+v[1]*(W-2*pad),pad+v[2]*(H-2*pad)]);
+  const tree=new Set(Object.entries(st.par).filter(([,p])=>p).map(([v,p])=>p+'|'+v));
+  let e='',lab='',c='';
+  for(const[u,v,w]of G.e){const[x1,y1]=P[u],[x2,y2]=P[v],dx=x2-x1,dy=y2-y1,L2=Math.hypot(dx,dy),r=20,ux=dx/L2,uy=dy/L2;
+    const on=tree.has(u+'|'+v)||(!G.d&&tree.has(v+'|'+u));
+    e+=`<line x1="${x1+ux*r}" y1="${y1+uy*r}" x2="${x2-ux*(r+(G.d?4:0))}" y2="${y2-uy*(r+(G.d?4:0))}" stroke="${on?'var(--or)':'var(--mut)'}" stroke-width="${on?4:1.6}" ${G.d?'marker-end="url(#ar)"':''}/>`;
+    if(G.wt){const mx=(x1+x2)/2-uy*11,my=(y1+y2)/2+ux*11;lab+=`<text x="${mx}" y="${my+4}" text-anchor="middle" font-size="13" fill="var(--ink)">${w}</text>`}}
+  const fr=new Set(st.fr.map(f=>Array.isArray(f)?f[1]:f));
+  for(const v of G.n){const[x,y]=P[v[0]],isC=st.cur===v[0],isD=st.done.includes(v[0]),isF=fr.has(v[0]);
+    const fill=isC?'var(--or)':isD?'var(--ink)':isF?'var(--skyt)':'var(--bg)',tc=isD&&!isC?'var(--bg)':'var(--ink)';
+    const val=st.val[v[0]];
+    c+=`<circle cx="${x}" cy="${y}" r="20" fill="${fill}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${tc}" style="stroke:none">${esc(v[3]||v[0])}</text>`;
+    if(val!==undefined)c+=`<text x="${x}" y="${y+(y>H/2?-27:37)}" text-anchor="middle" font-size="12" fill="var(--or)">${esc(val)}</text>`}
+  s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>`+e+lab+c}
+function gShow(){
+  const st=gs.S[gs.k];gDraw();
+  $('gfr').innerHTML=st.fr.length?st.fr.map(f=>`<div class="cell p">${esc(Array.isArray(f)?`(${f[0]}, ${f[1]})`:f)}</div>`).join(''):'<span class="small">空</span>';
+  const short=v=>{const n=G.n.find(x=>x[0]===v);return n&&n[3]?n[3]:v};
+  $('gtab').innerHTML=`<table><thead><tr><th>vertex</th><th class="n">${gs.vl}</th><th>parent</th></tr></thead><tbody>`+G.n.map(v=>`<tr><td>${esc(v[0])}</td><td class="n">${st.val[v[0]]??(gs.vl==='dist'?'∞':'')}</td><td>${st.par[v[0]]===undefined?'':st.par[v[0]]===null?'—':esc(short(st.par[v[0]]))}</td></tr>`).join('')+'</tbody></table>';
+  $('gmsg').textContent=st.m;$('gpos').textContent=`第 ${gs.k+1} / ${gs.S.length} 步`;
+  if(st.rows){const vs=G.n.map(v=>v[0]);
+    $('gdij').innerHTML=`<p style="margin:12px 0 4px"><b>考卷格式：一列完成一個點</b></p><table><thead><tr><th>step</th><th>finish</th>${vs.map(v=>`<th class="n">${esc(short(v))}</th>`).join('')}</tr></thead><tbody>`+st.rows.map((r,i)=>`<tr><td>${i?i:'start'}</td><td>${esc(r.f==='start'?'':r.f)}</td>${vs.map(v=>`<td class="n">${r.d[v]??'∞'}</td>`).join('')}</tr>`).join('')+'</tbody></table>'}
+  else $('gdij').innerHTML=''}
+function gRun(){const alg=$('galg').value,s=$('gst').value;
+  const r=alg==='bfs'?gBFS(G,s):alg==='dfs'?gDFS(G,s):gDij(G,s);gs={S:r.S,k:0,vl:r.vl};$('gfrl').textContent=r.fl;gShow()}
+function gPick(i){G=GP[i];$('gst').innerHTML=G.n.map(v=>`<option>${esc(v[0])}</option>`).join('');$('gst').value=G.st;if(G.alg)$('galg').value=G.alg;else $('galg').value='bfs';gRun()}
+$('gpre').innerHTML=GP.map((g,i)=>`<option value="${i}">${esc(g.name)}</option>`).join('');
+$('gpre').onchange=()=>gPick(+$('gpre').value);
+$('galg').onchange=gRun;$('gst').onchange=gRun;$('grun').onclick=gRun;
+$('gnext').onclick=()=>{if(gs.k<gs.S.length-1){gs.k++;gShow()}};
+$('gprev').onclick=()=>{if(gs.k>0){gs.k--;gShow()}};
+$('gall').onclick=()=>{gs.k=gs.S.length-1;gShow()};
+const gRO=new ResizeObserver(()=>gs.S.length&&gDraw());gRO.observe($('gfig'));
+
+/* ---------- cover code ---------- */
+$('cov').onchange=e=>{$('codes').classList.toggle('cover',e.target.checked);document.querySelectorAll('#codes pre').forEach(p=>p.classList.remove('show'))};
+document.querySelectorAll('#codes pre').forEach(p=>p.onclick=()=>p.classList.toggle('show'));
+
+/* ---------- quiz ---------- */
+const Q=[
+['Heap','CS','[2, 4, 3, 8, 5, 1] 是 min-heap 嗎？不是的話，哪一對 parent／child 違規？','不是。index 5 的 1，parent 在 (5 − 1) // 2 = 2，是 3，而 1 &lt; 3。'],
+['Heap','CS','把 1 insert 到 heap [2, 4, 3, 8, 5, 6]，寫出每次 swap 後的 list。','append：[2, 4, 3, 8, 5, 6, 1]。跟 parent 3 換：[2, 4, 1, 8, 5, 6, 3]。跟 parent 2 換：[1, 4, 2, 8, 5, 6, 3]。到 root，停。'],
+['Heap','CS','從 [1, 4, 2, 8, 5, 6, 3] remove min。回傳什麼？之後的 heap？','回傳 1。最後一個 3 移到 root：[3, 4, 2, 8, 5, 6]。較小的 child 是 2，換：[2, 4, 3, 8, 5, 6]。3 現在唯一的 child 是 6，比較大，停。'],
+['Heap','CS','從 [9, 7, 5, 3, 1, 8] bottom-up build heap。從哪個 index 開始？每次 bubble down 後的 list？','從 n // 2 − 1 = 2 開始。index 2（5）：child 8 比較大，不變。index 1（7）：較小 child 是 1，換：[9, 1, 5, 3, 7, 8]。index 0（9）：跟 1 換，再跟 3 換：[1, 9, 5, 3, 7, 8] → [1, 3, 5, 9, 7, 8]。'],
+['Heap','CS','用大小 3 的 min-heap 找 4, 9, 2, 7, 5, 8, 1 的前 3 大，寫每個值之後的 heap。','[4]、[4, 9]、[2, 9, 4]；7 打敗 2：[4, 9, 7]；5 打敗 4：[5, 9, 7]；8 打敗 5：[7, 9, 8]；1 打不過 7：不變。前 3 大是 7, 8, 9。'],
+['A6 PQ','CS','A6 的 PQ 有 position dict。change_priority 有它和沒它各是多少？為什麼？','有：O(log n)。dict O(1) 找到 index，bubble up／down O(log n)。沒有：O(n)，要掃整個 heap list 找 item。'],
+['Hash','CS','chaining，5 個 bucket，slot = key % 5。insert 12, 7, 20, 3, 17, 25。畫出 buckets，算 load factor。','bucket 0：20, 25。bucket 2：12, 7, 17。bucket 3：3。bucket 1、4 空。α = 6/5 = 1.2。'],
+['Hash','CS','把上一題 resize 成 10 個 bucket。每個 key 去哪？最長的 chain？','key % 10：20 → 0、12 → 2、3 → 3、25 → 5、7 → 7、17 → 7。最長 chain 2（bucket 7）。α = 0.6。'],
+['Hash','CS','linear probing，7 slots，h(k) = k % 7。insert 10, 3, 17, 24, 5，然後 search 31。各試了哪些 slot？','10：slot 3。3：試 3，放 4。17：試 3、4，放 5。24：試 3、4、5，放 6。5：試 5、6，繞回 0 放下。表：[5, –, –, 10, 3, 17, 24]。search 31（31 % 7 = 3）：試 3、4、5、6、0、1，slot 1 空：不存在，6 次 probe。'],
+['Hash','CS','上一題的表，delete 3 時把 slot 4 清空。search 24 會怎樣？tombstone 怎麼修？','search 24 從 slot 3（10）開始，slot 4 空就停，回報「不存在」，但 24 在 slot 6。tombstone 表示「這裡有過東西，繼續找」，search 會繼續到 5、6 找到 24。'],
+['Hash','CS','為什麼 list 不能當 dict key，tuple 可以？','key 的 slot 來自它的 hash。list 放進去之後還能改，hash 會變，table 會去錯的 slot 找。Python 直接拒絕（TypeError: unhashable type）。tuple 不能改。'],
+['Graph','CS','undirected：A–B, A–C, B–D, C–D, C–E, D–F, E–F。寫 adjacency list，從 A 做 BFS，寫每步的 queue，以及每個點的 hops 和 parent。','A: B, C。B: A, D。C: A, D, E。D: B, C, F。E: C, F。F: D, E。<br>取 A，queue [B, C]。取 B，[C, D]。取 C，[D, E]。取 D，[E, F]。取 E，[F]。取 F，空。順序 A, B, C, D, E, F。<br>hops：A 0；B、C 1；D、E 2；F 3。parent：B、C ← A；D ← B；E ← C；F ← D。到 F 的路：A, B, D, F。'],
+['Graph','CS','同一張圖從 A 做 DFS。為什麼 D 比 C 先？','A, B, D, C, E, F。DFS 從 A 先走 B，繼續往深處 B → D，才退回來。C 是從 D 走到的，不是從 A。'],
+['Graph','CS','從 A 跑 Dijkstra：A–B 4, A–C 1, B–C 2, B–D 5, C–D 8, D–E 3, C–E 10。一列完成一個點，給 A 到 D 的最短路。','start：A 0，其他 ∞。<br>1 完成 A(0)：B 4、C 1。<br>2 完成 C(1)：B 3、D 9、E 11。<br>3 完成 B(3)：D 8。<br>4 完成 D(8)：E 經 D 也是 11，不比 11 小，不變。<br>5 完成 E(11)。<br>到 D：A, C, B, D，總共 8。（用 graph tracer 選「cheat sheet Q14」對照）'],
+['Graph','CS','用哪種 search？(a) 兩城市之間最少轉機 (b) 最便宜票價 (c) 網路上每台電腦是不是都能連到彼此。','(a) BFS：edge 最少。(b) Dijkstra：權重最小，票價不會是負的。(c) 從任一台做 BFS／DFS，看是否走遍所有點（或數 component 是不是 1）。'],
+['Heap','課堂','Class 11 CYK：哪些是 min-heap？[1, 3, 2, 6, 4, 5]、[1, 4, 2, 3, 5]、[10, 20, 15, 30, 25, 12]','只有第一個是。[1, 4, 2, 3, 5]：index 1 的 4，child index 3 是 3 &lt; 4。[10, 20, 15, 30, 25, 12]：index 2 的 15，child index 5 是 12 &lt; 15。'],
+['Heap','課堂','12 個元素的 heap：index 9 的 parent？index 4 的 children？哪些 index 是 leaf？','parent (9 − 1) // 2 = 4。children 9、10。leaf 是 index 6 到 11（n // 2 = 6 開始）；build heap 從 index 5 開始。'],
+['Heap','課堂','11/16：build [9, 4, 7, 1, 8, 2, 6, 3, 5]，共幾次 swap？結果？','從 index 3 倒回 0。index 3（1）不用換；index 2（7）跟 2 換；index 1（4）跟 1、再跟 3 換；index 0（9）跟 1、3、4 各換一次。共 0 + 1 + 2 + 3 = 6 次，結果 [1, 3, 2, 4, 8, 7, 6, 9, 5]。'],
+['Heap','課堂','為什麼 build heap 要從尾巴往回做 bubble down？從 index 0 往後做 bubble down 為什麼不行？','從尾巴往回做時，每次 bubble down 下面的兩棵子樹都已經是 heap，往下沉就會到對的位置。從頭往後做，root 往下沉之後，下面還沒整理的部分還會變，已經走過的位置沒機會再修（老師說「樹在你腳下移動」）。'],
+['Heap','找 bug','bubble_down 寫成 <code>if left &lt; len(a) - 1 …</code>、<code>if right &lt; len(a) - 1 …</code>。哪個情況會錯？舉例。','最後一個 index 永遠不會被當成 child 比較。例：heap 剩 [6, 8, 7, 9]，remove min 後 9 到 root：[9, 8, 7]。n = 3，right = 2 不 &lt; 2，所以沒比到 7，9 跟 8 換成 [8, 9, 7]，不是 heap（7 &lt; 8）。11/18 heapsort 排錯就是這個。'],
+['Heap','找 bug','<code>def heap_remove_min(a): top = a[0]; a[0] = a.pop(); bubble_down(a, 0); return top</code>。哪裡會壞？','heap 只有一個元素時：<code>a.pop()</code> 後 list 空了，<code>a[0] = …</code> 丟 IndexError。修法：先 <code>last = a.pop()</code>，<code>if a:</code> 才放回 root 並 bubble down。空 heap 時 <code>a[0]</code> 也會錯，要先檢查。'],
+['Heap','課堂','heapq：push (2, "flu")、(1, "heart attack")、(3, "sprained ankle")、(2, "broken arm")，pop 的順序？如果 item 是 dict 會怎樣？','heart attack、broken arm、flu、sprained ankle。priority 2 平手時比第二項，"broken arm" &lt; "flu"。item 是 dict 時平手會比 dict，TypeError；用 (priority, counter, item)。'],
+['Heap','課堂','heapsort 的成本？stable 嗎？','build O(n) + n 次 remove-min 各 O(log n) = O(n log n)，任何輸入都是。不是 stable：相同值出來的順序可能跟進去時不同。'],
+['A6 PQ','A6','空的 PQ 依序 insert a 5、b 3、c 8、d 1。寫 heap（[priority, order, item]）和 position。然後 change_priority(a, 0)，再寫一次。','order：a 0、b 1、c 2、d 3。<br>insert 後：heap = [[1,3,d], [3,1,b], [8,2,c], [5,0,a]]，position = {d: 0, b: 1, c: 2, a: 3}。（b 跟 a 換；d 在 index 3 先跟 a、再跟 b 換）<br>change_priority(a, 0)：a 在 index 3 → [0,0,a]，跟 parent b(3) 換，再跟 d(1) 換。heap = [[0,0,a], [1,3,d], [8,2,c], [3,1,b]]，position = {a: 0, d: 1, c: 2, b: 3}。'],
+['A6 PQ','A6','remove 中間的某個 item 時，為什麼換進來的 entry 可能要往「上」走？舉例。','換進來的是最後一個 entry，它來自別的子樹，可能比新位置的 parent 還小。例：heap [1, 10, 2, 11, 12, 3]，remove 11（index 3）：跟最後的 3 換、pop，3 到 index 3，parent 是 10，3 &lt; 10，要往上。'],
+['Hash','課堂','11/23：linear probing，9 slots，h(x) = x % 9。insert 42, 12, 5, 33, 7, 2, 86, 10。畫表，α？search 86 幾次 probe？','42 → 6、12 → 3、5 → 5、33 → 6 撞 → 7、7 → 7 撞 → 8、2 → 2、86 → 5, 6, 7, 8 都滿，繞回 0、10 → 1。表 [86, 10, 2, 12, –, 5, 42, 33, 7]，α = 8/9。search 86：5, 6, 7, 8, 0，5 次。'],
+['Hash','課堂','11/23：chaining 5 個 bucket，放 42, 84, 23, 11, 6, 14, 26, 68 後 α = 8/5 = 1.6，resize 成 10。新的 bucket？α？','11 → 1、6 → 6、26 → 6、42 → 2、23 → 3、68 → 8、84 → 4、14 → 4。α = 0.8。10 是 5 的倍數，所以分布改善有限（課堂觀察）。'],
+['Hash','複習板書','10 slots linear probing：put(6)、put(12)、put(26)，然後 get(26)。各在哪？get 試哪些 slot？','6 → slot 6、12 → slot 2、26 % 10 = 6 撞到 → slot 7。get(26)：試 6（是 6，不是）→ 7 找到。'],
+['Hash','課堂','下列 hash function 各違反哪個條件？h(x) = 1、h(x) = random()、h(x) = 下一個空格、h(x) = len(x)','h(x)=1：deterministic、fast，但分布最差，全部同一格。random：不 deterministic。下一個空格：同一個 key 兩次會到不同地方，不 deterministic。len(x)：deterministic、夠快，分布看輸入（很多同長度字串就擠在一起）。'],
+['Hash','課堂','hash table 的 get 什麼時候會變 O(n)？怎麼避免？','所有 key 擠進同一個 bucket（例如 h(x) = x、m = 7，key 全是 7 的倍數）：chain 長度 n，或 probing 走過一整串 cluster。靠好的 hash function 分散，加上 α 太高就 resize。'],
+['Graph','老師點名','graph = {"Ballard": {"Fremont": 1, "Downtown": 1}, …}。<code>graph["Ballard"]["Fremont"]</code> 回傳什麼？<code>graph["Ballard"]["U District"]</code> 呢？怎麼寫 has_edge，成本？','1，是 weight（預設 1），不是 True。第二個丟 KeyError：Ballard 的內層 dict 沒有 "U District" 這個 key。has_edge：<code>return src in graph and dest in graph[src]</code>，兩次 dict 查詢，O(1) 平均，因為 dict 是 hash table。'],
+['Graph','課堂','西雅圖地圖 V = 7、E = 9。degree 總和？Downtown 的 degree？用 matrix 和 list 存各要多少空間？','degree 總和 2E = 18。Downtown 5（Ballard、Capitol Hill、Fremont、SoDo、West Seattle）。matrix 7 × 7 = 49 格（O(V²)）；list 約 V + 2E = 7 + 18（O(V + E)）。'],
+['Graph','課堂','西雅圖地圖從 Ballard 做 BFS（字母序）。visit 順序和 hops？U District 也是 2 hops，為什麼最後才 visit？','Ballard, Downtown, Fremont, Capitol Hill, SoDo, West Seattle, U District。hops：Ballard 0；Downtown、Fremont 1；其他 2。U District 是從 Fremont 發現的，Fremont 排在 Downtown 後面，所以它排在 Downtown 的鄰居後面。'],
+['Graph','課堂','西雅圖地圖從 Ballard 跑 Dijkstra（權重是分鐘）。到 West Seattle 最短多少？為什麼 BFS 的路不對？','依序完成 Ballard 0、Fremont 8、U District 18、Downtown 23、SoDo 29、Capitol Hill 30、West Seattle 41。路：Ballard, Fremont, Downtown, SoDo, West Seattle = 8 + 15 + 6 + 12 = 41。BFS 給的是 edge 最少的 Ballard, Downtown, West Seattle = 25 + 20 = 45。'],
+['Graph','複習板書','有向圖 A→C 4、A→B 2、B→C 1、C→D 2、B→D 6，從 A 跑 Dijkstra。表格和 parent？','完成 A(0)：B 2、C 4。完成 B(2)：C 4→3（parent B）、D 6。完成 C(3)：D 6→5（parent C）。完成 D(5)。最終 A 0、B 2(A)、C 3(B)、D 5(C)。路 A, B, C, D。'],
+['Graph','課堂','有向圖裡，A 能走到 E，代表 E 能走到 A 嗎？要怎麼確定？','不一定，edge 是單向的。從 E 做 BFS／DFS，看 A 有沒有被 visit。（11/30 練習：從 E 出發走不到 A、B）'],
+['Graph','課堂','edges A–B, A–C, B–C, D–E, F–G，共 7 個點。有幾個 connected component？怎麼用程式數？','3 個：{A, B, C}、{D, E}、{F, G}。依序看每個點，還沒看過就 count += 1，從它做 DFS 把整個 component 標成看過。總成本 O(V + E)。'],
+['Graph','課堂','12/2 課堂 BFS 加 parent 後跑出無窮迴圈。原因？','同一個點被放進 queue 好幾次，每次都覆寫 parent，parent 鏈繞成 cycle，回推路徑時停不下來。修法：enqueue 前檢查，只在第一次發現時設 parent。'],
+['Graph','課堂','DFS 用 stack（list 的 append／pop）時，要怎麼推鄰居才會照字母序拜訪？','推 <code>sorted(neighbors, reverse=True)</code>：stack 後進先出，字母最小的最後推、最先拿出來。'],
+['Graph','概念','BFS、DFS、Dijkstra 的骨架一樣，各用什麼資料結構、各回答什麼、成本？','BFS：queue，edge 最少，O(V + E)。DFS：stack 或 recursion，走遍可達點、找 component／cycle，O(V + E)。Dijkstra：priority queue（heap），非負權重的最小總和，O((V + E) log V)。'],
+['Graph','概念','為什麼 Dijkstra 不能有負權重？用 S→A 2、S→B 5、B→A −4、A→C 1 說明。','點一被 pop 出來 dist 就定案，前提是之後不可能有更短的路。負 edge 打破這個前提：A(2)、C(3) 先完成，之後 S, B, A 只要 1，但 C 已定案在 3；真正 S, B, A, C = 2。'],
+['前半段','期中','1, 2, 3, 4, 5, 6, 7 依序插進普通 BST，高度？換成 AVL？','BST：一條線，高度 6，每個操作 O(n)。AVL：完美平衡，高度 2（4 在 root）。'],
+['前半段','期中','BST 插入 45, 20, 70, 10, 30, 60, 80, 25, 35, 65，再刪 20。哪個 case？誰取代？','20 有兩個 child：把 successor（右子樹最小）25 複製上來，再刪掉原本 25 的 leaf。preorder 變 45 25 10 30 35 70 60 65 80。'],
+['前半段','期中','從容量 1 的 array list append 9 個值。最後容量？總共幾次 move？為什麼 append 是 O(1) amortized？','容量 16，15 次 move（1 + 2 + 4 + 8 都是 grow 時的複製）。每次 append 平均不到 2 次 move。'],
+['前半段','概念','證明 4n² + 10n + 3 是 O(n²)。','c = 17、n₀ = 1：n ≥ 1 時 10n ≤ 10n²、3 ≤ 3n²，所以 f(n) ≤ 17n²。或 c = 5、n₀ = 11（n ≥ 11 時 10n + 3 ≤ n²）。'],
+['Code','寫程式','寫 bubble_down(a, i)（min-heap，heap 是 Python list）。','見「必背 code」。重點：smallest 從 i 開始；left、right 都要 &lt; n 才比較；跟較小的換；沒換就 return。'],
+['Code','寫程式','寫 bfs(graph, start)，回傳 hops 和 parent。graph 是 dict of dicts。','見「必背 code」。重點：deque、popleft；sorted 鄰居；v not in hops 才設 hops、parent、append。'],
+['Code','寫程式','寫 chaining hash table 的 ht_get(ht, key)，ht["buckets"] 是 list of lists of [key, value]。找不到 raise KeyError。','<code>b = ht["buckets"][hash(key) % len(ht["buckets"])]</code>，for k, v in b：k == key 就 return v；迴圈結束 raise KeyError(key)。'],
+['Code','寫程式','寫 path_to(parent, target)：沿 parent 回到起點，回傳從起點到 target 的 list。','path = []；while target is not None：append，target = parent[target]；return path[::-1]。']];
+const TOP=['全部',...new Set(Q.map(q=>q[0]))];
+let qf='全部',onlyBad=false,mark={};
+try{mark=JSON.parse(localStorage.getItem('dsa-final-quiz-v1')||'{}')}catch(e){mark={}}
+const save=()=>{try{localStorage.setItem('dsa-final-quiz-v1',JSON.stringify(mark))}catch(e){}};
+function qShow(){
+  $('qchips').innerHTML=TOP.map(t=>`<button class="${t===qf?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $('qlist').innerHTML=Q.map((q,i)=>[q,i]).filter(([q,i])=>(qf==='全部'||q[0]===qf)&&(!onlyBad||mark[i]==='bad')).map(([q,i])=>
+    `<div class="q ${mark[i]||''}" data-i="${i}"><h4><em>${i+1}. ${esc(q[0])} · ${esc(q[1])}</em>${q[2]}</h4><div class="qb"><button data-a="open">看答案</button><button data-a="good">會</button><button data-a="bad">不會</button></div><div class="a">${q[3]}</div></div>`).join('')||'<p class="small">沒有符合的題目。</p>';
+  const g=Object.values(mark).filter(v=>v==='good').length,b=Object.values(mark).filter(v=>v==='bad').length;
+  $('qs').textContent=`${Q.length} 題：會 ${g}、不會 ${b}、還沒做 ${Q.length-g-b}`;
+  $('qwrong').textContent=onlyBad?'顯示全部':'只看不會的'}
+$('qchips').onclick=e=>{const t=e.target.dataset.t;if(t){qf=t;qShow()}};
+$('qlist').onclick=e=>{const a=e.target.dataset.a,box=e.target.closest('.q');if(!a||!box)return;const i=box.dataset.i;
+  if(a==='open'){box.classList.toggle('open');return}
+  mark[i]=a;save();box.classList.remove('good','bad');box.classList.add(a)};
+$('qwrong').onclick=()=>{onlyBad=!onlyBad;qShow()};
+$('qreset').onclick=()=>{mark={};save();qShow()};
+
+hLoad(0);xLoad(0);gPick(0);qShow();
+}
+</script>
+</body>
+</html>
