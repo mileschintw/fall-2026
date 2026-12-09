@@ -5,7 +5,7 @@
 > 🆕 有新東西　✅ 正常　⏭ 跳過　⚠️ 部分來源失敗／需要重新登入　❌ 失敗
 
 ## 最新狀態
-- 晨報：12/8 二 07:08 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA 複習資料上線；Panopto 需重新登入） → [2026-12-08.md](2026-12-08.md)
+- 晨報：12/9 三 07:08 🆕 DSA 期末考今天 4:30 PM 實體；GPU L10 講義＋12/08 錄影；Panopto 補報 Review 錄影 → [2026-12-09.md](2026-12-09.md)
 - 週規劃：12/6 日 21:05 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在 → [2026-12-06-weekly.md](2026-12-06-weekly.md)
 - 截止提醒：12/8 二 18:09 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA Final 剩 22h 已推播） → —
 - 上課筆記：12/8 二 21:55 🆕 DSA 12/07 Class 17 期末複習筆記：PQ vs heap、Dijkstra 手算、hash collision、heapify → [notes.md](../dsa/lectures/2026-12-07/notes.md)
@@ -15,6 +15,8 @@
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/9 三 07:08 | 晨報 | 🆕 | DSA 期末考今天 4:30 PM 實體；GPU L10 講義＋12/08 錄影；Panopto 補報 Review 錄影 | [2026-12-09.md](2026-12-09.md) |
+| 12/9 三 07:08 | 晨報 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在 | [2026-12-09.md](2026-12-09.md) |
 | 12/8 二 21:55 | 上課筆記 | 🆕 | DSA 12/07 Class 17 期末複習筆記：PQ vs heap、Dijkstra 手算、hash collision、heapify | [notes.md](../dsa/lectures/2026-12-07/notes.md) |
 | 12/8 二 21:55 | 上課筆記 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA 12/07 筆記已寫） | [notes.md](../dsa/lectures/2026-12-07/notes.md) |
 | 12/8 二 18:09 | 截止提醒 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（DSA Final 剩 22h 已推播） | — |

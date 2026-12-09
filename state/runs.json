@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-09T07:08:23-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "DSA 期末考今天 4:30 PM 實體；GPU L10 講義＋12/08 錄影；Panopto 補報 Review 錄影",
+  "output": "digests/2026-12-09.md"
+ },
+ {
+  "at": "2026-12-09T07:08:23-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在",
+  "output": "digests/2026-12-09.md"
+ },
+ {
   "at": "2026-12-08T21:55:51-08:00",
   "task": "上課筆記",
   "status": "new",
