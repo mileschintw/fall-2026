@@ -5,9 +5,11 @@
 ## 目前位置
 - 下一步：期末衝刺（12/9 三 4:30 PM PST 實體）。學生自己用 [DSA Final Sprint](https://claude.ai/artifact/GHNxFtfqTVXNadKPFuyNQM)（`modules/final-sprint.html`）由上往下讀：考點清單 → Heap tracer → A6 PQ → Hash tracer → Graph tracer → 成本表 → 必背 code（勾「遮住程式」手寫）→ 模擬題 49 題（前 15 題是 cheat sheet 原題）。學生回來時先問模擬題做到第幾題、哪幾題按了「不會」，從那幾題的節開始講。
 - 12/7 複習課已整合（Panopto delivery 是 `eb7d8853-96bd-405d-bb5e-b51a002fe6d3`，晨報記的 `1186d202-…` 是 Canvas 的 id，Panopto 不認）。重點：linear probing 不考（[01:06:13]）、build heap 的級數推導不考（[01:40:12]）、Dijkstra 圖約 5–6 個點（[00:37:11]）、同一間教室 4:30、100 分換算成 120。老師在找去年期末考，Piazza／Canvas 出現就拿來做。
+- 練習檔：`learn/dsa/exercises/01-heap.py`、`02-hash.py`、`03-graph.py`、`04-pq.py`（skeleton＋測試＋紙上題＋解釋題）。學生 12/8 說 A6 程式「基本沒碰」，建議順序 01 → 03 → 02 → 04。學生說「改 0N」時：跑該檔、讀 EXPLAIN 和學生的程式，批改錯的測試和解釋題，錯誤模型記進下面的表。
+- ANALYSIS §6 那筆錯誤不一定是學生自己做的（A6 可能多半由 AI 完成），還沒向學生確認；確認前不要當成學生的錯誤模型。
 - 模擬題現在 50 題；標「probing 不考」的 4 題（9、10、26、28）放最後。
 - 期末之後：問長期目標。
-- 上次上課：2026-12-08 19:21 PT 補 12/7 複習課（0 分鐘互動）
+- 上次上課：2026-12-08 19:47 PT 期末練習檔（0 分鐘互動）
 - 累計上課分鐘：30
 
 ## 模組
