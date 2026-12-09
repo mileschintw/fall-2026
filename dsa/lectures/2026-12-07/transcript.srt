@@ -1,0 +1,4097 @@
+1
+00:06:44,000 --> 00:07:14,000
+[該逐字稿自動產生。為清晰起見，可能已進行編輯。]
+Give me just a second.
+
+2
+00:07:29,000 --> 00:07:32,000
+220
+
+3
+00:07:32,000 --> 00:07:39,000
+Just one moment, everyone.
+
+4
+00:07:39,000 --> 00:08:02,000
+4 6
+
+5
+00:08:02,000 --> 00:08:09,000
+Okay, okay, cool. Good.
+
+6
+00:08:09,000 --> 00:08:12,000
+But…
+
+7
+00:08:12,000 --> 00:08:15,000
+Also
+
+8
+00:08:15,000 --> 00:08:18,000
+Let's see here
+
+9
+00:08:18,000 --> 00:08:19,000
+Janice
+
+10
+00:08:19,000 --> 00:08:34,000
+And yeah, I know it's going to
+
+11
+00:08:34,000 --> 00:08:36,000
+Okay
+
+12
+00:08:36,000 --> 00:08:38,000
+Okay, okay, cool.
+
+13
+00:08:38,000 --> 00:08:45,000
+That worked! I'm so glad that worked. I thought I was gonna have to come up with something else, because I left the dongle. This is old school Mac
+
+14
+00:08:45,000 --> 00:08:53,000
+And we are finally starting to move past the dongles. Let me share
+
+15
+00:08:53,000 --> 00:08:56,000
+And
+
+16
+00:08:56,000 --> 00:09:08,000
+Hopefully
+
+17
+00:09:08,000 --> 00:09:11,000
+So it gets plugged in
+
+18
+00:09:11,000 --> 00:09:15,000
+Now we've got another connection problem.
+
+19
+00:09:15,000 --> 00:09:21,000
+Someday, someday technology will let everything talk to everything else. Okay, cool.
+
+20
+00:09:21,000 --> 00:09:27,000
+We've got a nice blank screen in front of us. We've got
+
+21
+00:09:27,000 --> 00:09:33,000
+sharing in the classroom, we have sharing online. Y'all can hear me online.
+
+22
+00:09:33,000 --> 00:09:36,000
+I hope so
+
+23
+00:09:36,000 --> 00:09:37,000
+Yeah.
+
+24
+00:09:37,000 --> 00:09:38,000
+Yeah, it's working.
+
+25
+00:09:38,000 --> 00:09:41,000
+Great, thank you. Okay.
+
+26
+00:09:41,000 --> 00:09:45,000
+What day is today? Good to see everyone.
+
+27
+00:09:45,000 --> 00:09:46,000
+Today's Monday
+
+28
+00:09:46,000 --> 00:09:50,000
+And it's the last week of the quarter already.
+
+29
+00:09:50,000 --> 00:09:54,000
+Wow, that went so fast.
+
+30
+00:09:54,000 --> 00:10:00,000
+So, what are we doing today?
+
+31
+00:10:00,000 --> 00:10:01,000
+Review?
+
+32
+00:10:01,000 --> 00:10:08,000
+Review. Yes, we are reviewing today. We can do this a few different ways.
+
+33
+00:10:08,000 --> 00:10:11,000
+I can just start going through stuff
+
+34
+00:10:11,000 --> 00:10:27,000
+And writing stuff down. I can let you ask questions. I can ask you to bring up things. We can work through a few problems. I expect we're going to want to work through a few problems. Or at least ask answer questions kind of things
+
+35
+00:10:27,000 --> 00:10:36,000
+Anyone have a preference?
+
+36
+00:10:36,000 --> 00:10:41,000
+No one has a preference. I'm going to guess y'all want me to, yeah, it was someone online about to say something?
+
+37
+00:10:41,000 --> 00:10:52,000
+Yeah, I was gonna say, just, I'll go over what might be, like, the topic of what's gonna be on the final, and then we can, like, have questions on the way, kind of
+
+38
+00:10:52,000 --> 00:11:00,000
+Yeah, I like it. Let's do that. Final topics. Let me write
+
+39
+00:11:00,000 --> 00:11:16,000
+All right, okay. So the topics that could be on the final, it's primarily the second half of the quarter. So because things build on top of each other, it's going to include some stuff from the first half of the quarter just because
+
+40
+00:11:16,000 --> 00:11:22,000
+That's how this works. But it's going to be primarily the second half of the quarter. So
+
+41
+00:11:22,000 --> 00:11:25,000
+What have we talked about the second half this quarter?
+
+42
+00:11:25,000 --> 00:11:29,000
+Since the midterm.
+
+43
+00:11:29,000 --> 00:11:31,000
+Go ahead, throw something up. Yeah.
+
+44
+00:11:31,000 --> 00:11:33,000
+Like, heap
+
+45
+00:11:33,000 --> 00:11:37,000
+Heaps, yes. Heaps
+
+46
+00:11:37,000 --> 00:11:39,000
+What else?
+
+47
+00:11:39,000 --> 00:11:45,000
+Hash tables
+
+48
+00:11:45,000 --> 00:11:47,000
+What else?
+
+49
+00:11:47,000 --> 00:11:52,000
+Keeps HashMaps graphs, yes, you saw the chat.
+
+50
+00:11:52,000 --> 00:11:55,000
+And I think that
+
+51
+00:11:55,000 --> 00:12:03,000
+That about covers everything. Everything falls into these three buckets for the second half of the quarter, right? Heaps, hash tables
+
+52
+00:12:03,000 --> 00:12:04,000
+Graphs
+
+53
+00:12:04,000 --> 00:12:07,000
+That sounds right. I don't think there's anything else.
+
+54
+00:12:07,000 --> 00:12:08,000
+Okay.
+
+55
+00:12:08,000 --> 00:12:14,000
+So heaps, heaps are special trees.
+
+56
+00:12:14,000 --> 00:12:24,000
+Hash tables, those are our dictionaries, a very powerful data structure that we use over and over again and kind of makes a whole bunch of other things easy.
+
+57
+00:12:24,000 --> 00:12:39,000
+And then our graphs that we just touched on graphs are more generalized version of trees and help us model and answer different model problems differently and answer certain questions
+
+58
+00:12:39,000 --> 00:12:44,000
+Is there any of these anyone wants to go down
+
+59
+00:12:44,000 --> 00:12:53,000
+We'll start with.
+
+60
+00:12:53,000 --> 00:13:03,000
+Yeah, okay, so the question was priority queues. The question was if I can spell it.
+
+61
+00:13:03,000 --> 00:13:16,000
+When we talked about heaps, we talked about priority queues. And the question is, is a heap a priority queue? Is a priority queue a heap? Are they the same thing? Are they different? Does anyone have an answer to that?
+
+62
+00:13:16,000 --> 00:13:24,000
+One online, in the classroom
+
+63
+00:13:24,000 --> 00:13:32,000
+Okay, got two answers for you. So one, our priority queue. This is
+
+64
+00:13:32,000 --> 00:13:37,000
+our ADT, our abstract data type
+
+65
+00:13:37,000 --> 00:13:54,000
+So when we talk about the the concept of a priority queue. It all that means is that we have a queue that things go in, and we take them out in priority. The data structure keeps priority for us
+
+66
+00:13:54,000 --> 00:13:59,000
+And the priority queue as an abstract data type
+
+67
+00:13:59,000 --> 00:14:05,000
+In general, it's not specifying an underlying implementation.
+
+68
+00:14:05,000 --> 00:14:13,000
+So it's really the interface that we're worried about here that we can insert
+
+69
+00:14:13,000 --> 00:14:19,000
+Put something in and then when we pop or
+
+70
+00:14:19,000 --> 00:14:31,000
+or get, or whatever it is. This is always the most important thing.
+
+71
+00:14:31,000 --> 00:14:36,000
+But how it's implemented, not specified.
+
+72
+00:14:36,000 --> 00:14:38,000
+Our heap
+
+73
+00:14:38,000 --> 00:14:51,000
+Is a specific concrete data structure. It has a specification to it. It has implementation details. Our heap is the thing that is a tree
+
+74
+00:14:51,000 --> 00:14:53,000
+It's concrete
+
+75
+00:14:53,000 --> 00:15:20,000
+It's a tree that has that follows the rule. What are the rules for a heap?
+
+76
+00:15:20,000 --> 00:15:24,000
+And the each
+
+77
+00:15:24,000 --> 00:15:26,000
+Each node
+
+78
+00:15:26,000 --> 00:15:29,000
+is smaller
+
+79
+00:15:29,000 --> 00:15:36,000
+Then it's children
+
+80
+00:15:36,000 --> 00:15:39,000
+And that's for a minheep
+
+81
+00:15:39,000 --> 00:15:41,000
+Because our heap
+
+82
+00:15:41,000 --> 00:15:49,000
+can be… it can be a min heap, or it can be a max heap.
+
+83
+00:15:49,000 --> 00:15:55,000
+And to get a MacSafe, we just flip the sign for our menu.
+
+84
+00:15:55,000 --> 00:16:02,000
+But our heap is the concrete implementation.
+
+85
+00:16:02,000 --> 00:16:08,000
+It happens to map very nicely to what we need for a priority too.
+
+86
+00:16:08,000 --> 00:16:14,000
+And so a lot of times when we talk about a priority queue from an abstract
+
+87
+00:16:14,000 --> 00:16:22,000
+perspective. We follow it up with a heap as an implementation, because a heap is very efficient
+
+88
+00:16:22,000 --> 00:16:30,000
+About providing the functionality that the priority queue requires.
+
+89
+00:16:30,000 --> 00:16:36,000
+But we don't have to. We could implement priority queue functionality using something else.
+
+90
+00:16:36,000 --> 00:16:41,000
+And I think we started off with the heap
+
+91
+00:16:41,000 --> 00:16:55,000
+class talking about how we could implement a priority queue with, say, a binary search tree.
+
+92
+00:16:55,000 --> 00:17:10,000
+Yeah, okay, great question. Question is what is the priority queue interface actually promising? Because the whole reason we don't use a binary search tree for a priority queue is the runtime.
+
+93
+00:17:10,000 --> 00:17:13,000
+Yeah, so the priority queue interface
+
+94
+00:17:13,000 --> 00:17:17,000
+All that it's
+
+95
+00:17:17,000 --> 00:17:23,000
+The salient requirement is this
+
+96
+00:17:23,000 --> 00:17:26,000
+It always gives you the most important thing.
+
+97
+00:17:26,000 --> 00:17:29,000
+There's not a time associated with this.
+
+98
+00:17:29,000 --> 00:17:31,000
+That being said
+
+99
+00:17:31,000 --> 00:17:41,000
+It's kind of silly to implement it differently when we know we have a very, very easy, efficient implementation.
+
+100
+00:17:41,000 --> 00:17:43,000
+But
+
+101
+00:17:43,000 --> 00:17:46,000
+Those are two separate things.
+
+102
+00:17:46,000 --> 00:17:50,000
+Does that help answer your question?
+
+103
+00:17:50,000 --> 00:18:01,000
+Okay, wait, let me, before we do that, any other questions on heap versus priority queue, or anything you want to want to add to that
+
+104
+00:18:01,000 --> 00:18:18,000
+Okay, I like it. Let's move on to the graph question then.
+
+105
+00:18:18,000 --> 00:18:26,000
+Like I understand
+
+106
+00:18:26,000 --> 00:18:30,000
+Okay. So
+
+107
+00:18:30,000 --> 00:18:40,000
+Let me try to repeat your question. So you were commenting on how when we
+
+108
+00:18:40,000 --> 00:18:44,000
+Did our graph, our traversal implementations
+
+109
+00:18:44,000 --> 00:18:55,000
+Maybe I can pull that up. But our traversal implementations, we are always keeping track of basically the parent
+
+110
+00:18:55,000 --> 00:19:07,000
+So the node we visited before we visited this node. Yeah. And we did that I can't remember exactly how we you said we did that with a dictionary.
+
+111
+00:19:07,000 --> 00:19:18,000
+Oh, oh, oh, okay. Yes, yeah, yeah. Yeah, we had another dictionary, another data structure that was used to keep track of
+
+112
+00:19:18,000 --> 00:19:26,000
+which which node was the parent of the node that we 1st encountered
+
+113
+00:19:26,000 --> 00:19:39,000
+Okay, yes. So the and I'm trying to repeat so that we catch it online. So and also to make sure that I
+
+114
+00:19:39,000 --> 00:19:46,000
+And capturing your question. So was a little confusing is that
+
+115
+00:19:46,000 --> 00:19:51,000
+a dictionary in our implementation, and
+
+116
+00:19:51,000 --> 00:20:00,000
+I'm gonna swap to the code for just a second. I'm not going to swap on Zoom, but I will if
+
+117
+00:20:00,000 --> 00:20:02,000
+If I
+
+118
+00:20:02,000 --> 00:20:08,000
+If we're doing this, if I spend too much time here.
+
+119
+00:20:08,000 --> 00:20:10,000
+So we're doing something like
+
+120
+00:20:10,000 --> 00:20:14,000
+Like, like this, this, this DFS
+
+121
+00:20:14,000 --> 00:20:17,000
+And we had this
+
+122
+00:20:17,000 --> 00:20:19,000
+Parent dictionary
+
+123
+00:20:19,000 --> 00:20:23,000
+So what this, and it's
+
+124
+00:20:23,000 --> 00:20:25,000
+Initialized right here.
+
+125
+00:20:25,000 --> 00:20:27,000
+So
+
+126
+00:20:27,000 --> 00:20:30,000
+Our dictionary is a key value pair
+
+127
+00:20:30,000 --> 00:20:36,000
+What we're trying to capture with this. So one of the things that makes
+
+128
+00:20:36,000 --> 00:20:46,000
+Graph traversals tricky in practice. And that means tricky in writing the code as opposed to like looking at the picture and kind of following it along.
+
+129
+00:20:46,000 --> 00:20:52,000
+is… is that we do have to keep track of whether or not we've visited a node
+
+130
+00:20:52,000 --> 00:20:59,000
+And we also have to keep track of how we got to a particular node. And that's where the parent thing comes in.
+
+131
+00:20:59,000 --> 00:21:05,000
+So in this particular implementation
+
+132
+00:21:05,000 --> 00:21:09,000
+And this particular implementation
+
+133
+00:21:09,000 --> 00:21:23,000
+We were using a dictionary to note what the parent was. Other implementations, sometimes we would do something like
+
+134
+00:21:23,000 --> 00:21:26,000
+Like our
+
+135
+00:21:26,000 --> 00:21:43,000
+I'm looking to see we might have had say I'll delete this over here
+
+136
+00:21:43,000 --> 00:21:52,000
+We might, so in the code that we did in class, we used a dictionary, just another data structure to kind of keep track of which
+
+137
+00:21:52,000 --> 00:21:57,000
+Which node called which other node
+
+138
+00:21:57,000 --> 00:22:06,000
+But we could have done something like we could have created a node representation that is a dictionary
+
+139
+00:22:06,000 --> 00:22:18,000
+And it maybe has a name or payload. I don't know, I'm going to give it a name right now. And it's node A
+
+140
+00:22:18,000 --> 00:22:25,000
+And it has neighbors
+
+141
+00:22:25,000 --> 00:22:29,000
+And this might be a list
+
+142
+00:22:29,000 --> 00:22:46,000
+I'm making this up. We might not think it's terribly efficient. That's okay. We get to decide. A list of the neighbors and maybe I also have a parent
+
+143
+00:22:46,000 --> 00:22:49,000
+field here
+
+144
+00:22:49,000 --> 00:22:56,000
+that while I'm doing my traversal, I populate that that key
+
+145
+00:22:56,000 --> 00:23:02,000
+in my node dictionary to keep track of it
+
+146
+00:23:02,000 --> 00:23:05,000
+And you might think, well.
+
+147
+00:23:05,000 --> 00:23:13,000
+What does that parent mean? Because if I have a graph that is something like
+
+148
+00:23:13,000 --> 00:23:18,000
+B, C
+
+149
+00:23:18,000 --> 00:23:22,000
+Well, C could have multiple parents
+
+150
+00:23:22,000 --> 00:23:25,000
+Alright, you have this parent. You have this parent.
+
+151
+00:23:25,000 --> 00:23:35,000
+This is really just helping us to keep track of the fact that, oh, we went to A first and then from A we went to C.
+
+152
+00:23:35,000 --> 00:23:39,000
+And then we went off to D or not
+
+153
+00:23:39,000 --> 00:23:41,000
+kind of making it up, but
+
+154
+00:23:41,000 --> 00:23:47,000
+But we do need some sort of mechanism to keep track of
+
+155
+00:23:47,000 --> 00:23:52,000
+How we got to one node from a previous node
+
+156
+00:23:52,000 --> 00:23:54,000
+Does that help
+
+157
+00:23:54,000 --> 00:24:11,000
+It's still not really we're missing something.
+
+158
+00:24:11,000 --> 00:24:21,000
+Okay, so when we did Dijkstra's, it got tricky because we were looking for
+
+159
+00:24:21,000 --> 00:24:27,000
+Right.
+
+160
+00:24:27,000 --> 00:24:36,000
+Yes, please. Yes. Yeah, so with Dijkstra's and would now be a good time to maybe review Dijkstra's
+
+161
+00:24:36,000 --> 00:24:45,000
+Let me give a summary. Anyone want to give a summary of Dijkstra's algorithm?
+
+162
+00:24:45,000 --> 00:24:51,000
+Okay, I'm gonna write Dykstra is here.
+
+163
+00:24:51,000 --> 00:25:12,000
+And Dijkstra's. What we're doing is our SSSP solution. SSSP being single source shortest path
+
+164
+00:25:12,000 --> 00:25:22,000
+And what it does is, I'm going to try to
+
+165
+00:25:22,000 --> 00:25:35,000
+A, B, C, D. Let's see, I'm going to try to put some numbers on here. Give me a second to make sure that they are valid.
+
+166
+00:25:35,000 --> 00:25:41,000
+So…
+
+167
+00:25:41,000 --> 00:25:44,000
+2… 1…
+
+168
+00:25:44,000 --> 00:25:49,000
+Six
+
+169
+00:25:49,000 --> 00:25:51,000
+I think
+
+170
+00:25:51,000 --> 00:26:01,000
+This will work. I might have to tweak my numbers a little bit, but we're gonna try this. What Dykstra asks us to do
+
+171
+00:26:01,000 --> 00:26:06,000
+We are going to keep track
+
+172
+00:26:06,000 --> 00:26:11,000
+of we're going to start at one node here
+
+173
+00:26:11,000 --> 00:26:23,000
+And we're going to have a destination node, doesn't matter. Dijkstra's is all about single source. So we care about where we start and we're going to calculate
+
+174
+00:26:23,000 --> 00:26:29,000
+how the shortest path to every node, every other node in the graph
+
+175
+00:26:29,000 --> 00:26:32,000
+The way we do this is
+
+176
+00:26:32,000 --> 00:26:37,000
+With any traversal, we're going to visit every node one by one
+
+177
+00:26:37,000 --> 00:26:43,000
+and update the path. Find a path.
+
+178
+00:26:43,000 --> 00:26:50,000
+Dijkstra is going to say. Okay, first keep track of how long
+
+179
+00:26:50,000 --> 00:27:02,000
+How long the path is from the source node to any other node in the graph. And when we start out, we don't know how long it takes to get to all the other nodes in the graph. So we just say it's infinity.
+
+180
+00:27:02,000 --> 00:27:06,000
+So we're going to start with a table
+
+181
+00:27:06,000 --> 00:27:11,000
+And we have our node
+
+182
+00:27:11,000 --> 00:27:20,000
+A, B, C, D. We're starting at A. So we do know how long it takes to get to A.
+
+183
+00:27:20,000 --> 00:27:23,000
+It's zero because that's our node
+
+184
+00:27:23,000 --> 00:27:32,000
+But we have no idea how long it takes to get to any other node, so that's infinity.
+
+185
+00:27:32,000 --> 00:27:37,000
+First thing we do is we take the node
+
+186
+00:27:37,000 --> 00:27:40,000
+That is closest to get to that we know of.
+
+187
+00:27:40,000 --> 00:27:52,000
+So we look at this and we say we have no way or to get to any of these nodes is infinity. That's a lot. But it's zero to get to node A. So I'm going to start with node A.
+
+188
+00:27:52,000 --> 00:27:56,000
+So I go to no aid. I visit node A.
+
+189
+00:27:56,000 --> 00:28:01,000
+And by visiting node A, I'm going to look at the neighbors
+
+190
+00:28:01,000 --> 00:28:05,000
+And I'm going to update the distances to those neighbors.
+
+191
+00:28:05,000 --> 00:28:09,000
+Because I know that if I can get to node A
+
+192
+00:28:09,000 --> 00:28:13,000
+I can either take this path to get to node C
+
+193
+00:28:13,000 --> 00:28:16,000
+Or I can take this path to get to node B.
+
+194
+00:28:16,000 --> 00:28:22,000
+So if I am already at node A
+
+195
+00:28:22,000 --> 00:28:25,000
+And I go to node C.
+
+196
+00:28:25,000 --> 00:28:32,000
+I know that the distance to get there is whatever the distance it took me to get to node A plus
+
+197
+00:28:32,000 --> 00:28:35,000
+However long that edge is.
+
+198
+00:28:35,000 --> 00:28:37,000
+Right?
+
+199
+00:28:37,000 --> 00:28:39,000
+Does that make sense?
+
+200
+00:28:39,000 --> 00:28:46,000
+So I'm going to update that and I have it's now takes me four to get to node C.
+
+201
+00:28:46,000 --> 00:28:55,000
+And also B is a neighbor of A, so I'm going to update that and say, okay, B
+
+202
+00:28:55,000 --> 00:28:59,000
+Currently, the best path I know to get to B is infinity.
+
+203
+00:28:59,000 --> 00:29:10,000
+But if I go to A and then go to B, it's going to be 2. That's better than infinity. So I'm going to update it.
+
+204
+00:29:10,000 --> 00:29:12,000
+Okay, now
+
+205
+00:29:12,000 --> 00:29:14,000
+This
+
+206
+00:29:14,000 --> 00:29:18,000
+This is where we've got to trust the data and not like
+
+207
+00:29:18,000 --> 00:29:23,000
+Look at the picture, because we as humans, we get we get biased by the picture
+
+208
+00:29:23,000 --> 00:29:31,000
+And we say, okay, cool, the next node that I know fastest to get to is node B.
+
+209
+00:29:31,000 --> 00:29:32,000
+So I'm going to go to node B
+
+210
+00:29:32,000 --> 00:29:37,000
+And from node B
+
+211
+00:29:37,000 --> 00:29:38,000
+I said, I think
+
+212
+00:29:38,000 --> 00:29:48,000
+I think I need. Maybe I need arrows on these. Maybe I don't. Maybe it doesn't matter. From B, I can go to C, or I can go to D.
+
+213
+00:29:48,000 --> 00:29:53,000
+I know that it took me two to get to B.
+
+214
+00:29:53,000 --> 00:29:56,000
+And if I go from B to C
+
+215
+00:29:56,000 --> 00:29:59,000
+I'm going to take my 2 plus 1.
+
+216
+00:29:59,000 --> 00:30:02,000
+And that's going to be three.
+
+217
+00:30:02,000 --> 00:30:11,000
+So I know if I go to B first, I can then go to C and my path length is going to be 3. I look in my table and I say, oh, look.
+
+218
+00:30:11,000 --> 00:30:12,000
+I already
+
+219
+00:30:12,000 --> 00:30:15,000
+I just found a better way to get to see.
+
+220
+00:30:15,000 --> 00:30:25,000
+I don't know how it is I got 4, but I know if I go to B first and then go to C, it's going to be 3.
+
+221
+00:30:25,000 --> 00:30:28,000
+And then I'm also going to update this neighbor of B.
+
+222
+00:30:28,000 --> 00:30:31,000
+And this is going to be, if I go to B first
+
+223
+00:30:31,000 --> 00:30:33,000
+and then go to D.
+
+224
+00:30:33,000 --> 00:30:37,000
+It's going to be however long it took me to get to B, which is 2.
+
+225
+00:30:37,000 --> 00:30:41,000
+Plus that edge, which is 6.
+
+226
+00:30:41,000 --> 00:30:46,000
+So I'm going to update that. That's 8. 8 is smaller than infinity.
+
+227
+00:30:46,000 --> 00:30:47,000
+You get that.
+
+228
+00:30:47,000 --> 00:30:51,000
+Okay, cool. Yeah.
+
+229
+00:30:51,000 --> 00:30:56,000
+Let's see.
+
+230
+00:30:56,000 --> 00:30:59,000
+Yeah. Okay, so
+
+231
+00:30:59,000 --> 00:31:08,000
+Great. Let's also fill in
+
+232
+00:31:08,000 --> 00:31:13,000
+Well, let me see.
+
+233
+00:31:13,000 --> 00:31:19,000
+So the that piece of how do I recover the path
+
+234
+00:31:19,000 --> 00:31:21,000
+How did I get to see?
+
+235
+00:31:21,000 --> 00:31:32,000
+That's the hard… that's… that's the tricky part, right?
+
+236
+00:31:32,000 --> 00:31:36,000
+It is important
+
+237
+00:31:36,000 --> 00:31:40,000
+It's important to keep track of it in some way.
+
+238
+00:31:40,000 --> 00:31:46,000
+So let me finish going through this real quick. So we've we went
+
+239
+00:31:46,000 --> 00:31:49,000
+We visited A
+
+240
+00:31:49,000 --> 00:32:01,000
+We visited B. I'm now going to look and just finish these out. I have two nodes that I haven't yet visited
+
+241
+00:32:01,000 --> 00:32:08,000
+I'm going to go to the one that I can get to closest. The shortest path so far, which is this 3. That's C
+
+242
+00:32:08,000 --> 00:32:16,000
+And I'm going to see from C, I can go to D
+
+243
+00:32:16,000 --> 00:32:18,000
+Put these arrows on here
+
+244
+00:32:18,000 --> 00:32:22,000
+From C, I can go to D.
+
+245
+00:32:22,000 --> 00:32:31,000
+It took me three to get to see plus two to get to D. So three plus two is five.
+
+246
+00:32:31,000 --> 00:32:39,000
+So five is smaller than 8, so I'm going to update this
+
+247
+00:32:39,000 --> 00:32:42,000
+C has been visited
+
+248
+00:32:42,000 --> 00:32:49,000
+And then lastly, I'm visiting Dee. I have nowhere to go from D.
+
+249
+00:32:49,000 --> 00:32:51,000
+So I'm done.
+
+250
+00:32:51,000 --> 00:32:57,000
+But so now. From what we have right now
+
+251
+00:32:57,000 --> 00:33:00,000
+We've got
+
+252
+00:33:00,000 --> 00:33:02,000
+Our single store shortest path
+
+253
+00:33:02,000 --> 00:33:10,000
+Our source is A. All this tells us is the shortest path from A to any other node in the chart.
+
+254
+00:33:10,000 --> 00:33:12,000
+So I can go from A
+
+255
+00:33:12,000 --> 00:33:26,000
+From A to A is 0, A to B is going to be two. A to C The shortest path is going to be three. And the shortest path from A to D is going to be 5.
+
+256
+00:33:26,000 --> 00:33:33,000
+But the question is, how do we get that? How do we recover that from this? And that's where the whole parent thing comes in.
+
+257
+00:33:33,000 --> 00:33:37,000
+So
+
+258
+00:33:37,000 --> 00:33:42,000
+Different ways we can do this
+
+259
+00:33:42,000 --> 00:33:46,000
+We can work back
+
+260
+00:33:46,000 --> 00:33:55,000
+From it. We can keep track of it. So when we
+
+261
+00:33:55,000 --> 00:34:00,000
+When we update B, okay, we this one here.
+
+262
+00:34:00,000 --> 00:34:05,000
+We updated B and we said, oh, okay. If
+
+263
+00:34:05,000 --> 00:34:10,000
+If we update, if we go to A first and then go to B, it's going to be two
+
+264
+00:34:10,000 --> 00:34:12,000
+Then we just say, okay.
+
+265
+00:34:12,000 --> 00:34:15,000
+That was because a
+
+266
+00:34:15,000 --> 00:34:18,000
+That's because we want
+
+267
+00:34:18,000 --> 00:34:22,000
+We assumed we went to A first and then we went to be in that updated
+
+268
+00:34:22,000 --> 00:34:24,000
+And
+
+269
+00:34:24,000 --> 00:34:33,000
+We did that here too, because if we were to go from A to C, it was for So the first time we did this, this was going to be A.
+
+270
+00:34:33,000 --> 00:34:37,000
+And
+
+271
+00:34:37,000 --> 00:34:40,000
+Then we went to B
+
+272
+00:34:40,000 --> 00:34:47,000
+And we check to see. We saw it was smaller. And so now we have to update this to be
+
+273
+00:34:47,000 --> 00:34:51,000
+And
+
+274
+00:34:51,000 --> 00:34:53,000
+Let me put
+
+275
+00:34:53,000 --> 00:34:56,000
+be here because we did be
+
+276
+00:34:56,000 --> 00:34:58,000
+Today
+
+277
+00:34:58,000 --> 00:35:02,000
+And then that very last one was
+
+278
+00:35:02,000 --> 00:35:09,000
+C to D
+
+279
+00:35:09,000 --> 00:35:15,000
+C to D, which means now Now that we've
+
+280
+00:35:15,000 --> 00:35:17,000
+kept track of our parent
+
+281
+00:35:17,000 --> 00:35:24,000
+We can recover the path. If we wanted to go to D
+
+282
+00:35:24,000 --> 00:35:28,000
+If we wanted to go to D, we're going to recover it backwards.
+
+283
+00:35:28,000 --> 00:35:37,000
+We have to go to C first. If we wanted to go to go to C, we had to go to B first, and to get to B, we had to go to A first.
+
+284
+00:35:37,000 --> 00:35:41,000
+So we're going to use that. We're just going to traverse this backwards.
+
+285
+00:35:41,000 --> 00:35:43,000
+to recover the path.
+
+286
+00:35:43,000 --> 00:35:49,000
+But we can do that to recover the path for any node in the graph.
+
+287
+00:35:49,000 --> 00:35:51,000
+But we need that parent.
+
+288
+00:35:51,000 --> 00:35:54,000
+Of some kind.
+
+289
+00:35:54,000 --> 00:35:58,000
+Yeah. Does that help?
+
+290
+00:35:58,000 --> 00:36:01,000
+And
+
+291
+00:36:01,000 --> 00:36:12,000
+In the one in the version that we did in class, the Python code that we did in class, we did a
+
+292
+00:36:12,000 --> 00:36:14,000
+We use the dictionary
+
+293
+00:36:14,000 --> 00:36:16,000
+To keep track of this
+
+294
+00:36:16,000 --> 00:36:25,000
+And what we did was say, okay, node B is the key. And A is going to be the parent
+
+295
+00:36:25,000 --> 00:36:30,000
+And then we could use that dictionary to do that back traversal.
+
+296
+00:36:30,000 --> 00:36:34,000
+We could have also
+
+297
+00:36:34,000 --> 00:36:40,000
+Like I said, done something like I don't know how to had a node
+
+298
+00:36:40,000 --> 00:36:48,000
+Objects or lightweight object dictionary representing our node that we that we updated here.
+
+299
+00:36:48,000 --> 00:36:59,000
+There's some other things we can do. You can imagine if we had a class. We might have a field or something.
+
+300
+00:36:59,000 --> 00:37:11,000
+Any questions, comments, anything anyone would add to Dykstra and doing the traversal and keeping track of the
+
+301
+00:37:11,000 --> 00:37:13,000
+Parents.
+
+302
+00:37:13,000 --> 00:37:15,000
+5 o'clock.
+
+303
+00:37:15,000 --> 00:37:20,000
+So dark aside
+
+304
+00:37:20,000 --> 00:37:23,000
+Any questions on
+
+305
+00:37:23,000 --> 00:37:31,000
+So for the exam, I would expect
+
+306
+00:37:31,000 --> 00:37:34,000
+You to be able to
+
+307
+00:37:34,000 --> 00:37:37,000
+Kind of do what we just did right here.
+
+308
+00:37:37,000 --> 00:37:40,000
+For a graph
+
+309
+00:37:40,000 --> 00:37:50,000
+Maybe one or two more nodes than this. But not too much bigger. But that kind of idea.
+
+310
+00:37:50,000 --> 00:37:55,000
+How does a heap
+
+311
+00:37:55,000 --> 00:37:59,000
+Tie into our
+
+312
+00:37:59,000 --> 00:38:14,000
+are a heap or a priority queue tie into our Dijkstra conversation.
+
+313
+00:38:14,000 --> 00:38:15,000
+Yeah.
+
+314
+00:38:15,000 --> 00:38:25,000
+Yes, we want this idea of finding the going to the item that has the small, the shortest path so far
+
+315
+00:38:25,000 --> 00:38:35,000
+We can implement that with a heap. That's our priority queue. Where the priority is what's the length of the path to this note?
+
+316
+00:38:35,000 --> 00:38:38,000
+That we are… well, length of the path to this node
+
+317
+00:38:38,000 --> 00:38:42,000
+being infinity if we don't know that, don't know what it is.
+
+318
+00:38:42,000 --> 00:38:49,000
+And so that's where a heap helps us in our Dijkstra's implementation.
+
+319
+00:38:49,000 --> 00:38:51,000
+But you can also imagine
+
+320
+00:38:51,000 --> 00:38:59,000
+If we're… if we're doing a Dijkstra's implementation. And imagine we haven't seen a heap before.
+
+321
+00:38:59,000 --> 00:39:03,000
+You could imagine that this is really just a list
+
+322
+00:39:03,000 --> 00:39:12,000
+And we just at the next time we have to go and pick the next thing, we just iterate through this list and find the smallest number.
+
+323
+00:39:12,000 --> 00:39:15,000
+And say, okay, this is the note to go next
+
+324
+00:39:15,000 --> 00:39:17,000
+That's possible
+
+325
+00:39:17,000 --> 00:39:19,000
+It's not as efficient
+
+326
+00:39:19,000 --> 00:39:22,000
+And that impacts your runtime calculation
+
+327
+00:39:22,000 --> 00:39:24,000
+But you can do it.
+
+328
+00:39:24,000 --> 00:39:27,000
+And that's the trick or
+
+329
+00:39:27,000 --> 00:39:36,000
+Nice thing about all of these different data structures is that they give you options like this
+
+330
+00:39:36,000 --> 00:39:38,000
+We don't need
+
+331
+00:39:38,000 --> 00:39:42,000
+all the data structures, right? You can figure it out with a list.
+
+332
+00:39:42,000 --> 00:39:46,000
+Maybe a list in a dictionary. You can make it work.
+
+333
+00:39:46,000 --> 00:39:50,000
+But having some of these fun data structures
+
+334
+00:39:50,000 --> 00:39:54,000
+that have one particular
+
+335
+00:39:54,000 --> 00:39:57,000
+Characteristic
+
+336
+00:39:57,000 --> 00:39:58,000
+can help.
+
+337
+00:39:58,000 --> 00:40:02,000
+be more efficient.
+
+338
+00:40:02,000 --> 00:40:05,000
+Other questions?
+
+339
+00:40:05,000 --> 00:40:15,000
+Graphs or flagship
+
+340
+00:40:15,000 --> 00:40:29,000
+I think I've got a
+
+341
+00:40:29,000 --> 00:40:44,000
+Around
+
+342
+00:40:44,000 --> 00:40:46,000
+Passions…
+
+343
+00:40:46,000 --> 00:41:02,000
+comments, anything else on Dijkstra or graphs?
+
+344
+00:41:02,000 --> 00:41:06,000
+What else?
+
+345
+00:41:06,000 --> 00:41:10,000
+I have tapes, hash tables, graphs
+
+346
+00:41:10,000 --> 00:41:12,000
+Hash tables
+
+347
+00:41:12,000 --> 00:41:16,000
+Let's see if
+
+348
+00:41:16,000 --> 00:41:20,000
+A little bit about heaps
+
+349
+00:41:20,000 --> 00:41:25,000
+Would it be helpful to talk to them about hash tables?
+
+350
+00:41:25,000 --> 00:41:38,000
+Yeah, yeah. Hash tables, hash tables. What do we know about hash tables?
+
+351
+00:41:38,000 --> 00:41:42,000
+Okay, hash tables. This is our dict.
+
+352
+00:41:42,000 --> 00:41:45,000
+Constant time lookup.
+
+353
+00:41:45,000 --> 00:41:54,000
+Yeah. Constant time lookup
+
+354
+00:41:54,000 --> 00:41:57,000
+Look up
+
+355
+00:41:57,000 --> 00:42:03,000
+Insert
+
+356
+00:42:03,000 --> 00:42:12,000
+On average
+
+357
+00:42:12,000 --> 00:42:14,000
+Okay.
+
+358
+00:42:14,000 --> 00:42:18,000
+Why do I say on average? You got the right thing.
+
+359
+00:42:18,000 --> 00:42:21,000
+Constant time, insert, look up
+
+360
+00:42:21,000 --> 00:42:27,000
+On average, what's the average part?
+
+361
+00:42:27,000 --> 00:42:36,000
+Yes, sometimes we have to resize.
+
+362
+00:42:36,000 --> 00:42:42,000
+When do we need to resize?
+
+363
+00:42:42,000 --> 00:42:48,000
+Maybe that's jumping ahead a whole lot. What are our approaches?
+
+364
+00:42:48,000 --> 00:42:55,000
+How do we get constant time lookup? That seems like magic. Constant time. That's like magic.
+
+365
+00:42:55,000 --> 00:42:57,000
+I don't get
+
+366
+00:42:57,000 --> 00:43:03,000
+Constant time.
+
+367
+00:43:03,000 --> 00:43:14,000
+We use an array
+
+368
+00:43:14,000 --> 00:43:17,000
+An array of lists
+
+369
+00:43:17,000 --> 00:43:27,000
+Yeah, it could be an array of lists
+
+370
+00:43:27,000 --> 00:43:31,000
+Okay, we'll draw the last one. An array of lists.
+
+371
+00:43:31,000 --> 00:43:41,000
+How does that give us constant time?
+
+372
+00:43:41,000 --> 00:43:45,000
+So we know that with an array
+
+373
+00:43:45,000 --> 00:43:50,000
+If we have the index
+
+374
+00:43:50,000 --> 00:43:58,000
+It's efficient access. That's how we get the fast access time for an array if we
+
+375
+00:43:58,000 --> 00:44:04,000
+If we know the if we know if we know
+
+376
+00:44:04,000 --> 00:44:08,000
+The index
+
+377
+00:44:08,000 --> 00:44:12,000
+Hooray, look up.
+
+378
+00:44:12,000 --> 00:44:17,000
+I'll say, right, access is fast.
+
+379
+00:44:17,000 --> 00:44:18,000
+Or constant.
+
+380
+00:44:18,000 --> 00:44:35,000
+So how do we get that index? How can we how do we get this magic thing that is we can put anything as a key into our dictionary and we get constant time lookup. I've been doing this a long time and it still feels like magic
+
+381
+00:44:35,000 --> 00:44:37,000
+Hash function
+
+382
+00:44:37,000 --> 00:44:40,000
+Yeah
+
+383
+00:44:40,000 --> 00:44:47,000
+Go ahead.
+
+384
+00:44:47,000 --> 00:44:54,000
+Yeah.
+
+385
+00:44:54,000 --> 00:45:07,000
+Yeah, okay, I'm gonna say two things there. So one, and I'm gonna put this… I'm gonna write this down, too. So why
+
+386
+00:45:07,000 --> 00:45:13,000
+All our examples
+
+387
+00:45:13,000 --> 00:45:16,000
+I said
+
+388
+00:45:16,000 --> 00:45:21,000
+Key equals value.
+
+389
+00:45:21,000 --> 00:45:26,000
+Right? This piece here, right? Yeah
+
+390
+00:45:26,000 --> 00:45:30,000
+What did I do this?
+
+391
+00:45:30,000 --> 00:45:34,000
+and then remember why we do this or
+
+392
+00:45:34,000 --> 00:45:37,000
+We arrange for the
+
+393
+00:45:37,000 --> 00:45:50,000
+From the classroom
+
+394
+00:45:50,000 --> 00:45:52,000
+I don't remember.
+
+395
+00:45:52,000 --> 00:45:55,000
+I did this. This was just to be easy.
+
+396
+00:45:55,000 --> 00:46:11,000
+Just for easiness and in our examples.
+
+397
+00:46:11,000 --> 00:46:31,000
+Just to be easy in our examples. Because if we had to like all the time say this is the key and this is the value. Like it just a lot more verbosity, more things to type out, more things to keep track of, more pictures to draw on the board
+
+398
+00:46:31,000 --> 00:46:43,000
+And you're like duplicating. So just for ease of like trying to explain and kind of walk through and show a picture of and and make a simple
+
+399
+00:46:43,000 --> 00:46:51,000
+relatively simple implementation. I just said, let's just assume the key equals the value.
+
+400
+00:46:51,000 --> 00:46:55,000
+So, if we look up the key, we already have the value.
+
+401
+00:46:55,000 --> 00:47:05,000
+That's the only reason we said that in here. Just to have fewer things bouncing around for us to try to keep track.
+
+402
+00:47:05,000 --> 00:47:15,000
+But what you want to be thinking about is that really everything that we were doing with any of our implementations
+
+403
+00:47:15,000 --> 00:47:18,000
+We were… we really cared about the key.
+
+404
+00:47:18,000 --> 00:47:30,000
+And the value. We are just assuming it's coming along for the ride. We're assuming that we wrote the code to put it somewhere kind of on a you can assume it's, I don't know, a tuple.
+
+405
+00:47:30,000 --> 00:47:34,000
+And Python, we stored the tuple of the key
+
+406
+00:47:34,000 --> 00:47:38,000
+And the value rather than just the key. But just to keep things easy.
+
+407
+00:47:38,000 --> 00:47:42,000
+I just said, let's let's assume key equals value
+
+408
+00:47:42,000 --> 00:47:53,000
+And also you see this everywhere when you are in any anything explaining like how a hash table works
+
+409
+00:47:53,000 --> 00:47:57,000
+I don't know if you like any of those visualizations.
+
+410
+00:47:57,000 --> 00:48:04,000
+From Visual Algo or anything, they all only ever showed the key part of it. So
+
+411
+00:48:04,000 --> 00:48:05,000
+I mean
+
+412
+00:48:05,000 --> 00:48:15,000
+I'm not saying I'm doing it just because that's what everyone else does, but it is consistent. So if you are looking elsewhere for hash table stuff, you'll see that same.
+
+413
+00:48:15,000 --> 00:48:17,000
+Yeah.
+
+414
+00:48:17,000 --> 00:48:19,000
+Okay
+
+415
+00:48:19,000 --> 00:48:31,000
+So we only were looking at the key. We only focused on the key because that was the thing that we cared about. We just assumed that the value was going to be exactly the same for simplicity.
+
+416
+00:48:31,000 --> 00:48:37,000
+But that key, the thing we needed to do was we needed a hash function
+
+417
+00:48:37,000 --> 00:48:39,000
+And the hash function
+
+418
+00:48:39,000 --> 00:48:42,000
+Special function
+
+419
+00:48:42,000 --> 00:48:52,000
+It's a one-way function. It can be a two-way function. It's usually a one-way function.
+
+420
+00:48:52,000 --> 00:48:56,000
+Turns
+
+421
+00:48:56,000 --> 00:48:58,000
+And put
+
+422
+00:48:58,000 --> 00:49:04,000
+into a number
+
+423
+00:49:04,000 --> 00:49:06,000
+It's fast.
+
+424
+00:49:06,000 --> 00:49:11,000
+What else do we know about a hash function? That's very important.
+
+425
+00:49:11,000 --> 00:49:16,000
+For us to be able to use it in a hash table.
+
+426
+00:49:16,000 --> 00:49:23,000
+All right, let's see if anyone else. Yeah? Deterministic.
+
+427
+00:49:23,000 --> 00:49:28,000
+And by deterministic
+
+428
+00:49:28,000 --> 00:49:38,000
+I cannot spell today and also say something out loud. By deterministic. It means same input always gives us the same output.
+
+429
+00:49:38,000 --> 00:49:50,000
+And if we do not have a deterministic hash function, that's problematic. We cannot use it because if it gives us something different
+
+430
+00:49:50,000 --> 00:49:52,000
+for the
+
+431
+00:49:52,000 --> 00:49:57,000
+For the output, given the same input, that means we can't go back to the thing that we have already stored.
+
+432
+00:49:57,000 --> 00:50:07,000
+Because the hash function gives us the address gives us the address, tells us the location, the index within our table where that thing lives.
+
+433
+00:50:07,000 --> 00:50:24,000
+What else is important about our hash function?
+
+434
+00:50:24,000 --> 00:50:30,000
+What if our hash function h of x
+
+435
+00:50:30,000 --> 00:50:37,000
+Equals 1.
+
+436
+00:50:37,000 --> 00:50:38,000
+It's fast
+
+437
+00:50:38,000 --> 00:50:44,000
+It's deterministic
+
+438
+00:50:44,000 --> 00:50:47,000
+It turns the input into a number
+
+439
+00:50:47,000 --> 00:50:51,000
+I think the output should be low conflict
+
+440
+00:50:51,000 --> 00:50:55,000
+Yeah, we want it to be
+
+441
+00:50:55,000 --> 00:50:59,000
+I like how you said that
+
+442
+00:50:59,000 --> 00:51:02,000
+I'm going to put this here and then I'm going to use another word
+
+443
+00:51:02,000 --> 00:51:11,000
+Yeah.
+
+444
+00:51:11,000 --> 00:51:20,000
+Output should be low conflict or we're we want it to be And now I've just blanked on this word.
+
+445
+00:51:20,000 --> 00:51:25,000
+You are the insurance person. You know this word
+
+446
+00:51:25,000 --> 00:51:27,000
+You know what I'm saying
+
+447
+00:51:27,000 --> 00:51:28,000
+What's the
+
+448
+00:51:28,000 --> 00:51:32,000
+distributed, well distributed. Thank you.
+
+449
+00:51:32,000 --> 00:51:41,000
+Well distributed.
+
+450
+00:51:41,000 --> 00:51:51,000
+All distributed. Yes, we want it to distribute values, inputs and outputs nicely. Which means
+
+451
+00:51:51,000 --> 00:52:08,000
+when we when it is well distributed or has kind of nice distribution properties, it minimizes collisions.
+
+452
+00:52:08,000 --> 00:52:10,000
+Okay.
+
+453
+00:52:10,000 --> 00:52:23,000
+So collision. Okay, collision. What is a collision? Why do we care about this thing that is a collision?
+
+454
+00:52:23,000 --> 00:52:25,000
+The collision
+
+455
+00:52:25,000 --> 00:52:31,000
+This means that we have computed
+
+456
+00:52:31,000 --> 00:52:34,000
+The same address, the same index
+
+457
+00:52:34,000 --> 00:52:36,000
+for multiple keys.
+
+458
+00:52:36,000 --> 00:52:51,000
+And that's going to happen. We know it's going to happen. We've accepted that it's a fact of life that we are going to have collisions. But we want to minimize them to some degree. Our collisions just means that we have hashed
+
+459
+00:52:51,000 --> 00:52:53,000
+Into
+
+460
+00:52:53,000 --> 00:52:57,000
+The same location in our table.
+
+461
+00:52:57,000 --> 00:53:02,000
+Why is this problematic?
+
+462
+00:53:02,000 --> 00:53:03,000
+Yeah.
+
+463
+00:53:03,000 --> 00:53:04,000
+Increases the runtime
+
+464
+00:53:04,000 --> 00:53:13,000
+Oh, it increases the runtime. Okay. How does it increase the run time?
+
+465
+00:53:13,000 --> 00:53:20,000
+Because if you have multiple collisions at the same index, it increases the size of the list, which means you have to
+
+466
+00:53:20,000 --> 00:53:27,000
+Traversed a longer list if you're looking for a value that has… that's sorted in the same index.
+
+467
+00:53:27,000 --> 00:53:28,000
+Yeah
+
+468
+00:53:28,000 --> 00:53:39,000
+Yeah, so we have an I know the bell is going to ring in just a minute or 2, so we're going to come back to this after the
+
+469
+00:53:39,000 --> 00:53:45,000
+After the after the break. But collisions
+
+470
+00:53:45,000 --> 00:53:53,000
+When we have a collision, that's going to put multiple keys and basically the same address in our hash table.
+
+471
+00:53:53,000 --> 00:54:08,000
+And then we have to do something special about that. We have a few options. We talked about two different options. One option is our bucket and our list here where we basically
+
+472
+00:54:08,000 --> 00:54:13,000
+Keep a list of all of the things that have hashed to the same location.
+
+473
+00:54:13,000 --> 00:54:21,000
+But we also had the approach where if everything hashes to like
+
+474
+00:54:21,000 --> 00:54:28,000
+If multiple things hash to this location, we start putting them into the next empty spots.
+
+475
+00:54:28,000 --> 00:54:30,000
+And we might
+
+476
+00:54:30,000 --> 00:54:32,000
+go around.
+
+477
+00:54:32,000 --> 00:54:34,000
+Are we on time?
+
+478
+00:54:34,000 --> 00:54:40,000
+So we've got we've got two approaches there
+
+479
+00:54:40,000 --> 00:54:44,000
+I'm not going to go into them until after the bell, because
+
+480
+00:54:44,000 --> 00:54:56,000
+There's no way I can do any of them justice before or any quicker questions or statements about hash tables before we
+
+481
+00:54:56,000 --> 00:55:02,000
+Take a break.
+
+482
+00:55:02,000 --> 00:55:06,000
+Okay, I'll make one more comment.
+
+483
+00:55:06,000 --> 00:55:16,000
+Our hash function is the thing that takes our key turns it into a number that can be then used as an address within our table
+
+484
+00:55:16,000 --> 00:55:25,000
+And the way we get that address is using the mod
+
+485
+00:55:25,000 --> 00:55:29,000
+Plus mod operator.
+
+486
+00:55:29,000 --> 00:55:34,000
+Because the way we can think about it is our table has so many entries
+
+487
+00:55:34,000 --> 00:55:48,000
+The hash function is going to give you a number back, and that's all well and fine and great. And the way that we keep that hash function from needing to know how many buckets we actually have or how many items we actually have
+
+488
+00:55:48,000 --> 00:55:54,000
+In our hash table is that we mod… mod it by however many buckets we have.
+
+489
+00:55:54,000 --> 00:55:58,000
+So that modulo is the thing that keeps it
+
+490
+00:55:58,000 --> 00:56:01,000
+Keeps it
+
+491
+00:56:01,000 --> 00:56:02,000
+And bounds
+
+492
+00:56:02,000 --> 00:56:06,000
+Okay, when we come back, any questions before we take our break?
+
+493
+00:56:06,000 --> 00:56:07,000
+Isabelle.
+
+494
+00:56:07,000 --> 00:56:12,000
+Okay, when we come back, we will talk about these two different approaches
+
+495
+00:56:12,000 --> 00:56:33,000
+To our hash tables and answer any other questions we have
+
+496
+00:56:33,000 --> 00:56:40,000
+Let me zoom the recording.
+
+497
+00:56:40,000 --> 00:56:44,000
+Okay.
+
+498
+00:56:44,000 --> 00:56:47,000
+Any questions come up while we were
+
+499
+00:56:47,000 --> 00:56:50,000
+On the break.
+
+500
+00:56:50,000 --> 00:56:55,000
+According, sharing, video, audio, yeah, okay.
+
+501
+00:56:55,000 --> 00:56:58,000
+Any questions come up
+
+502
+00:56:58,000 --> 00:57:02,000
+When we left off, we were talking about hash tables
+
+503
+00:57:02,000 --> 00:57:12,000
+And in particular, we were… what I had saved to go into detail about is how do we handle collisions?
+
+504
+00:57:12,000 --> 00:57:16,000
+That's still a useful thing to go through.
+
+505
+00:57:16,000 --> 00:57:21,000
+handling collisions
+
+506
+00:57:21,000 --> 00:57:27,000
+Yeah, I'm gonna talk about handling collisions. Okay, when we handle collisions
+
+507
+00:57:27,000 --> 00:57:40,000
+There's a couple different ways to do this.
+
+508
+00:57:40,000 --> 00:57:44,000
+I think I spelled something wrong there.
+
+509
+00:57:44,000 --> 00:57:52,000
+Couple things wrong. A whole bunch of stuff wrong there. Okay, so handling collisions. So one thing there's, our
+
+510
+00:57:52,000 --> 00:57:58,000
+I feel like I'm missing something. Am I missing something not right somewhere?
+
+511
+00:57:58,000 --> 00:58:14,000
+Okay, I'm going to keep going unless someone tells me something's wrong somewhere. First thing we can do, this is, we call this open addressing
+
+512
+00:58:14,000 --> 00:58:17,000
+And if I have
+
+513
+00:58:17,000 --> 00:58:30,000
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10. We'll put 10 in here. Let's say I'm going to start putting stuff into my hash table. I put
+
+514
+00:58:30,000 --> 00:58:42,000
+And I'm just gonna I'm gonna put some numbers in here. I'm gonna put 6 in, and let's see. This was 0, 1, 2, 3, 4
+
+515
+00:58:42,000 --> 00:58:49,000
+5, 6, 7, 8, 9. When I put 6 in there.
+
+516
+00:58:49,000 --> 00:58:51,000
+I'm going to use
+
+517
+00:58:51,000 --> 00:58:53,000
+This mod
+
+518
+00:58:53,000 --> 00:59:04,000
+10 to to do my mapping. I'm going to ignore the hash function for now just to keep it simple. But I put 6 in here
+
+519
+00:59:04,000 --> 00:59:06,000
+And then if I'm going to put
+
+520
+00:59:06,000 --> 00:59:11,000
+Someone give me another number. Kind of smallish, so I can keep my math
+
+521
+00:59:11,000 --> 00:59:13,000
+Number, number.
+
+522
+00:59:13,000 --> 00:59:15,000
+Thank you.
+
+523
+00:59:15,000 --> 00:59:27,000
+So 12 mod 10 is 2. So I'm going to put 12 in here. And now if I'm going to put
+
+524
+00:59:27,000 --> 00:59:30,000
+26
+
+525
+00:59:30,000 --> 00:59:35,000
+26 mod 10 is 6.
+
+526
+00:59:35,000 --> 00:59:38,000
+I go to put it in slot 6
+
+527
+00:59:38,000 --> 00:59:45,000
+Oh, surprise, surprise. There's a collision. So in this approach
+
+528
+00:59:45,000 --> 00:59:50,000
+I say, oh, I've already got something in this slot
+
+529
+00:59:50,000 --> 00:59:52,000
+I'm going to just
+
+530
+00:59:52,000 --> 00:59:54,000
+Go to the next slot
+
+531
+00:59:54,000 --> 00:59:58,000
+And I'm going to put it there.
+
+532
+00:59:58,000 --> 01:00:08,000
+And what that means is when I go to get
+
+533
+01:00:08,000 --> 01:00:11,000
+26 out.
+
+534
+01:00:11,000 --> 01:00:21,000
+I take my 26. I mod it by 10, which is the number of slots I have to figure out what slot 26 is supposed to go into.
+
+535
+01:00:21,000 --> 01:00:35,000
+And it's supposed to go in slot six, but I get to slot six and I see, oh, the thing I have there has a key of 6. It's not the key of 26. So that's not the thing I'm looking for
+
+536
+01:00:35,000 --> 01:00:50,000
+So then I have to start going to the next item and seeing if I can find 26 somewhere else in my table. And luckily, it's just next door. I see, okay, yes, this is the thing I was looking for
+
+537
+01:00:50,000 --> 01:00:52,000
+So now I've found it.
+
+538
+01:00:52,000 --> 01:00:57,000
+Okay. And this simple example
+
+539
+01:00:57,000 --> 01:01:00,000
+I think
+
+540
+01:01:00,000 --> 01:01:10,000
+We can see, like, okay, this is a relatively small example. But we can see how it's going to get kind of complex over time.
+
+541
+01:01:10,000 --> 01:01:15,000
+And also, especially if we have a bunch of values that kind of
+
+542
+01:01:15,000 --> 01:01:18,000
+cluster around each other
+
+543
+01:01:18,000 --> 01:01:21,000
+Then we're going to have… it's going to be really messy.
+
+544
+01:01:21,000 --> 01:01:31,000
+When we do our insertions and our deletions. And what we care about that is that this is when that efficiency thing comes into play.
+
+545
+01:01:31,000 --> 01:01:38,000
+because when our keys are evenly distributed across these these addresses
+
+546
+01:01:38,000 --> 01:01:53,000
+Then we go to that address and we find the thing, and we can return it right away. The more collisions we have, the more times we have to check other locations within our table to find what it is we're looking for.
+
+547
+01:01:53,000 --> 01:01:54,000
+So
+
+548
+01:01:54,000 --> 01:02:04,000
+This approach, this linear addressing, and I'm going to write down the name here, linear probing
+
+549
+01:02:04,000 --> 01:02:17,000
+Linear probing. That's just the idea that if we're in one location and we already have something there, we're going to go to the next
+
+550
+01:02:17,000 --> 01:02:18,000
+We're just going to
+
+551
+01:02:18,000 --> 01:02:21,000
+keep going over
+
+552
+01:02:21,000 --> 01:02:24,000
+We're just increasing and are going to swap around
+
+553
+01:02:24,000 --> 01:02:37,000
+Some people, some implementations get really fancy and you wouldn't go to the next location. You would do something like go to
+
+554
+01:02:37,000 --> 01:02:48,000
+You're going to calculate something different so that you would go like here and then you would go here, and then you would go here. I don't know. I'm making this up. There's different ways
+
+555
+01:02:48,000 --> 01:02:53,000
+that you can figure out the pattern of
+
+556
+01:02:53,000 --> 01:02:57,000
+The order of which slots you're going to go look in.
+
+557
+01:02:57,000 --> 01:03:11,000
+And what that means is just if we if we know a lot about the data that we're putting into our hash table. There's different approaches we might take
+
+558
+01:03:11,000 --> 01:03:14,000
+To that
+
+559
+01:03:14,000 --> 01:03:16,000
+find the next empty slot
+
+560
+01:03:16,000 --> 01:03:21,000
+that give us a greater chance at not having too many collisions.
+
+561
+01:03:21,000 --> 01:03:29,000
+But we're keeping it simple here. Yeah.
+
+562
+01:03:29,000 --> 01:03:40,000
+Yeah, okay, repeat that again. Yeah, okay, so resizing. So here
+
+563
+01:03:40,000 --> 01:03:49,000
+So the question was basically, do we resize here the same way as we do with the chaining approach?
+
+564
+01:03:49,000 --> 01:03:54,000
+Yes, and here, in particular, so
+
+565
+01:03:54,000 --> 01:03:59,000
+We have our alpha
+
+566
+01:03:59,000 --> 01:04:04,000
+or our load factor
+
+567
+01:04:04,000 --> 01:04:13,000
+And this is the thing that tells us when to resize.
+
+568
+01:04:13,000 --> 01:04:19,000
+And when we are doing something like open addressing
+
+569
+01:04:19,000 --> 01:04:26,000
+We want to make sure that this table doesn't get too full, right? Because the more full this table gets
+
+570
+01:04:26,000 --> 01:04:34,000
+The greater the chance that there's going to be a collision. And then you have to do this, you know, searching for something and
+
+571
+01:04:34,000 --> 01:04:42,000
+But also, we know that once we have 10 items in this hash table, we can't put anything else in there.
+
+572
+01:04:42,000 --> 01:04:49,000
+So there's in this particular approach, we have a hard limit of our task table is full.
+
+573
+01:04:49,000 --> 01:04:54,000
+So when we are using this open addressing approach
+
+574
+01:04:54,000 --> 01:05:02,000
+We are looking for an alpha or load factor, usually of something like 0.75.
+
+575
+01:05:02,000 --> 01:05:16,000
+And again, this is, you know, kind of guidelines. This goes by feels until you're at the point where if you're actually using it, you know your data, you have some empirical evidence, then you might tweak this a little bit.
+
+576
+01:05:16,000 --> 01:05:21,000
+But we're looking for, hey, let's keep this table
+
+577
+01:05:21,000 --> 01:05:24,000
+About 75% full.
+
+578
+01:05:24,000 --> 01:05:32,000
+Let's when it gets to about 75% full. Let's resize it and put everything back into its new spots.
+
+579
+01:05:32,000 --> 01:05:39,000
+That means that usually gives us a nice balance of not too many
+
+580
+01:05:39,000 --> 01:05:46,000
+open, empty spots. but also reducing the probability of a collision.
+
+581
+01:05:46,000 --> 01:05:51,000
+Because in our hash table, no matter how it's implemented
+
+582
+01:05:51,000 --> 01:05:59,000
+More collisions means less efficiency.
+
+583
+01:05:59,000 --> 01:06:13,000
+So yes, what we care about here, this is one approach where we just keep our table and we just put items in those locations directly. We
+
+584
+01:06:13,000 --> 01:06:26,000
+It's called linear probing. I will not put linear probing on the test. I'm just saying it out loud. You might hear something like quadratic probing, and that's the order of
+
+585
+01:06:26,000 --> 01:06:28,000
+alternate indexes
+
+586
+01:06:28,000 --> 01:06:32,000
+that you'd look for when you find a collision.
+
+587
+01:06:32,000 --> 01:06:39,000
+And with all hash tables. You insert something into the hash table
+
+588
+01:06:39,000 --> 01:06:49,000
+Calculate the load factor. If the load factor is above a certain value that is
+
+589
+01:06:49,000 --> 01:06:57,000
+specified on that hash table, then you're going to resize it. You're going to double the storage
+
+590
+01:06:57,000 --> 01:07:04,000
+usually usually you double the storage, and you rehash all of your keys into their new locations.
+
+591
+01:07:04,000 --> 01:07:11,000
+Because since we are doubling the number of places for everything to live
+
+592
+01:07:11,000 --> 01:07:18,000
+Everything hashes to a new location.
+
+593
+01:07:18,000 --> 01:07:23,000
+The alternative
+
+594
+01:07:23,000 --> 01:07:26,000
+The alternative to open addressing
+
+595
+01:07:26,000 --> 01:07:33,000
+is chaining
+
+596
+01:07:33,000 --> 01:07:36,000
+It's not
+
+597
+01:07:36,000 --> 01:07:39,000
+Two
+
+598
+01:07:39,000 --> 01:07:45,000
+Open addressing
+
+599
+01:07:45,000 --> 01:07:51,000
+Our chaining, we have basically
+
+600
+01:07:51,000 --> 01:07:55,000
+Our array
+
+601
+01:07:55,000 --> 01:07:58,000
+Is…
+
+602
+01:07:58,000 --> 01:08:02,000
+This is where we have our array of lists or
+
+603
+01:08:02,000 --> 01:08:06,000
+A lot of times we'll refer to it as a bucket
+
+604
+01:08:06,000 --> 01:08:08,000
+And
+
+605
+01:08:08,000 --> 01:08:14,000
+Every we're gonna anything that
+
+606
+01:08:14,000 --> 01:08:22,000
+Hashes to a particular bucket in our hash table, then goes into a list
+
+607
+01:08:22,000 --> 01:08:26,000
+And here we're looking for a
+
+608
+01:08:26,000 --> 01:08:29,000
+Alpha
+
+609
+01:08:29,000 --> 01:08:34,000
+Or load factor
+
+610
+01:08:34,000 --> 01:08:39,000
+And here we're going to be, we're going to look for something about 3
+
+611
+01:08:39,000 --> 01:08:42,000
+So here
+
+612
+01:08:42,000 --> 01:08:45,000
+In this approach
+
+613
+01:08:45,000 --> 01:08:50,000
+We're going to want a load factor greater than one usually.
+
+614
+01:08:50,000 --> 01:08:55,000
+greater than one less than one means that
+
+615
+01:08:55,000 --> 01:08:58,000
+Some of these buckets are not used
+
+616
+01:08:58,000 --> 01:09:00,000
+There's some empty buckets
+
+617
+01:09:00,000 --> 01:09:06,000
+which makes sense for this 1st approach. But for this one we want. We want to use our buckets
+
+618
+01:09:06,000 --> 01:09:14,000
+And we want to keep these lists of things within each bucket to be about 3. No more than about 3.
+
+619
+01:09:14,000 --> 01:09:26,000
+Turns out with modern implementations to have a list of about 3 to 5 items
+
+620
+01:09:26,000 --> 01:09:30,000
+Pretty quick, pretty efficient to search through.
+
+621
+01:09:30,000 --> 01:09:37,000
+We just don't want this list of items to get to be like 10, 20, 7,000.
+
+622
+01:09:37,000 --> 01:09:46,000
+When it starts to get inefficient, but to have something like 3 to 5 or 10 in a list, no big deal
+
+623
+01:09:46,000 --> 01:10:05,000
+So we're looking for an alpha or a load factor of of about 3. How do we calculate our load factor?
+
+624
+01:10:05,000 --> 01:10:13,000
+Is it the, number of items divided by the number of indexes or buckets?
+
+625
+01:10:13,000 --> 01:10:15,000
+Yes.
+
+626
+01:10:15,000 --> 01:10:19,000
+That number of items in the hash table
+
+627
+01:10:19,000 --> 01:10:26,000
+divided by the number of slots.
+
+628
+01:10:26,000 --> 01:10:27,000
+Buck
+
+629
+01:10:27,000 --> 01:10:33,000
+Yeah.
+
+630
+01:10:33,000 --> 01:10:42,000
+And I just say with chaining, we usually think of this as a bucket because it holds multiple things. We
+
+631
+01:10:42,000 --> 01:10:47,000
+Usually think of this as a slot as opposed to a bucket
+
+632
+01:10:47,000 --> 01:10:56,000
+But yes, it's the number of items we have in the hash table divided by the number, the length of this list
+
+633
+01:10:56,000 --> 01:11:04,000
+All right, that's that we're hashing into. And what that gives us in the chaining
+
+634
+01:11:04,000 --> 01:11:08,000
+This gives us that average number of
+
+635
+01:11:08,000 --> 01:11:11,000
+items in a
+
+636
+01:11:11,000 --> 01:11:13,000
+Average.
+
+637
+01:11:13,000 --> 01:11:26,000
+Average number of items in a bucket. So that's about the number of things that you have to search through. In order to find a key that you're looking for.
+
+638
+01:11:26,000 --> 01:11:37,000
+Questions, comments, anything else to add?
+
+639
+01:11:37,000 --> 01:11:41,000
+Oh.
+
+640
+01:11:41,000 --> 01:11:45,000
+So you're saying
+
+641
+01:11:45,000 --> 01:11:48,000
+Access time is really
+
+642
+01:11:48,000 --> 01:12:02,000
+of alpha or our load factor rather than of one
+
+643
+01:12:02,000 --> 01:12:08,000
+I think that's fair to say
+
+644
+01:12:08,000 --> 01:12:13,000
+I don't think that's a false statement.
+
+645
+01:12:13,000 --> 01:12:18,000
+The load factor because this would be
+
+646
+01:12:18,000 --> 01:12:24,000
+So one thing
+
+647
+01:12:24,000 --> 01:12:27,000
+It's not a wrong thing to say.
+
+648
+01:12:27,000 --> 01:12:33,000
+Not always helpful.
+
+649
+01:12:33,000 --> 01:12:44,000
+Well, I was going to say, because we don't know, like we might know the number of, you can think if we are thinking of Big O in terms of N, like defining it in terms of n
+
+650
+01:12:44,000 --> 01:12:54,000
+But this would be then O of n over let's say, K number of buckets
+
+651
+01:12:54,000 --> 01:12:59,000
+So that's reasonable. And then
+
+652
+01:12:59,000 --> 01:13:07,000
+It's a thing that gets a little weird is that that K changes over time, but sometimes that's reasonable for the conversation
+
+653
+01:13:07,000 --> 01:13:15,000
+But yeah.
+
+654
+01:13:15,000 --> 01:13:17,000
+Yeah.
+
+655
+01:13:17,000 --> 01:13:25,000
+What else? Other questions?
+
+656
+01:13:25,000 --> 01:13:27,000
+Going through my
+
+657
+01:13:27,000 --> 01:13:52,000
+Now, let's see what else might I add?
+
+658
+01:13:52,000 --> 01:13:54,000
+Resize
+
+659
+01:13:54,000 --> 01:13:56,000
+We want to do
+
+660
+01:13:56,000 --> 01:13:59,000
+An example
+
+661
+01:13:59,000 --> 01:14:03,000
+So we've talked a little bit about hash tables, heats
+
+662
+01:14:03,000 --> 01:14:05,000
+And
+
+663
+01:14:05,000 --> 01:14:11,000
+Graphs, at least Dijkstra. Is there something else we want to
+
+664
+01:14:11,000 --> 01:14:20,000
+We want to see some problems. Any area we want to go deeper into.
+
+665
+01:14:20,000 --> 01:14:21,000
+Yeah
+
+666
+01:14:21,000 --> 01:14:38,000
+It's a heat problem.
+
+667
+01:14:38,000 --> 01:14:48,000
+Back heat
+
+668
+01:14:48,000 --> 01:14:54,000
+All right, looking to see if I've got like all my notes in here, but
+
+669
+01:14:54,000 --> 01:14:55,000
+Get into it
+
+670
+01:14:55,000 --> 01:15:06,000
+Okay, so our fee
+
+671
+01:15:06,000 --> 01:15:22,000
+We know that our heap is a, I think we said this complete binary tree. It's complete binary tree. Each node is smaller than its children if we're talking about a min heap
+
+672
+01:15:22,000 --> 01:15:26,000
+We are going to use it to implement a priority queue.
+
+673
+01:15:26,000 --> 01:15:33,000
+A problem we might have. Oh, okay. So let's think about the operations we have on a heap.
+
+674
+01:15:33,000 --> 01:15:39,000
+When we insert
+
+675
+01:15:39,000 --> 01:15:40,000
+Into the heap
+
+676
+01:15:40,000 --> 01:15:45,000
+We, put it at the bottom
+
+677
+01:15:45,000 --> 01:15:49,000
+At the end. Last spot.
+
+678
+01:15:49,000 --> 01:15:54,000
+And then we bubble up
+
+679
+01:15:54,000 --> 01:15:57,000
+Until it gets to the right place.
+
+680
+01:15:57,000 --> 01:16:01,000
+And remove
+
+681
+01:16:01,000 --> 01:16:07,000
+We take root
+
+682
+01:16:07,000 --> 01:16:12,000
+Move the last item
+
+683
+01:16:12,000 --> 01:16:15,000
+To the root
+
+684
+01:16:15,000 --> 01:16:22,000
+Position and then bubble down.
+
+685
+01:16:22,000 --> 01:16:32,000
+Bye bubble up, bubble down. Okay, so let's look at this.
+
+686
+01:16:32,000 --> 01:16:35,000
+If I have two
+
+687
+01:16:35,000 --> 01:16:38,000
+4, 3…
+
+688
+01:16:38,000 --> 01:16:50,000
+8… 5… 1. Is this a minheep?
+
+689
+01:16:50,000 --> 01:16:52,000
+Did I hear something?
+
+690
+01:16:52,000 --> 01:16:53,000
+No
+
+691
+01:16:53,000 --> 01:16:59,000
+One up
+
+692
+01:16:59,000 --> 01:17:07,000
+Three has a child that is smaller than it.
+
+693
+01:17:07,000 --> 01:17:09,000
+Okay, yep.
+
+694
+01:17:09,000 --> 01:17:13,000
+I should
+
+695
+01:17:13,000 --> 01:17:23,000
+I'm gonna do this a different way because half did the problem for you just by writing it down. What you might see on the test
+
+696
+01:17:23,000 --> 01:17:37,000
+And this is really in my I don't know, but I just want to be clear is 2, 4, 3, 8, 5, 1,
+
+697
+01:17:37,000 --> 01:17:40,000
+Is this the min heap?
+
+698
+01:17:40,000 --> 01:17:47,000
+Same answer. Same answer. But I just want to be clear.
+
+699
+01:17:47,000 --> 01:18:02,000
+Because our heat can be represented as a list and sometimes it's easier. You can tell that this is how I think about it, because I cannot even write this down without immediately putting it into a tree. So that might be
+
+700
+01:18:02,000 --> 01:18:09,000
+Might be easier for y'all, but I'm going to put this into a tree that I can then easily review and see if there's a heap to
+
+701
+01:18:09,000 --> 01:18:12,000
+4, 3, 8, 5, 1.
+
+702
+01:18:12,000 --> 01:18:17,000
+Cool. Explore that. Okay.
+
+703
+01:18:17,000 --> 01:18:19,000
+What
+
+704
+01:18:19,000 --> 01:18:24,000
+Does it look like
+
+705
+01:18:24,000 --> 01:18:27,000
+I start with
+
+706
+01:18:27,000 --> 01:18:30,000
+To more
+
+707
+01:18:30,000 --> 01:18:33,000
+Three, eight
+
+708
+01:18:33,000 --> 01:18:35,000
+5, 6
+
+709
+01:18:35,000 --> 01:18:40,000
+And then we insert
+
+710
+01:18:40,000 --> 01:18:48,000
+One into the seed
+
+711
+01:18:48,000 --> 01:18:51,000
+Show
+
+712
+01:18:51,000 --> 01:18:58,000
+List after each block.
+
+713
+01:18:58,000 --> 01:19:01,000
+Do you guys want to
+
+714
+01:19:01,000 --> 01:19:15,000
+Take a moment and do this one on your own, or do you want me to walk through?
+
+715
+01:19:15,000 --> 01:19:24,000
+Okay, yes. So question is or what the question is, let's let's see an example because
+
+716
+01:19:24,000 --> 01:19:32,000
+Sometimes we bubble up all the way, all the way up the tree. and sometimes we start
+
+717
+01:19:32,000 --> 01:19:44,000
+halfway through and bubble up or bubble down, or whatever. Is that
+
+718
+01:19:44,000 --> 01:19:50,000
+Oh.
+
+719
+01:19:50,000 --> 01:19:58,000
+One feels more recursive and one's recursive and one's more iterative.
+
+720
+01:19:58,000 --> 01:20:05,000
+Okay, it might be just an implementation detail, but because
+
+721
+01:20:05,000 --> 01:20:09,000
+But yeah, okay. I hear you.
+
+722
+01:20:09,000 --> 01:20:11,000
+Yeah, let's do that.
+
+723
+01:20:11,000 --> 01:20:15,000
+Okay. Do you guys want to
+
+724
+01:20:15,000 --> 01:20:18,000
+Try this on your own, or should I just walk through it right now?
+
+725
+01:20:18,000 --> 01:20:22,000
+Well, I've given you… I'm gonna walk through this one right now
+
+726
+01:20:22,000 --> 01:20:26,000
+So if I saw this on an exam
+
+727
+01:20:26,000 --> 01:20:31,000
+Now watch my time here.
+
+728
+01:20:31,000 --> 01:20:43,000
+So if I were to see this on exam, I would probably because I think of it like this draw my tree.
+
+729
+01:20:43,000 --> 01:20:44,000
+8
+
+730
+01:20:44,000 --> 01:20:52,000
+5… 6. Now it says insert one into this heap.
+
+731
+01:20:52,000 --> 01:20:54,000
+And
+
+732
+01:20:54,000 --> 01:21:04,000
+And then show the list after each swap. Okay, so first thing I know is I put the one in the next open spot.
+
+733
+01:21:04,000 --> 01:21:07,000
+That the next open spot
+
+734
+01:21:07,000 --> 01:21:10,000
+And then I bubble it up.
+
+735
+01:21:10,000 --> 01:21:12,000
+So
+
+736
+01:21:12,000 --> 01:21:18,000
+First thing I'm going to do, I'm going to write down the list after I put
+
+737
+01:21:18,000 --> 01:21:25,000
+the one in there, two, four, three, eight, five, six, one
+
+738
+01:21:25,000 --> 01:21:28,000
+And then
+
+739
+01:21:28,000 --> 01:21:35,000
+I bubble it up and I check and I see is one for my bubble up is one smaller than 3. Yes
+
+740
+01:21:35,000 --> 01:21:45,000
+So I'm going to swap these. So I'm going to rewrite my list two, four, one, eight, five, six, three
+
+741
+01:21:45,000 --> 01:21:48,000
+And this basically puts 1 here and three here
+
+742
+01:21:48,000 --> 01:21:57,000
+And then I'm going to check one with its parent. One is smaller than two, so I'm going to swap those.
+
+743
+01:21:57,000 --> 01:22:10,000
+That's my 1, 2, and also rewrite this. So I have 1, 4, 2, 8, 5, 6, 3.
+
+744
+01:22:10,000 --> 01:22:13,000
+And I think
+
+745
+01:22:13,000 --> 01:22:18,000
+That is it.
+
+746
+01:22:18,000 --> 01:22:31,000
+Okay. Makes sense. Any questions?
+
+747
+01:22:31,000 --> 01:22:36,000
+Now, if we were to
+
+748
+01:22:36,000 --> 01:22:50,000
+remove the men
+
+749
+01:22:50,000 --> 01:22:57,000
+Okay, so now I'm going to do the remove from this, and this will give us our bubble dome.
+
+750
+01:22:57,000 --> 01:23:02,000
+So to
+
+751
+01:23:02,000 --> 01:23:07,000
+I'm just gonna redraw it here that we have one
+
+752
+01:23:07,000 --> 01:23:11,000
+Or two, eight
+
+753
+01:23:11,000 --> 01:23:14,000
+5
+
+754
+01:23:14,000 --> 01:23:23,000
+3. And the first one would be 1, 4, 2, 8, 5, 6, 3.
+
+755
+01:23:23,000 --> 01:23:26,000
+Okay, so if I'm going to remove the men
+
+756
+01:23:26,000 --> 01:23:30,000
+I'm going to take the one out
+
+757
+01:23:30,000 --> 01:23:36,000
+And save it over here to
+
+758
+01:23:36,000 --> 01:23:39,000
+return later.
+
+759
+01:23:39,000 --> 01:23:44,000
+And I'm going to take the last item here, and I'm going to put it at the root.
+
+760
+01:23:44,000 --> 01:23:50,000
+So now I have to rewrite my list here
+
+761
+01:23:50,000 --> 01:23:55,000
+3, 4, 2, 8, 5, 6
+
+762
+01:23:55,000 --> 01:24:01,000
+And then I'm going to bubble my three down.
+
+763
+01:24:01,000 --> 01:24:10,000
+So I check three. I say, okay, do I have any children that are smaller than three
+
+764
+01:24:10,000 --> 01:24:15,000
+Yes, I do. And I am going to swap with the smallest child.
+
+765
+01:24:15,000 --> 01:24:26,000
+So three, I check with four, three is up with three is not. Three is smaller than four. Not going to swap it, but three is smaller than
+
+766
+01:24:26,000 --> 01:24:31,000
+2 is smaller than 3, so we're going to swap it.
+
+767
+01:24:31,000 --> 01:24:34,000
+2, 3
+
+768
+01:24:34,000 --> 01:24:42,000
+And I got to update my list over here. I swapped two and three around, so two, four, three, eight, five, six
+
+769
+01:24:42,000 --> 01:24:45,000
+And then
+
+770
+01:24:45,000 --> 01:24:47,000
+I check three.
+
+771
+01:24:47,000 --> 01:24:50,000
+I check its child six
+
+772
+01:24:50,000 --> 01:24:53,000
+is
+
+773
+01:24:53,000 --> 01:24:57,000
+Bigger than three, so 3 is in the right spot.
+
+774
+01:24:57,000 --> 01:24:59,000
+No more bubble time.
+
+775
+01:24:59,000 --> 01:25:05,000
+Okay.
+
+776
+01:25:05,000 --> 01:25:07,000
+Okay, bubble up, bubble down, all good.
+
+777
+01:25:07,000 --> 01:25:11,000
+Any… anyone else have questions on bubble up, bubble down?
+
+778
+01:25:11,000 --> 01:25:17,000
+I think the trickiest thing is really just I personally
+
+779
+01:25:17,000 --> 01:25:19,000
+If I'm looking at a list
+
+780
+01:25:19,000 --> 01:25:36,000
+I find it hard to kind of keep track of the tree structure and which ones I flip around here. I find it easier to put it into a tree. and do my comparisons, and then just rewrite the list from there.
+
+781
+01:25:36,000 --> 01:25:46,000
+Okay, so that's our bubble up and our bubble down. When we insert into the heat or remove something from the heat, we're going to bubble up, we're going to bubble down.
+
+782
+01:25:46,000 --> 01:25:58,000
+When we bubble down, you start at the root and go down as long as we need to. And our bubble up, we start at the end and bubble up as far as we need to.
+
+783
+01:25:58,000 --> 01:26:03,000
+The other place where we saw
+
+784
+01:26:03,000 --> 01:26:09,000
+The other place where we saw
+
+785
+01:26:09,000 --> 01:26:12,000
+Our bubble up and bubble down stuff.
+
+786
+01:26:12,000 --> 01:26:19,000
+Is the EEPHY
+
+787
+01:26:19,000 --> 01:26:21,000
+Turn
+
+788
+01:26:21,000 --> 01:26:23,000
+A list
+
+789
+01:26:23,000 --> 01:26:27,000
+into a heat
+
+790
+01:26:27,000 --> 01:26:31,000
+Okay, so the other piece
+
+791
+01:26:31,000 --> 01:26:40,000
+Where we use bubble up and bubble down where we do our FEPA file, which is really take a list and turn this into a
+
+792
+01:26:40,000 --> 01:27:01,000
+And if we
+
+793
+01:27:01,000 --> 01:27:10,000
+I'm back.
+
+794
+01:27:10,000 --> 01:27:13,000
+Maybe I've lost it. Maybe it's
+
+795
+01:27:13,000 --> 01:27:22,000
+is the time. Okay
+
+796
+01:27:22,000 --> 01:27:30,000
+Let's
+
+797
+01:27:30,000 --> 01:27:41,000
+Trying to list into a heap. So here.
+
+798
+01:27:41,000 --> 01:27:43,000
+Let's do
+
+799
+01:27:43,000 --> 01:27:47,000
+this thing. Yeah, okay.
+
+800
+01:27:47,000 --> 01:27:54,000
+So we have a list, 9, 7, 5, 3, 1, 8.
+
+801
+01:27:54,000 --> 01:27:55,000
+Okay.
+
+802
+01:27:55,000 --> 01:27:59,000
+and I feel like
+
+803
+01:27:59,000 --> 01:28:02,000
+It kind of
+
+804
+01:28:02,000 --> 01:28:05,000
+When we oh
+
+805
+01:28:05,000 --> 01:28:09,000
+Y'all knew it was going on.
+
+806
+01:28:09,000 --> 01:28:15,000
+Okay, let me, let me see if I can get this back.
+
+807
+01:28:15,000 --> 01:28:18,000
+Okay…
+
+808
+01:28:18,000 --> 01:28:40,000
+22
+
+809
+01:28:40,000 --> 01:28:45,000
+Okay
+
+810
+01:28:45,000 --> 01:28:54,000
+Where did I go?
+
+811
+01:28:54,000 --> 01:29:02,000
+Where's
+
+812
+01:29:02,000 --> 01:29:06,000
+I was not sure where to go?
+
+813
+01:29:06,000 --> 01:29:15,000
+Oh, come on
+
+814
+01:29:15,000 --> 01:29:17,000
+We're too fragile
+
+815
+01:29:17,000 --> 01:29:44,000
+Come on back
+
+816
+01:29:44,000 --> 01:29:46,000
+Why is it
+
+817
+01:29:46,000 --> 01:29:56,000
+Showing
+
+818
+01:29:56,000 --> 01:30:04,000
+Every once in a while I think, oh, it must be time to to get a new iPad because the connector is a little
+
+819
+01:30:04,000 --> 01:30:15,000
+wonky and a little finicky, and then it starts behaving, see? Like, I just had to threaten to get a new one, and then it starts behaving, and then it behaves well for a couple of weeks until,
+
+820
+01:30:15,000 --> 01:30:19,000
+I don't know, I guess it loses attention or something. Okay
+
+821
+01:30:19,000 --> 01:30:26,000
+We have our Keepify. We are turning this into a heap. So this is where we start to think about like
+
+822
+01:30:26,000 --> 01:30:32,000
+Do we do… do we… so we know we're going to use bubble up and bubble down
+
+823
+01:30:32,000 --> 01:30:38,000
+Or let me say this. We can use bubble up or bubble down to turn our list into a heap
+
+824
+01:30:38,000 --> 01:30:41,000
+But we're not gonna hit every single note.
+
+825
+01:30:41,000 --> 01:30:45,000
+And is that… is this part of your question?
+
+826
+01:30:45,000 --> 01:30:49,000
+Sorry.
+
+827
+01:30:49,000 --> 01:30:57,000
+Oh,
+
+828
+01:30:57,000 --> 01:31:00,000
+We can
+
+829
+01:31:00,000 --> 01:31:08,000
+Wait, wait, wait.
+
+830
+01:31:08,000 --> 01:31:18,000
+Yes. So okay, yeah. So I am saying we are going to turn this list into a heap. And I was going to walk through it
+
+831
+01:31:18,000 --> 01:31:24,000
+doing that. And this process in general is called HEPA 5.
+
+832
+01:31:24,000 --> 01:31:37,000
+When you come across HEPA-fi in general, what that means is take a list and turn it into a heap by rearranging the values in it. And Python has the heapify function
+
+833
+01:31:37,000 --> 01:31:38,000
+that does this for you
+
+834
+01:31:38,000 --> 01:31:45,000
+So we're going to walk through what the algorithm is. But Python heapify does do it for you. So same thing.
+
+835
+01:31:45,000 --> 01:31:48,000
+Is that, yeah, okay.
+
+836
+01:31:48,000 --> 01:31:56,000
+So of course, I think of it as a tree because
+
+837
+01:31:56,000 --> 01:31:59,000
+It's easier for me
+
+838
+01:31:59,000 --> 01:32:02,000
+So
+
+839
+01:32:02,000 --> 01:32:04,000
+Our algorithm
+
+840
+01:32:04,000 --> 01:32:08,000
+We can do this, and I got to think through and make sure I say it the right way.
+
+841
+01:32:08,000 --> 01:32:10,000
+We can do this two ways.
+
+842
+01:32:10,000 --> 01:32:13,000
+We can either
+
+843
+01:32:13,000 --> 01:32:17,000
+Move
+
+844
+01:32:17,000 --> 01:32:28,000
+Backwards, I'm gonna… now, because I'm thinking about it, I'm gonna say… I'm gonna say it the wrong way, so I'm gonna look at my notes. We can… we can use either bubble up or bubble down
+
+845
+01:32:28,000 --> 01:32:31,000
+And we move
+
+846
+01:32:31,000 --> 01:32:35,000
+Through our indexes
+
+847
+01:32:35,000 --> 01:32:40,000
+Accordingly.
+
+848
+01:32:40,000 --> 01:32:44,000
+We go backwards. As we go backwards
+
+849
+01:32:44,000 --> 01:32:47,000
+We're going to bubble down.
+
+850
+01:32:47,000 --> 01:32:52,000
+So
+
+851
+01:32:52,000 --> 01:32:57,000
+Backwards.
+
+852
+01:32:57,000 --> 01:33:02,000
+Bubble down
+
+853
+01:33:02,000 --> 01:33:04,000
+Or
+
+854
+01:33:04,000 --> 01:33:06,000
+Forwards
+
+855
+01:33:06,000 --> 01:33:15,000
+Is that right? I know. We were talking about this the other day. That's fine.
+
+856
+01:33:15,000 --> 01:33:18,000
+Yeah.
+
+857
+01:33:18,000 --> 01:33:31,000
+Backwards bubble down. And I'm going to just leave this because I don't want to confuse anyone. This is the conventional way. So basically what we're going to do is we're going to start at the end of our list
+
+858
+01:33:31,000 --> 01:33:35,000
+And we are going to bubble things down.
+
+859
+01:33:35,000 --> 01:33:40,000
+And by bubbling all of these items down
+
+860
+01:33:40,000 --> 01:33:47,000
+We're going to end up with a list that is now a
+
+861
+01:33:47,000 --> 01:33:48,000
+But
+
+862
+01:33:48,000 --> 01:33:54,000
+If we start here, there's nowhere to bubble down, right? It's the leaf.
+
+863
+01:33:54,000 --> 01:34:00,000
+We go here, there's nowhere to bubble down to leave. So instead, we're going to start
+
+864
+01:34:00,000 --> 01:34:02,000
+Halfway through
+
+865
+01:34:02,000 --> 01:34:03,000
+Our list
+
+866
+01:34:03,000 --> 01:34:07,000
+because half of our list
+
+867
+01:34:07,000 --> 01:34:16,000
+because of the characteristics, this binary tree, because the characteristics of our binary tree, half of the nodes are always going to be leaves.
+
+868
+01:34:16,000 --> 01:34:20,000
+That's our bottom line here.
+
+869
+01:34:20,000 --> 01:34:28,000
+So we start halfway through. That means we start at the first node that is not a leaf.
+
+870
+01:34:28,000 --> 01:34:32,000
+And we bubble this down
+
+871
+01:34:32,000 --> 01:34:37,000
+So we say, okay, is 5 smaller than 8?
+
+872
+01:34:37,000 --> 01:34:42,000
+Yes, it is, because it's a minheep, we leave it in place.
+
+873
+01:34:42,000 --> 01:34:46,000
+Then we go to the next one is seven smaller than
+
+874
+01:34:46,000 --> 01:34:57,000
+1 or 3, now it's bigger. I gotta bubble something up. I'm going to do a swap here. What do I swap
+
+875
+01:34:57,000 --> 01:35:02,000
+Yeah, I'm going to swap it with the smaller child.
+
+876
+01:35:02,000 --> 01:35:06,000
+So I'm going to put the 7 here and I'm going to put the one here.
+
+877
+01:35:06,000 --> 01:35:14,000
+And seven, I'm going to bubble it down as far as it can go. It's already at the bottom, so we stop there.
+
+878
+01:35:14,000 --> 01:35:20,000
+And then this was this place. So now I go up here, which is our root.
+
+879
+01:35:20,000 --> 01:35:26,000
+I say, is I'm I try to bubble 9 down
+
+880
+01:35:26,000 --> 01:35:34,000
+Is 9 smaller? No, it's not. So I choose the smaller child, and I swap
+
+881
+01:35:34,000 --> 01:35:39,000
+Put 9 here. I put one here
+
+882
+01:35:39,000 --> 01:35:46,000
+And I'm going to continue to bubble nine down. 9 has children three and seven
+
+883
+01:35:46,000 --> 01:35:51,000
+Three is the smallest child, so I'm going to swap
+
+884
+01:35:51,000 --> 01:35:58,000
+So I got 3 here and 9 here. And at this point my
+
+885
+01:35:58,000 --> 01:36:03,000
+my list now looks like
+
+886
+01:36:03,000 --> 01:36:07,000
+3
+
+887
+01:36:07,000 --> 01:36:08,000
+9
+
+888
+01:36:08,000 --> 01:36:16,000
+7… 8.
+
+889
+01:36:16,000 --> 01:36:19,000
+1, 3, 5
+
+890
+01:36:19,000 --> 01:36:24,000
+9, 7, 8. Okay, so that so I've bubbled it down
+
+891
+01:36:24,000 --> 01:36:42,000
+Yeah.
+
+892
+01:36:42,000 --> 01:36:59,000
+Okay, so so here we went to 5 these when we started here, there was nowhere to go. So we didn't do anything. 5. 5 is already smaller than the child, so we didn't do anything. We went to 7
+
+893
+01:36:59,000 --> 01:37:06,000
+We found that we ended up swapping 7 with the one, 7 bubbled down
+
+894
+01:37:06,000 --> 01:37:15,000
+And in effect, one bubbled up
+
+895
+01:37:15,000 --> 01:37:18,000
+Okay, so the and then so seven bubbled down
+
+896
+01:37:18,000 --> 01:37:23,000
+And one ended up here, and then, okay, then
+
+897
+01:37:23,000 --> 01:37:27,000
+We didn't do anything else with one right then. We then went to nine
+
+898
+01:37:27,000 --> 01:37:30,000
+And when 9 bubbled down
+
+899
+01:37:30,000 --> 01:37:32,000
+It ended up bubbling one up
+
+900
+01:37:32,000 --> 01:37:36,000
+Yeah, that was the step.
+
+901
+01:37:36,000 --> 01:37:37,000
+Yeah.
+
+902
+01:37:37,000 --> 01:37:40,000
+So
+
+903
+01:37:40,000 --> 01:37:45,000
+Are we on time? Yeah, so when we bubble the nine down
+
+904
+01:37:45,000 --> 01:37:48,000
+One happened to bubble up.
+
+905
+01:37:48,000 --> 01:37:53,000
+But what we want to focus on is the nine going down.
+
+906
+01:37:53,000 --> 01:37:56,000
+So
+
+907
+01:37:56,000 --> 01:38:00,000
+Couple observations here. So this is
+
+908
+01:38:00,000 --> 01:38:04,000
+O of N.
+
+909
+01:38:04,000 --> 01:38:06,000
+Of then
+
+910
+01:38:06,000 --> 01:38:09,000
+And we
+
+911
+01:38:09,000 --> 01:38:19,000
+I think we talked about this a little bit, because it looks like O of N log N
+
+912
+01:38:19,000 --> 01:38:22,000
+And I say it looks like, oh, of n log n
+
+913
+01:38:22,000 --> 01:38:26,000
+Because if we have n items in our list
+
+914
+01:38:26,000 --> 01:38:31,000
+And even if we cut the list in half, that's still n over 2.
+
+915
+01:38:31,000 --> 01:38:37,000
+And each of these items, each of these elements bubbles
+
+916
+01:38:37,000 --> 01:38:52,000
+Bubbles down. You can imagine, let's say worst case scenario. This bubbles all the way down to the bottom. This bubbles all the way down to the bottom. This bubbles all the way down to the bottom. What's a runtime of a bubble down operation?
+
+917
+01:38:52,000 --> 01:38:54,000
+In the worst case
+
+918
+01:38:54,000 --> 01:38:58,000
+We start at the root and go all the way down.
+
+919
+01:38:58,000 --> 01:39:01,000
+And it's going to be log n
+
+920
+01:39:01,000 --> 01:39:05,000
+Because it's a complete binary tree.
+
+921
+01:39:05,000 --> 01:39:09,000
+So we could argue that this is n log n
+
+922
+01:39:09,000 --> 01:39:14,000
+Are y'all with me?
+
+923
+01:39:14,000 --> 01:39:18,000
+And it's not false, but this is a higher bound than we need.
+
+924
+01:39:18,000 --> 01:39:22,000
+It's really closer to O .
+
+925
+01:39:22,000 --> 01:39:24,000
+That's O of N.
+
+926
+01:39:24,000 --> 01:39:32,000
+Because once we
+
+927
+01:39:32,000 --> 01:39:33,000
+the
+
+928
+01:39:33,000 --> 01:39:35,000
+As we get
+
+929
+01:39:35,000 --> 01:39:37,000
+Because it's a binary tree.
+
+930
+01:39:37,000 --> 01:39:39,000
+Every
+
+931
+01:39:39,000 --> 01:39:45,000
+level up in the tree we go, we're cutting the number of nodes in half
+
+932
+01:39:45,000 --> 01:39:50,000
+And so this is only
+
+933
+01:39:50,000 --> 01:39:59,000
+This is half the number of nodes from here, half the number of nodes from here, and so on. And as it turns out
+
+934
+01:39:59,000 --> 01:40:12,000
+We have fewer and fewer nodes that actually have anywhere to go. And as we get further up, there's fewer, less fewer levels that it needs to go into.
+
+935
+01:40:12,000 --> 01:40:20,000
+You can get a
+
+936
+01:40:20,000 --> 01:40:32,000
+a tighter bound. Does anyone want to see the summation for this worked out the summation. You want. You're curious now. Yeah. Okay, I'm going to write out the summation. This is not for the test.
+
+937
+01:40:32,000 --> 01:40:35,000
+But if you were to
+
+938
+01:40:35,000 --> 01:40:42,000
+Actually write out the summation
+
+939
+01:40:42,000 --> 01:40:46,000
+To calculate the bond
+
+940
+01:40:46,000 --> 01:40:49,000
+We'll log in
+
+941
+01:40:49,000 --> 01:40:55,000
+And over to the H plus 1.
+
+942
+01:40:55,000 --> 01:40:57,000
+times 8
+
+943
+01:40:57,000 --> 01:41:02,000
+And I will answer questions for this, but I'm not going to go through it.
+
+944
+01:41:02,000 --> 01:41:04,000
+But if anyone's curious
+
+945
+01:41:04,000 --> 01:41:06,000
+I will
+
+946
+01:41:06,000 --> 01:41:17,000
+Answer some more questions on it
+
+947
+01:41:17,000 --> 01:41:20,000
+So this is
+
+948
+01:41:20,000 --> 01:41:24,000
+This is the summation that we would get
+
+949
+01:41:24,000 --> 01:41:30,000
+In order to that would that calculates out to O of N
+
+950
+01:41:30,000 --> 01:41:39,000
+And what this looks like is the number, this is this here is you're going to sum the work done
+
+951
+01:41:39,000 --> 01:41:42,000
+over all of the levels of the tree
+
+952
+01:41:42,000 --> 01:41:45,000
+So this is
+
+953
+01:41:45,000 --> 01:41:52,000
+Level 0. This is the bottom level of the tree, log N. If you can have log n levels.
+
+954
+01:41:52,000 --> 01:41:55,000
+And the amount of work
+
+955
+01:41:55,000 --> 01:41:59,000
+We do at each level of the tree.
+
+956
+01:41:59,000 --> 01:42:10,000
+This is going to be the This is the number of nodes in the tree.
+
+957
+01:42:10,000 --> 01:42:13,000
+This is the number of nodes in the tree, and we divide it by
+
+958
+01:42:13,000 --> 01:42:17,000
+Two, every time we go up a level
+
+959
+01:42:17,000 --> 01:42:22,000
+And this is the amount of work that we do at
+
+960
+01:42:22,000 --> 01:42:25,000
+The amount of
+
+961
+01:42:25,000 --> 01:42:29,000
+The maximum amount of work
+
+962
+01:42:29,000 --> 01:42:31,000
+number of swats with the faculty
+
+963
+01:42:31,000 --> 01:42:42,000
+You're not into your life.
+
+964
+01:42:42,000 --> 01:42:58,000
+Right. Because as you come down here. Because we're bubbling down, the lower you are to the bottom of the tree, the fewer swaps we're going to have to make. Because if you're here, you're never going to have to make more than one swap.
+
+965
+01:42:58,000 --> 01:43:03,000
+But if you're here, you might have to make login as well.
+
+966
+01:43:03,000 --> 01:43:06,000
+So, but because
+
+967
+01:43:06,000 --> 01:43:09,000
+But closer to the root of the tree we are.
+
+968
+01:43:09,000 --> 01:43:21,000
+The fewer nodes we have, we get the root, you only have one node, and that's the longest. That's the most amount of work you might have to do. Most number of bubble downs you might have to do.
+
+969
+01:43:21,000 --> 01:43:25,000
+As you're closer to the bottom of the tree, we have more nodes
+
+970
+01:43:25,000 --> 01:43:32,000
+But there's only so many swaps you can do because you're almost at the bottom.
+
+971
+01:43:32,000 --> 01:43:39,000
+You're nodding, and I think I've lost a couple people. That's okay, estimation. You do not care.
+
+972
+01:43:39,000 --> 01:43:43,000
+Not important, but it is. That is how you then
+
+973
+01:43:43,000 --> 01:43:44,000
+If we were to
+
+974
+01:43:44,000 --> 01:43:49,000
+go through the math to get all of them. Let me stop for a second because it is
+
+975
+01:43:49,000 --> 01:43:52,000
+like, 17 already.
+
+976
+01:43:52,000 --> 01:43:57,000
+Anyone have other questions or other things too?
+
+977
+01:43:57,000 --> 01:44:07,000
+I say I will address this question. Greater is grading A5 right now
+
+978
+01:44:07,000 --> 01:44:21,000
+And A2, I know I keep saying I'm almost done. I will just pull the trigger on A2. I've been double checking some things on A2. I will just pull the trigger and let it go so y'all have A2 breaks.
+
+979
+01:44:21,000 --> 01:44:24,000
+Sorry about that. That's me. I keep on
+
+980
+01:44:24,000 --> 01:44:26,000
+Trying to
+
+981
+01:44:26,000 --> 01:44:28,000
+Meet something.
+
+982
+01:44:28,000 --> 01:44:33,000
+Probably not important
+
+983
+01:44:33,000 --> 01:44:35,000
+Other questions.
+
+984
+01:44:35,000 --> 01:44:39,000
+Would you post this notes on Canvas
+
+985
+01:44:39,000 --> 01:44:41,000
+Yes, I will post
+
+986
+01:44:41,000 --> 01:44:49,000
+Outpost. I have
+
+987
+01:44:49,000 --> 01:44:50,000
+cheat sheet
+
+988
+01:44:50,000 --> 01:44:55,000
+that I will share with y'all
+
+989
+01:44:55,000 --> 01:45:03,000
+I've had I had Claude crawl my notes and generate something. I don't love it, but it is, you know.
+
+990
+01:45:03,000 --> 01:45:11,000
+It's okay. It's okay. All the things are there. I will give it to you if you want it.
+
+991
+01:45:11,000 --> 01:45:16,000
+And then I will put the scribbles from class today as well on canvas.
+
+992
+01:45:16,000 --> 01:45:21,000
+Did you mean that for the, like, the hash tables and the dive shop part? The clot? No.
+
+993
+01:45:21,000 --> 01:45:22,000
+Sorry?
+
+994
+01:45:22,000 --> 01:45:28,000
+Did you mean, like, the cloud notes for the, the hash tables and the Dijkstra part, or which part were you talking about that?
+
+995
+01:45:28,000 --> 01:45:44,000
+Oh, no, sorry, you may or may not be able to tell online. I'm so sorry, I didn't think about this. I have a few pieces of paper that I've been going through today to try to just with topics on it
+
+996
+01:45:44,000 --> 01:45:48,000
+So that I can
+
+997
+01:45:48,000 --> 01:45:51,000
+Yes.
+
+998
+01:45:51,000 --> 01:46:04,000
+There's topics, topics, topics of what we covered in the past half day. So you can, you have not seen them or the half quarter. You may not have seen them, but that's what I was saying. I would put on Canvas for you as well.
+
+999
+01:46:04,000 --> 01:46:07,000
+Okay, yeah, that would be appreciated. Thank you.
+
+1000
+01:46:07,000 --> 01:46:10,000
+I'll give it to you, just a little caveat that it's not
+
+1001
+01:46:10,000 --> 01:46:12,000
+It's not
+
+1002
+01:46:12,000 --> 01:46:17,000
+Not that interesting, but it's not that bad. And then I will put the scribbles from today, too.
+
+1003
+01:46:17,000 --> 01:46:19,000
+Great, thank you.
+
+1004
+01:46:19,000 --> 01:46:33,000
+And I did tell someone I am looking for the digital file of the exam from last year. And when I find that, I will share it with you so you can look at it. I just it would sound a different machine.
+
+1005
+01:46:33,000 --> 01:46:35,000
+And it's not in cannabis. So
+
+1006
+01:46:35,000 --> 01:46:37,000
+I have to dig it.
+
+1007
+01:46:37,000 --> 01:46:45,000
+If I can find it, y'all can have it. Wednesday, in class right here
+
+1008
+01:46:45,000 --> 01:46:58,000
+Hello, Professor. What's the topic of the final exam? It contains, like, a read list which before the mid-exam, or only the topics today review
+
+1009
+01:46:58,000 --> 01:47:04,000
+It is primarily the second half of the quarter, but because it
+
+1010
+01:47:04,000 --> 01:47:11,000
+It encompasses the first half of the quarter, you know, things will, but it will focus primarily on the second half.
+
+1011
+01:47:11,000 --> 01:47:13,000
+Okay, thank you.
+
+1012
+01:47:13,000 --> 01:47:17,000
+Yeah, and that's what you were going to ask too, right?
+
+1013
+01:47:17,000 --> 01:47:21,000
+Same time. Same time, 4:30 right here.
+
+1014
+01:47:21,000 --> 01:47:23,000
+Last class of the quarter
+
+1015
+01:47:23,000 --> 01:47:25,000
+Of question
+
+1016
+01:47:25,000 --> 01:47:26,000
+Yeah.
+
+1017
+01:47:26,000 --> 01:47:40,000
+So, I want to know… I'm gonna need to go to part of the exam. I say it's 120 in the canvas, so it should be 100 or 110 points
+
+1018
+01:47:40,000 --> 01:47:54,000
+Yes. One or the other. If the test is 100 points, I will scale it to 120.
+
+1019
+01:47:54,000 --> 01:47:56,000
+Does that answer your question?
+
+1020
+01:47:56,000 --> 01:47:59,000
+I didn't hear that. Can I say
+
+1021
+01:47:59,000 --> 01:48:10,000
+If it is if the test is 100 points, I will scale it to 120.
+
+1022
+01:48:10,000 --> 01:48:11,000
+Yeah.
+
+1023
+01:48:11,000 --> 01:48:14,000
+Okay, thank you.
+
+1024
+01:48:14,000 --> 01:48:19,760
+While watching the record
+

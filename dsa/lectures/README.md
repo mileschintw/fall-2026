@@ -21,6 +21,7 @@ Panopto folder：`Autumn 2026 - EE P 590 A Au 26`（`9b12e253-ce65-412c-837a-b4d
 | 2026-11-23（一） | EEP 590A: Class Meeting（Panopto 預設標題；Module 5 Hashtables，Class 14） | a0beb1cc-fc97-40b3-b6b6-b50c00308b12 | 102 min | 1109 |
 | 2026-11-30（一） | Graphs [Mon, Class 15] | 34df1ed6-9179-4f96-9de8-b51300315f01 | 103 min | 845 |
 | 2026-12-02（三） | Graphs, Djikstra [Wed, Class 16] | f3e364bc-582a-4668-8ce8-b515003371b0 | 111 min | 908 |
+| 2026-12-07（一） | Review [Monday, Class 17] | eb7d8853-96bd-405d-bb5e-b51a002fe6d3 | 108 min | 1024 |
 
 - Class 1 在 Panopto 的 StartTime 是 10/02，應是上傳時間；上課日以 Canvas Module 0 與 BOOTSTRAP 為準（9/30）。
 - 資料夾內另有一支 9 秒的「EEP 590A: Class Meeting」（`0c21a835-…`），是空錄影，忽略。
@@ -33,3 +34,4 @@ Panopto folder：`Autumn 2026 - EE P 590 A Au 26`（`9b12e253-ce65-412c-837a-b4d
 - Class 14（11/23）的字幕從 00:05:08 才開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:47:32 計。11/24 抓取時 Canvas 還沒掛這支錄影。同一次抓取另回傳 11/11 的空錄影 `e0a2fda0-…`（字幕 0 bytes），已丟棄。11/25（三）感恩節停課，老師說不錄補課影片。
 - Class 15（11/30）的字幕從 00:01:10 開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:44:25 計。這天因天氣和交通改成線上上課，12/7 回教室。12/1 抓取時同時回傳 11/11 的空錄影 `e0a2fda0-…`（字幕 0 bytes），已丟棄。講義 `EE590a_Class_2026-11-30_Mon_graphs_1_representations_and_BFS_student_copy.pdf`（file 156855538）已掛在 Module 8: Graphs。
 - Class 16（12/2）的字幕從 00:04:35 開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:55:46 計。Panopto 標題把 Dijkstra 拼成「Djikstra」。12/3 抓取時同時回傳 11/11 的空錄影 `e0a2fda0-…`（字幕 0 bytes），已丟棄。12/3 10:10 AM PT 查 Canvas Module 8 還沒有這堂的講義，所以沒有 `slides.txt`。
+- Class 17（12/7，期末複習）的字幕從 00:06:44 開始，第一句同樣是 Panopto 插入的中文說明；長度以最後一句 01:48:19 計（錄影 Duration 6500 秒）。Panopto 上 12/7 另有四支 8–84 秒的「EEP 590A: Class Meeting」（`f56a101b-…`、`c0e720b8-…`、`10fb589e-…`、`b920516a-…`），都是空錄影；其中 `10fb589e-…`（84 秒）超過 `panopto.js` 的 60 秒門檻，會用同一個日期 key 蓋掉複習課，抓取時要把它（和 11/11 的 `e0a2fda0-…`）放進 `SKIP_IDS`。Canvas 的 Panopto 連結 id `1186d202-…` 不是 Panopto 的 delivery id。講義：Module 9 的 `EE 590a Final exam review cheat sheet.pdf`（file 157242058）→ `slides.txt`；`Review_scribbles.pdf`（file 157242705，手寫板書）→ `scribbles.txt`。

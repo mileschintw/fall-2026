@@ -1,0 +1,573 @@
+=== p1 ===
+EE 590a: Final exam review cheat sheet 
+Dec 7, 2026   ·   Adrienne 
+What the final asks 
+The final is on paper, without AI. It asks you to do three things: trace an algorithm by hand,
+write a short function, and say what an operation costs and why. This sheet covers the
+second half of the quarter (heaps, hash tables and graphs) and the first-half tools they
+rely on. 
+Traces:   write every intermediate state, not just the answer. Partial credit lives in the
+middle steps. 
+Code:   the course's style is dicts and lists (a node dict, a heap list, a graph dict of
+dicts). Write it the way we did in class. 
+Costs:   give the Big-O and the reason in one sentence ("each bubble-down step moves
+down one level, and there are log n levels"). 
+Convention for graph traces:   take neighbors in alphabetical order unless the
+question says otherwise. 
+Open question: [final exam date, time and room]. 
+From the first half, still needed 
+Everything after the midterm is analyzed with Big-O, and heaps are trees. Keep these
+sharp. 
+Big-O, Big-Omega, Big-Theta 
+O(g): an upper bound on growth. Ω(g): a lower bound.   Θ (g): both, so a tight bound. 
+Growth from slow to fast: 1, log n, n, n log n, n², 2ⁿ. 
+Amortized cost: the average over a long run of operations. Doubling an array (or a
+hash table) makes one resize O(n) but each append or put O(1) amortized, because
+the resizes copy 1 + 2 + 4 + ... + n < 2n items in total. 
+Trees 
+Height: edges on the longest path from the root to a leaf. A tree with n nodes has
+height between about log₂ n (bushy) and n − 1 (a line). 
+1 / 17
+
+=== p2 ===
+Traversals: preorder (node, left, right), inorder (left, node, right), postorder (left, right,
+node). Inorder on a BST gives the values sorted. 
+Binary search trees 
+Rule: everything in the left subtree is smaller, everything in the right is larger. 
+Search and insert follow one path from the root: O(height). 
+Delete has three cases: no children (remove it), one child (the child takes its place),
+two children (copy in the successor, the smallest value of the right subtree, then
+delete the successor there). 
+Sorted input makes a line: height n − 1, so every operation is O(n). 
+AVL trees 
+Balance factor = height(left) − height(right). AVL keeps it at −1, 0 or 1 at every node. 
+An insert that breaks it is fixed with one or two rotations at the lowest unbalanced
+node (four cases: LL, RR, LR, RL). 
+Height stays O(log n), about 1.44 log₂ n at worst, so search, insert and delete are O(log
+n). 
+Heaps and priority queues 
+A min-heap is a complete binary tree stored in a list, where every parent is no larger than
+its children. The smallest value is always at index 0. 
+Layout 
+Parent of i: (i − 1) // 2. Children of i: 2i + 1 and 2i + 2. 
+Complete: every level is full except the last, which fills from the left. So the height is
+about log₂ n. 
+A heap is not sorted. Siblings can be in either order. 
+Algorithms: the steps, then the Python 
+Bubble up   (a value that may be smaller than its parent) 
+Algorithm 
+1.   Start at index i. 
+2.   While i isn't the root and the value at i is smaller than its parent at (i − 1) // 2: swap
+them, and move i up to the parent. 
+3.   Stop at the root, or when the parent is no larger. 
+2 / 17
+
+=== p3 ===
+Python 
+def bubble_up(a, i):
+while i > 0:
+parent = (i - 1) // 2
+if a[parent] <= a[i]:
+return
+a[i], a[parent] = a[parent], a[i]
+i = parent 
+Bubble down   (a value that may be larger than its children) 
+Algorithm 
+1.   Start at index i. 
+2.   Find the smaller of i's children, at 2i + 1 and 2i + 2 (only those that exist). 
+3.   If that child is smaller than the value at i, swap them, move i down to the child, and
+repeat from step 2. 
+4.   Stop when i has no children, or neither child is smaller. 
+Python 
+def bubble_down(a, i):
+n = len(a)
+while True:
+left, right = 2 * i + 1, 2 * i + 2
+smallest = i
+if left < n and a[left] < a[smallest]:
+smallest = left
+if right < n and a[right] < a[smallest]:
+smallest = right
+if smallest == i:
+return
+a[i], a[smallest] = a[smallest], a[i]
+i = smallest 
+Insert   (O(log n)) 
+Algorithm 
+1.   Append the value to the end of the list. 
+2.   Bubble up from the last index. 
+Python 
+3 / 17
+
+=== p4 ===
+def heap_insert(a, x):
+a.append(x)
+bubble_up(a, len(a) - 1) 
+Remove the min   (O(log n)) 
+Algorithm 
+1.   If the heap is empty, raise an error. 
+2.   Save the value at index 0: it's the smallest. 
+3.   Pop the last value off the end. If anything is left, put it at index 0 and bubble down
+from 0. 
+4.   Return the saved value. 
+Python 
+def heap_remove_min(a):
+if not a:
+raise IndexError('remove from an empty heap')
+smallest = a[0]
+last = a.pop()
+if a:
+a[0] = last
+bubble_down(a, 0)
+return smallest 
+Build a heap from a list   (O(n), not O(n log n): most nodes are near the bottom and barely
+move) 
+Algorithm 
+1.   Leaves are already heaps, so skip them. 
+2.   Bubble down every non-leaf, from index n // 2 − 1 back to index 0. 
+Python 
+def build_heap(a):
+for i in range(len(a) // 2 - 1, -1, -1):
+bubble_down(a, i) 
+Why it's O(n), not O(n log n) 
+The nodes that can bubble far are few, and the nodes that are many can barely move. 
+4 / 17
+
+=== p5 ===
+1.   A bubble-down from a node at height h (levels below it) makes at most h swaps.
+Leaves have height 0 and cost nothing. 
+2.   A complete tree with n nodes has about n / 2^(h+1) nodes at height h: n/2 leaves, n/4
+one level up, n/8 the next, and one root at height log₂ n. 
+3.   Add up nodes × swaps over every height: 
+\text{total} \le \sum_{h=0}^{\log_2 n} \frac{n}{2^{h+1}} \cdot h = \frac{n}
+{2} \sum_{h=0}^{\log_2 n} \frac{h}{2^h} 
+4.   That sum is below 2 for any n. Write S = 1/2 + 2/4 + 3/8 + 4/16 + ... Then S/2 = 1/4 + 2/8 +
+3/16 + ..., and subtracting gives S/2 = 1/2 + 1/4 + 1/8 + ... = 1, so S = 2. 
+5.   So the total is at most (n/2) · 2 = n swaps: O(n). 
+"n/2 nodes, each up to log n swaps" gives O(n log n). That's true but loose: it charges
+every node the root's price. 
+A check with n = 15 (four full levels). Building with 15 inserts flips the costs: bubbling up
+costs a node's depth, and most nodes are deep, so n inserts is   Θ (n log n) in the worst case. 
+Heapsort   (O(n log n)) 
+Algorithm 
+1.   Build a heap from the values. 
+2.   Remove the min n times; the values come out in order. 
+Python 
+def heapsort(values):
+a = list(values)
+build_heap(a)
+return [heap_remove_min(a) for _ in range(len(a))] 
+Top k largest of a stream   (O(n log k), k values in memory) 
+Algorithm 
+Method   Leaves
+(8) 
+Next level
+(4) 
+Next level
+(2) 
+Root
+(1) 
+Most
+swaps 
+Build heap (bubble down, cost =
+height) 
+8 × 0   4 × 1   2 × 2   1 × 3   11 
+15 inserts (bubble up, cost = depth)   8 × 3   4 × 2   2 × 1   1 × 0   34 
+5 / 17
+
+=== p6 ===
+1.   Keep a   min -heap of at most k values. Its root is the smallest of the k best so far: the
+one to beat. 
+2.   For each new value: if the heap has fewer than k values, push it. 
+3.   Otherwise, if it's bigger than the root, replace the root with it and bubble down. 
+4.   At the end, the heap holds the k largest. 
+Python 
+import heapq
+def top_k(values, k):
+heap = []
+for x in values:
+if len(heap) < k:
+heapq.heappush(heap, x)
+elif x > heap[0]:
+heapq.heapreplace(heap, x)   # pop the smallest, push x
+return sorted(heap) 
+Merge k sorted lists   (O(N log k) for N values in all) 
+Algorithm 
+1.   Put the first value of each list in a heap, as (value, which list, position). 
+2.   Pop the smallest entry and output its value. 
+3.   If its list has a next value, push that, with the same list number and the next position. 
+4.   Repeat until the heap is empty. 
+Python 
+def merge_sorted(lists):
+heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
+heapq.heapify(heap)
+out = []
+while heap:
+value, i, j = heapq.heappop(heap)
+out.append(value)
+if j + 1 < len(lists[i]):
+heapq.heappush(heap, (lists[i][j + 1], i, j + 1))
+return out 
+Worked examples 
+6 / 17
+
+=== p7 ===
+Insert 5, 3, 8, 1 into an empty heap: [5], then [3, 5], then [3, 5, 8], then [1, 3, 8, 5] (1 swaps
+past 5, then past 3). 
+Build a heap from [6, 2, 9, 1, 5, 3]: [1, 2, 3, 6, 5, 9]. Remove the min (1): [2, 5, 3, 6, 9]. 
+An updatable priority queue (A6) 
+Entries are [priority, order, item]; ties go to the smaller order, so equal priorities are
+first come, first served. 
+A   position   dict maps each item to its index in the heap. Every swap updates both
+items' positions. 
+Change priority:   look up the index in O(1), change the priority, then bubble up and
+bubble down (only one of them moves it). O(log n). 
+Remove any item:   swap it with the last entry, pop it, then fix the entry that moved in.
+It may need to go   up , not just down. O(log n). 
+Without the position dict, finding an item means scanning the heap: O(n). 
+Python's heapq:   heappush   ,   heappop   ,   heapify   (O(n)),   heapreplace   (pop then push,
+one bubble down),   nlargest   ,   nsmallest   . It's a min-heap only, and it can't change a
+priority. 
+Hash tables 
+A hash table turns a key into a slot number with a hash function, so put, get and delete are
+O(1) on average. The price: collisions to handle, and no order. 
+Hash functions 
+Slot = hash(key) % m, where m is the number of slots (buckets). 
+A good hash function is   consistent   (same key, same value, every time),   spreads keys
+out , and is fast. 
+Keys must be   hashable : numbers, strings and tuples are; lists, dicts and sets aren't,
+because a key that changed would land in the wrong slot. 
+A   collision   is two keys in the same slot. With more possible keys than slots, collisions
+are unavoidable. 
+Separate chaining 
+Each bucket holds a list of (key, value) pairs. Get: compute the bucket, scan its list.
+Put: replace the value if the key is there, else append. 
+Load factor   α   = n / m (items ÷ slots), the average chain length. Cost O(1 +   α ). 
+7 / 17
+
+=== p8 ===
+Resize   when   α   passes a limit (say 1): make about twice as many buckets and re-insert
+every key, because hash(key) % m changes when m does. One resize is O(n);
+amortized, each put stays O(1). 
+Example: keys 10, 22, 31, 4, 15, 28, 17 in 7 buckets (key % 7). Bucket 0: 28. Bucket 1: 22,
+15. Bucket 3: 10, 31, 17. Bucket 4: 4. Buckets 2, 5, 6 empty.   α   = 7/7 = 1. 
+Open addressing with linear probing 
+No chains: one key per slot. On a collision, try the next slot: h(k, i) = (h(k) + i) mod m,
+for i = 0, 1, 2, ... 
+Search   follows the same probe sequence and stops at the key or at an   empty   slot. 
+Clusters:   runs of full slots grow, and any key that hashes into one walks to its end.
+Probes climb fast as the table fills (about 2.5 per miss at half full, about 50 at 90% full),
+so resize around 2/3 full.   α   can't exceed 1. 
+Delete   with a   tombstone   (a DELETED marker), never by emptying the slot: an empty
+slot would end other keys' searches early. Insert may reuse a tombstone only after
+checking the key isn't further along. 
+Example: 10 slots, h(name) = position of its first letter (a = 0) mod 10. Insert apple,
+carrot, durian, eggs, avocado, asparagus, lime. They land in slots 0, 2, 3, 4, 1, 5, 6. Lime
+hashes to 1 and probes 1 through 6. 
+Python:   dict   and   set   are hash tables (open addressing).   in   , lookup, insert and delete
+are O(1) on average, O(n) in the worst case. Finding the smallest key, or every key in a
+range, takes O(n): use a balanced BST for ordered work. 
+Graphs, BFS and DFS 
+A graph is vertices joined by edges. BFS and DFS both visit everything reachable from a
+start vertex in O(V + E); they differ only in taking the next vertex from a queue or from a
+stack. 
+Vocabulary 
+Vertex (node), edge, neighbors (adjacent), degree (number of neighbors). The
+degrees add up to 2E. 
+Path, its length (number of edges), cycle (a path back to its start), connected. 
+Directed (one-way edges, arrows) or undirected; weighted (a number on each edge)
+or not. 
+Sparse (E close to V) or dense (E close to V²). Real graphs are usually sparse. 
+8 / 17
+
+=== p9 ===
+A tree is a connected graph with no cycles: V vertices, V − 1 edges. 
+Storing a graph 
+In Python:   graph = {'Ballard': {'Fremont': 8, 'Downtown': 25}, ...}   , vertex to
+{neighbor: weight}. An undirected edge is stored in both directions. 
+Breadth-first search (BFS):   fewest edges from the start 
+Algorithm 
+1.   Put the start in a queue and in the visited dict, with hops 0. 
+2.   Take the vertex at the front of the queue. 
+3.   For each neighbor not yet visited: record its hops (one more) and its parent, mark it
+visited, add it to the back of the queue. 
+4.   Repeat until the queue is empty. 
+Python 
+from collections import deque
+def bfs(graph, start):
+hops = {start: 0}
+parent = {start: None}
+queue = deque([start])
+while queue:
+u = queue.popleft()
+for v in sorted(graph[u]):
+if v not in hops:
+hops[v] = hops[u] + 1
+parent[v] = u
+queue.append(v)
+return hops, parent 
+Operation   Adjacency matrix   Adjacency list (dict of dicts) 
+Space   O(V²)   O(V + E) 
+Is u–v an edge?   O(1)   O(1) average 
+List u's neighbors   O(V)   O(degree of u) 
+9 / 17
+
+=== p10 ===
+Mark a vertex visited when it's   added   to the queue, not when it's taken out, or it can
+be added twice. 
+The path to any vertex: follow   parent   back to the start, then reverse. 
+BFS finds the fewest   edges , not the smallest total   weight . 
+Depth-first search (DFS):   go deep, then back up 
+Algorithm 
+1.   Visit the start and mark it. 
+2.   For each neighbor, in order: if it's not visited, DFS from it (recursion), and come back
+when it's done. 
+Python 
+def dfs(graph, u, visited=None, order=None):
+if visited is None:
+visited, order = set(), []
+visited.add(u)
+order.append(u)
+for v in sorted(graph[u]):
+if v not in visited:
+dfs(graph, v, visited, order)
+return order 
+The stack version replaces recursion with a list used as a stack. Use it for long paths:
+recursion stops at about 1,000 calls deep (   RecursionError   ). 
+Connected components:   loop over all vertices, start a DFS (or BFS) from each one not
+yet seen; each search finds one component. Still O(V + E) in total. 
+Reachability:   can u reach v? Search from u and see whether v is visited. In a directed
+graph, u reaching v doesn't mean v reaches u. 
+Worked example   (the Seattle map from class, from Ballard, alphabetical order): 
+BFS visits Ballard, Downtown, Fremont, Capitol Hill, SoDo, West Seattle, U District. 
+DFS visits Ballard, Downtown, Capitol Hill, U District, Fremont, SoDo, West Seattle. 
+10 / 17
+
+=== p11 ===
+Dijkstra's algorithm 
+Dijkstra finds the smallest total weight from a start vertex to every other vertex, as long
+as no edge weight is negative. It's BFS with a priority queue in place of the queue: always
+finish the closest vertex not yet finished. 
+Algorithm 
+1.   Set dist[start] = 0 and every other dist to ∞. Put (0, start) in a priority queue. 
+2.   Take out the vertex u with the smallest dist that isn't finished yet. Its dist is now   final . 
+3.   Relax   each edge u–v with weight w: if dist[u] + w < dist[v], set dist[v] = dist[u] + w
+and parent[v] = u, and put v in the priority queue with that new dist. 
+4.   Repeat until the priority queue is empty. 
+5.   The route to any vertex: follow   parent   back to the start, then reverse. 
+Python 
+import heapq
+def dijkstra(graph, start):
+dist = {start: 0}
+parent = {start: None}
+done = set()
+heap = [(0, start)]
+while heap:
+d, u = heapq.heappop(heap)
+if u in done:   # an old, longer entry: skip it
+continue
+done.add(u)
+for v, w in graph[u].items():
+new = d + w
+if v not in dist or new < dist[v]:
+dist[v] = new
+parent[v] = u
+heapq.heappush(heap, (new, v))
+return dist, parent 
+heapq   can't lower a priority, so a shorter route pushes a   second   entry; the old one is
+skipped when it comes out. 
+With A6's priority queue, relaxing calls   pq_change_priority   instead ("decrease
+key"), so each vertex has one entry. 
+11 / 17
+
+=== p12 ===
+Cost: O((V + E) log V) with a heap. 
+Why no negative weights:   a vertex is final once it comes out, on the promise that no
+later route can be shorter. A negative edge breaks that promise. Example: S→A 2, S→B
+5, B→A −4, A→C 1. Dijkstra finishes C at 3, but S, B, A, C costs 2. 
+Worked trace   (the practice graph from class; undirected edges S–A 1, S–B 4, A–B 2, A–C 6,
+B–C 3, C–T 1, B–T 7). Each row finishes one vertex; the cells show the best-known dist after
+that step. 
+Shortest route to T: S, A, B, C, T, total 7. BFS would take S, B, T: fewer edges (2), but total 11. 
+Costs at a glance, and which to choose 
+Pick the structure by the operation you do most: lookup by key → hash table; repeatedly
+the smallest → heap; sorted order or ranges → balanced BST. 
+Step   Finish   S   A   B   C   T 
+start   0   ∞   ∞   ∞   ∞ 
+1   S (0)   0   1   4   ∞   ∞ 
+2   A (1)   0   1   3   7   ∞ 
+3   B (3)   0   1   3   6   10 
+4   C (6)   0   1   3   6   7 
+5   T (7)   0   1   3   6   7 
+Structure   Find a value   Insert   Delete   Smallest   Keeps
+order? 
+Unsorted list   O(n)   O(1) amortized
+(append) 
+O(n)   O(n)   no 
+Sorted list   O(log n) (binary
+search) 
+O(n)   O(n)   O(1)   yes 
+Linked list   O(n)   O(1) at the head   O(1) once found   O(n)   no 
+BST, unbalanced   O(height): O(n)
+worst 
+O(height)   O(height)   O(height)   yes 
+AVL tree   O(log n)   O(log n)   O(log n)   O(log n)   yes 
+Min-heap   O(n)   O(log n)   O(log n) remove
+min 
+O(1) peek   no 
+12 / 17
+
+=== p13 ===
+Quick picks 
+"Have I seen this before?" → set. Count words → dict. 
+The next most urgent job, again and again → heap. Its priority changes → heap with a
+position dict. 
+The k largest of a stream → min-heap of size k. 
+Keys in sorted order, the smallest key, or every key between 10 and 20 → AVL tree. 
+Fewest hops in a network → BFS. Fastest route with travel times → Dijkstra. 
+Checklist: can you do these on paper? 
+Tick each one off when you can do it without notes. 
+Structure   Find a value   Insert   Delete   Smallest   Keeps
+order? 
+Hash table (dict,
+set) 
+O(1) average, O(n)
+worst 
+O(1) average   O(1) average   O(n)   no 
+Search   Takes the next vertex
+from 
+Finds   Cost 
+BFS   a queue   fewest edges from the start   O(V + E) 
+DFS   a stack (or recursion)   everything reachable; components   O(V + E) 
+Dijkstra   a priority queue (heap)   smallest total weight; no negative
+weights 
+O((V + E) log
+V) 
+Insert into a BST, and delete a node with two children 
+Find the unbalanced node after an AVL insert, and name and do the rotation 
+Draw a heap as a tree and as a list, and find a node's parent and children by index 
+Trace heap inserts and remove-mins, showing every swap 
+Build a heap bottom-up from a list 
+Write   bubble_up   or   bubble_down 
+Explain why build-heap is O(n) and heapsort is O(n log n) 
+Trace top-k with a min-heap of size k 
+Explain what A6's position dict is for, and what goes wrong if a swap forgets to update
+it 
+13 / 17
+
+=== p14 ===
+Example review questions 
+Try each on paper before you open its answer. Graph questions take neighbors in
+alphabetical order. 
+Heaps 
+1.   Is [2, 4, 3, 8, 5, 1] a min-heap? If not, which parent and child break the rule? 
+Answer 
+No. The 1 at index 5 has its parent at index (5 − 1) // 2 = 2, which holds 3, and 1 < 3. 
+2.   Insert 1 into the heap [2, 4, 3, 8, 5, 6]. Show the list after each swap. 
+Answer 
+Append: [2, 4, 3, 8, 5, 6, 1]. Swap with its parent 3: [2, 4, 1, 8, 5, 6, 3]. Swap with its parent
+2: [1, 4, 2, 8, 5, 6, 3]. Done: it's the root. 
+3.   Remove the min from [1, 4, 2, 8, 5, 6, 3]. What's returned, and what's the heap
+afterward? 
+Answer 
+Returns 1. Move the last value (3) to the root: [3, 4, 2, 8, 5, 6]. Its smaller child is 2: swap,
+giving [2, 4, 3, 8, 5, 6]. 3's only child is now 6, which is bigger: stop. 
+4.   Build a heap bottom-up from [9, 7, 5, 3, 1, 8]. Which index do you start at, and what's
+the list after each bubble-down? 
+Answer 
+Put keys into a hash table with chaining, and compute the load factor 
+Resize a chained table and say which keys move 
+Trace linear probing inserts and an unsuccessful search 
+Explain why delete needs a tombstone in open addressing 
+Say why a list can't be a dict key 
+Write a graph's adjacency matrix and adjacency list 
+Trace BFS with the queue after each step, and give each vertex's hops and parent 
+Trace DFS with the call stack 
+Find connected components 
+Trace Dijkstra in a table, one row per finished vertex, and give the shortest route 
+Explain why Dijkstra fails with a negative edge 
+Give the Big-O of every operation in the cost table above, with a one-sentence reason 
+14 / 17
+
+=== p15 ===
+Start at n // 2 − 1 = 2. Index 2 (5): its child 8 is bigger, no change. Index 1 (7): its smaller
+child is 1, swap: [9, 1, 5, 3, 7, 8]. Index 0 (9): swap with 1, then with 3: [1, 9, 5, 3, 7, 8], then
+[1, 3, 5, 9, 7, 8]. 
+5.   Find the 3 largest of 4, 9, 2, 7, 5, 8, 1 with a min-heap of size 3. Show the heap after each
+value. 
+Answer 
+[4], [4, 9], [2, 9, 4], then 7 beats 2: [4, 9, 7]. 5 beats 4: [5, 9, 7]. 8 beats 5: [7, 9, 8]. 1
+doesn't beat 7: no change. The 3 largest are 7, 8, 9. 
+6.   A6's priority queue keeps a position dict. What does change_priority cost with it, and
+without it? Why? 
+Answer 
+With it: O(log n). The dict finds the item's index in O(1), and bubbling up or down is
+O(log n). Without it: O(n), because finding the item means scanning the heap's list. 
+Hash tables 
+7.   A chained hash table has 5 buckets and slot = key % 5. Insert 12, 7, 20, 3, 17, 25. Draw
+the buckets and give the load factor. 
+Answer 
+Bucket 0: 20, 25. Bucket 2: 12, 7, 17. Bucket 3: 3. Buckets 1 and 4 empty. Load factor 6/5
+= 1.2. 
+8.   Resize the table from question 7 to 10 buckets. Where does each key go, and what's
+the longest chain now? 
+Answer 
+slot = key % 10: 20 → 0, 12 → 2, 3 → 3, 25 → 5, 7 → 7, 17 → 7. Longest chain: 2 (bucket 7).
+Load factor 0.6. 
+9.   Linear probing, 7 slots, h(k) = k % 7. Insert 10, 3, 17, 24, 5. Then search for 31. Which
+slots does each one try? 
+Answer 
+10: slot 3. 3: tries 3, lands in 4. 17: tries 3, 4, lands in 5. 24: tries 3, 4, 5, lands in 6. 5: tries
+5, 6, wraps to 0 and lands there. Table: [5, –, –, 10, 3, 17, 24]. Searching for 31 (31 % 7 = 3)
+tries 3, 4, 5, 6, 0, then 1, which is empty: not found, after 6 probes. 
+10.   In question 9's table, delete 3 by setting slot 4 to empty. What goes wrong when you
+search for 24? How does a tombstone fix it? 
+Answer 
+15 / 17
+
+=== p16 ===
+The search for 24 starts at slot 3 (10), then finds slot 4 empty and stops: "not found",
+but 24 is in slot 6. A tombstone marks slot 4 as "something was here, keep looking", so
+the search goes on to 5 and 6 and finds 24. 
+11.   Why can't a list be a dict key, when a tuple can? 
+Answer 
+A key's slot comes from its hash. A list can change after it goes in, so its hash would
+change and the table would look in the wrong slot. Python refuses lists (TypeError:
+unhashable type). A tuple can't change. 
+Graphs 
+12.   An undirected graph has edges A–B, A–C, B–D, C–D, C–E, D–F, E–F. Write its adjacency
+list. Then trace BFS from A, showing the queue after each step, and give each vertex's
+hops and parent. 
+Answer 
+A: B, C. B: A, D. C: A, D, E. D: B, C, F. E: C, F. F: D, E. 
+Take A, queue [B, C]. Take B, queue [C, D]. Take C, queue [D, E]. Take D, queue [E, F].
+Take E, queue [F]. Take F, queue empty. Visit order A, B, C, D, E, F. 
+Hops: A 0; B, C 1; D, E 2; F 3. Parents: B and C from A, D from B, E from C, F from D. Path
+to F: A, B, D, F. 
+13.   Trace DFS from A on the same graph. Why does it visit D before C? 
+Answer 
+A, B, D, C, E, F. From A, DFS goes to B first and keeps going deep (B to D) before it
+backs up. It reaches C from D, not from A. 
+14.   Run Dijkstra from A on the weighted edges A–B 4, A–C 1, B–C 2, B–D 5, C–D 8, D–E 3,
+C–E 10. Give one row per finished vertex, and the shortest route to D. 
+Answer 
+Step   Finish   A   B   C   D   E 
+start   0   ∞   ∞   ∞   ∞ 
+1   A (0)   0   4   1   ∞   ∞ 
+2   C (1)   0   3   1   9   11 
+3   B (3)   0   3   1   8   11 
+4   D (8)   0   3   1   8   11 
+5   E (11)   0   3   1   8   11 
+16 / 17
+
+=== p17 ===
+Route to D: A, C, B, D, total 8. B drops from 4 to 3 through C, and D from 9 to 8 through
+B. E stays 11: through D is also 11, which isn't smaller. 
+15.   Which search would you use, and why? (a) Fewest flight connections between two
+cities. (b) Cheapest fare between two cities. (c) Whether every computer on a
+network can reach every other one. 
+Answer 
+(a) BFS: fewest edges. (b) Dijkstra: smallest total weight, and fares aren't negative. (c)
+BFS or DFS from any computer: if it visits every vertex, the network is connected (or
+count connected components and check there's 1). 
+17 / 17

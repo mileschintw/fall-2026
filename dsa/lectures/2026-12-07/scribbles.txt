@@ -1,0 +1,113 @@
+=== p1 ===
+↑ 
+Final   Tues 
+- (min   , max) 
+~ concrete   Somply Greases Act · 
+Heaps   - Tree   : 
+- insert 
+Rule : 
+· 
+Hashtables   - 
+Complete 
+- 
+poplite of portant binary tre is 
+smaller   than   its · 
+Graphs   children   (min-heap) & 
+A 
+①   node   :   E 
+name   :   'Node   Al   , 
+Bod(   neighbors   :   []   , 
+Parent   :   None , 
+3
+
+=== p2 ===
+sta a ree   Shortest   Pathe 
+Parent 
+#
+
+=== p3 ===
+Hashtables   h(X)   =   1   hash   function ! + 
+moderator - 
+·   "dict"   · 
+one-way   function 
+·   constant   time   bokep , 
+· 
+turns   input   into   a 
+insert   ComERAGE)   · 
+fast 
+·   deterministic sometimes   should   be   low 
+need   resize   · 
+"output conflict" 
+If   we   knew   index , 
+access 
+array   Is   FAST   Well-distribut , 
+3   minimizes 
+3   Why :   collisions   . 
+in   all   our   examples , 
+·   I   said   "key-value" 
+[44[44]   Just   t   be   easy 
+·   in   examples   !
+
+=== p4 ===
+Handling Canyons 
+[ =   +   55] 
+Open   Addressing   put   (6)   get   (26) 
+linear   probing   put   (12) 
+put   (26) 
+Alpha 
+Todd   Factor Whe o 
+0 . 75   resize   .
+
+=== p5 ===
+Chaining   (alt . 
+I   open   addressing) 
+E----]   navray o 
+I   alphal   bad 
+[]   factor   : 
+* 
+3 
+Load   Factor   : 
+ems I   09)
+
+=== p6 ===
+Heaps - 
+Insert   : 
+- 
+put   at   end/last   spot   Min-Heap   !   No   ! 
+- 
+bubble   up   2 
+Remove   : 
+1 
+-   Take   root   out   43 
+- 
+More   last   item   to   root   1   ! 85 
+- 
+Bubble   down   [2   ,   4   , 3 ,   8   , 
+5   ,   1] 
+[2   , 
+4 ,   3 ,   8   ,   5   ,   6] 
+Insert   I   I 
+into   this   heap . 
+Ishow   list   after   each   swap
+
+=== p7 ===
+[2438561] 
+*   [2418563] 
+: 56x3[1428563] 
+Remove   Min   from   *   heap   : 
+D 
+↑ B2   [1428563] 
+&   3342856] 423   [243856] 
+8's
+
+=== p8 ===
+"Heapify"   :   turn   a   list   into   a   heap   . 
+O(n)   Backwards , 
+[975318]   bubble   down   . 
+& 
+39X7S   [1   , 
+3 , 
+5 ,   9   , 
+7   ,   8) 
+1) 
+! 937/   On   Ig   n) .
