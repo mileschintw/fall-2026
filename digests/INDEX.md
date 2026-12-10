@@ -8,13 +8,14 @@
 - 晨報：12/10 四 07:09 ⚠️ SharePoint 不通（ERR_CONNECTION_CLOSED）；Piazza 新 1 篇（老師期末考提醒）；Panopto 1 段 Zoom 碎片 → [2026-12-10.md](2026-12-10.md)
 - 週規劃：12/6 日 21:05 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在 → [2026-12-06-weekly.md](2026-12-06-weekly.md)
 - 截止提醒：12/10 四 08:09 ✅ 沒有新東西（A6 已交、A7 取消；12/15 專題期限未進 48h） → —
-- 上課筆記：12/9 三 10:12 🆕 GPU 12/08 L10 筆記：FlashAttention、Mamba（reduction／scan、monoid operator） → [notes.md](../gpu/lectures/2026-12-08/notes.md)
+- 上課筆記：12/10 四 10:09 ⏭ DSA 12/09 是期末考，沒有上課錄影（Panopto 只有 56 秒 Zoom 碎片） → —
 - 作業說明：12/10 四 07:44 ✅ 沒有新東西 → —
 
 ## 紀錄
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/10 四 10:09 | 上課筆記 | ⏭ | DSA 12/09 是期末考，沒有上課錄影（Panopto 只有 56 秒 Zoom 碎片） | — |
 | 12/10 四 08:09 | 截止提醒 | ✅ | 沒有新東西（A6 已交、A7 取消；12/15 專題期限未進 48h） | — |
 | 12/10 四 08:09 | 截止提醒 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（截止提醒沒有新東西） | — |
 | 12/10 四 07:44 | 作業說明 | ✅ | 沒有新東西 | — |
