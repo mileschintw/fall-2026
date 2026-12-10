@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-10T07:09:31-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "SharePoint 不通（ERR_CONNECTION_CLOSED）；Piazza 新 1 篇（老師期末考提醒）；Panopto 1 段 Zoom 碎片",
+  "output": "digests/2026-12-10.md"
+ },
+ {
   "at": "2026-12-09T18:09:25-08:00",
   "task": "截止提醒",
   "status": "ok",
