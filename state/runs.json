@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-09T18:09:25-08:00",
+  "task": "截止提醒",
+  "status": "ok",
+  "summary": "沒有新東西（DSA 期末考 48h/24h 已提醒過；A6 已交、A7 取消）",
+  "output": ""
+ },
+ {
+  "at": "2026-12-09T18:09:25-08:00",
+  "task": "截止提醒",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（截止提醒沒有新東西）",
+  "output": ""
+ },
+ {
   "at": "2026-12-09T10:12:48-08:00",
   "task": "上課筆記",
   "status": "new",
