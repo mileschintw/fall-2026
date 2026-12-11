@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-11T07:44:58-08:00",
+  "task": "作業說明",
+  "status": "ok",
+  "summary": "沒有新東西",
+  "output": ""
+ },
+ {
+  "at": "2026-12-11T07:44:58-08:00",
+  "task": "作業說明",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（作業說明沒有新東西）",
+  "output": ""
+ },
+ {
   "at": "2026-12-11T07:08:49-08:00",
   "task": "晨報",
   "status": "ok",
