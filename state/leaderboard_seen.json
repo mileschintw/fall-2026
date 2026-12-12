@@ -25,5 +25,5 @@
   "FP32 Tier 1: Batched GEMM path：Team7 335.8 images/s（10 隊）",
   "FP32 Tier 0: Baseline：Team-1 18.7 images/s（5 隊）"
  ],
- "saved_at": "2026-12-11T15:08:28+00:00"
+ "saved_at": "2026-12-12T15:08:05+00:00"
 }
