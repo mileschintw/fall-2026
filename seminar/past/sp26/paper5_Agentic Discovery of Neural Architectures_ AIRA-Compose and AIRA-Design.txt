@@ -1,0 +1,64 @@
+Name: Tsung-Wei Chin
+Today Date: Jun 05, 2026
+Author(s): Alberto Pepe, Chien-Yu Lin, Despoina Magka, Bilge Acun, Yannan Nellie
+Wu, Anton Protopopov, Carole-Jean Wu, Yoram Bachrach
+Paper title: Agentic Discovery of Neural Architectures: AIRA-Compose and
+AIRA-Design
+Journal or conference proceeding: arXiv preprint (FAIR Meta)
+Release Date: May 14, 2026
+Page numbers: N/A
+DOI: arXiv:2605.15871
+
+Agentic Discovery of Neural Architectures:
+AIRA-Compose and AIRA-Design
+
+The paper "Agentic Discovery of Neural Architectures: AIRA-Compose and
+AIRA-Design" by researchers at FAIR Meta presents a compelling exploration into how
+large language model agents can autonomously discover and design advanced neural
+network architectures. The primary technical contribution of this work is the introduction
+of a dual framework designed to tackle both high-level architectural search and
+low-level mechanistic implementation. AIRA-Compose handles the high-level search by
+deploying a multi-agent system to arrange known computational primitives, such as
+Attention, MLP, and Mamba blocks, into novel candidate model structures. These
+agents evaluate million-parameter candidates and extrapolate the most promising
+designs to 350M, 1B, and 3B parameter scales under strict computational budgets.
+Complementing this, AIRA-Design focuses on the low-level generation of executable
+code, allowing agents to write and optimize novel attention mechanisms and training
+scripts. Together, these frameworks led to the discovery of 14 novel architectures,
+categorized as AIRAformers and AIRAhybrids, which consistently outperformed robust
+baselines like Llama 3.2 and Composer-discovered models at the 1 billion parameter
+scale. Furthermore, the system demonstrated highly efficient scaling frontiers, with
+AIRAformer-C scaling up to 71% faster than competing Transformer baselines.
+
+The potential applications of this research are vast and directly impact the future of
+foundation model development. By automating the discovery of neural architectures, AI
+research labs can accelerate the creation of highly specialized and efficient models that
+surpass human-designed heuristics. The frameworks can be deployed to systematically
+explore vast design spaces that are too computationally complex for manual human
+exploration, thereby improving both training efficiency and downstream task
+performance across varied domains. Additionally, the methodologies established in
+AIRA-Design provide a practical toolkit for creating automated engineering assistants
+that can optimize low-level training loops and hardware-specific mechanisms, freeing
+human researchers to focus on higher-level conceptual paradigms.
+
+While the current results are impressive, several future extensions of this work could
+further solidify the role of agents in scientific discovery. Future iterations could address
+the current reliance on small-scale proxy evaluations, which carry the risk of proxy drift
+when models are scaled up to billions of parameters. Developing more robust validation
+mechanisms that reliably map small-scale success to large-scale performance would be
+a critical advancement. Additionally, future research might focus on expanding the
+agents' capabilities from engineering synthesis to paradigm-shifting invention, enabling
+them to discover entirely new computational blocks rather than just recombining existing
+ones. Improving causal attribution within the automated experimental logs and handling
+multi-dataset evaluations natively would also enhance the reliability of the agentic
+research process.
+
+I chose to review this paper because it represents a tangible and highly practical step
+toward the long-anticipated concept of recursive self-improvement in artificial
+intelligence. The idea that an AI agent can actively participate in the design of the next
+generation of foundation models is a fascinating shift in how we approach machine
+learning research. My interest in this topic stems from the broader implications of
+automating scientific discovery, particularly how constrained action spaces and rigorous
+automated evaluators can harness the reasoning capabilities of large language models
+to produce verifiable and scalable scientific progress.
+

@@ -1,0 +1,53 @@
+Name: Tsung-Wei Chin
+Date: Nov 30, 2025
+Speaker: Tom Cwik
+Title: Opportunities And Challenges in Space Technology
+Date of Talk: Oct 23, 2025
+
+Dr. Tom Cwik's colloquium was an interesting look at how we are fundamentally changing the way we
+explore space. The key technological contribution he described is the transition from human on Earth
+controls a rover to a new era of "on-board intelligence." The main concept here is to use multi-agent
+autonomous systems, which means deploying teams of robots capable of independent reasoning. He
+mentioned the impending CADRE mission as a perfect example, in which a bunch of rovers would
+collaborate without someone telling them every action. I was shocked how poor the computer aboard the
+Perseverance rover was back then and to make this new autonomy function, we'll need considerably
+faster, radiation-resistant computers. This is critical because space robots land in completely unfamiliar
+locations which is not allowed to simply remember a map like a self-driving vehicle on Earth. He stated
+that if you want to do intricate science, such as employing ground-penetrating radar with numerous
+rovers at the same time, you can't just remote control them individually. Instead, the CADRE rovers will
+communicate with one another to create a 3D map of the underground, something that a single robot
+cannot perform alone.
+
+These autonomous technologies have immediate and profound implications in planetary science and
+Earth observation. In the context of the CADRE mission, the ability to deploy a swarm of rovers enables
+effective exploration of subsurface water ice on the Moon and Mars, a resource crucial to future human
+existence. The presentation also used the Ingenuity helicopter as an example of how autonomy
+improves scientific output. Originally, Ingenuity was designed as a brief technology demonstration, but
+flew up to 72 times and served as a scout for the Perseverance rover, significantly improving the rover's
+path planning and safety. The speaker gave a straightforward engineering analysis of Ingenuity's final
+failure, describing how its vision-based navigation system suffered in featureless, sandy terrain, resulting
+in a loss of vertical tracking. Beyond planetary exploration, the lecture demonstrated Earth-bound uses,
+such as employing quantum gravity gradiometers in orbit to detect centimeter-level variations in aquifers,
+which would provide critical data for climate monitoring.
+
+In terms of future extensions, the presenter positioned existing efforts like CADRE as basic demos for
+larger, more robust swarms. A significant future challenge identified is extending mission duration;
+CADRE is designed to operate for only one lunar day to avoid thermal stress during the lunar night, but
+future iterations will require advanced power sources such as radioisotope thermoelectric generators or
+next-generation batteries to ensure long-term survival. Furthermore, the progress of these systems will
+be heavily dependent on improved machine learning that can do real-time scientific analyses. One
+particular example was the ability of on-board microscopes to discern between random Brownian motion
+and biological self-propulsion, automating the search for life. When paired with transformative propulsion
+technologies such as nuclear electric propulsion or heavy-lift vehicles such as Starship, these
+autonomous capabilities will eventually allow for complicated missions to challenging targets such as
+Europa's subsurface oceans.
+
+I chose to review this colloquium because the subject speaks to my interest in space exploration. I was
+particularly drawn to the CADRE system as a real-world example of distributed consensus and
+coordination. The speaker's presentation on the Verification and Validation of AI Models in Space was
+very relevant to my interest in dependable system design. Unlike terrestrial AI, which depends on vast
+datasets, space-based AI must function perfectly in data-scarce, harsh situations where failure is not an
+option. The example of Ingenuity's navigation failure across featureless terrain provided as a visceral
+case study of the distinct edge situations faced in autonomous systems, supporting my interest in
+addressing outer space issues in extreme edge computing scenarios.
+

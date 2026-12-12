@@ -1,0 +1,72 @@
+Tsung-Wei Chin
+
+March 9, 2026
+
+Citation: DeCandia, G., Hastorun, D., Jampani, M., Kakulapati, G., Lakshman, A., Pilchin, A.,
+Sivasubramanian, S., Vosshall, P., & Vogels, W. (2007). Dynamo: Amazon's highly available
+key-value store. In Proceedings of the 21st ACM Symposium on Operating Systems Principles
+(SOSP '07), 205­220.
+
+Authors: Giuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapati,
+Avinash Lakshman, Alex Pilchin, Swaminathan Sivasubramanian, Peter Vosshall, Werner
+Vogels
+
+Paper Title: Dynamo: Amazon's Highly Available Key-value Store
+
+Conference Proceeding: SOSP '07: Proceedings of the 21st ACM Symposium on Operating
+Systems Principles
+
+Date: October 2007
+
+Page Numbers: 205­220
+
+DOI: 10.1145/1294261.1294281
+
+The paper "Dynamo: Amazon's Highly Available Key-value Store" presents a foundational
+architecture for distributed storage systems, prioritizing high availability and resilience in the
+face of massive scale and constant network or hardware failures. The core technical
+contribution of this work is the meticulous synthesis of several well-known distributed systems
+techniques to create a highly decentralized, continuously available key-value store. Recognizing
+that strict consistency often necessitates sacrificing availability (as dictated by the CAP
+theorem), the authors explicitly designed Dynamo to be an "always writable" data store. To
+achieve this, the system employs consistent hashing to seamlessly partition and replicate data
+across a dynamically changing set of storage nodes. This ensures that the addition or removal
+of nodes minimally disrupts the overall cluster.
+
+Furthermore, to manage the inevitable data inconsistencies that arise from prioritizing
+availability, Dynamo introduces vector clocks to capture causality between different versions of a
+data object. Instead of blocking writes during network partitions, Dynamo utilizes sloppy
+quorums and a "hinted handoff" mechanism, temporarily offloading data to healthy replica nodes
+with the expectation that it will be delivered to the intended destination once the failure is
+resolved. Finally, the system leverages Merkle trees for efficient anti-entropy (synchronization)
+between nodes and relies on a gossip-based protocol for decentralized cluster membership and
+failure detection.
+
+Given its unique design trade-offs, Dynamo is exceptionally well-suited for applications where
+write availability is absolutely critical and where occasional, temporary read inconsistencies can
+be tolerated or resolved by the client application. The quintessential application--and the
+original motivation for the system--is the e-commerce shopping cart. In a retail environment,
+rejecting a user's attempt to add an item to their cart due to a backend database failure directly
+translates to lost revenue. Beyond shopping carts, this architecture is highly applicable to user
+session management, ad-click tracking, leaderboards in massive multiplayer online games, and
+maintaining user preference registries across global platforms.
+
+While Dynamo effectively solved Amazon's immediate scalability challenges, there are
+numerous avenues for extending this work. One significant limitation of the original design is
+that it often pushes the burden of conflict resolution onto the client application, which must
+implement custom business logic to merge divergent versions of an object. A highly relevant
+future extension involves integrating Conflict-Free Replicated Data Types (CRDTs) directly into
+the storage layer. By using CRDTs for common data structures (like counters or sets), the
+system could automatically and mathematically guarantee eventual consistency without
+requiring complex client-side intervention. Additional extensions could focus on optimizing
+cross-datacenter replication for globally distributed clusters, adding support for secondary
+indices without completely sacrificing the simple key-value latency guarantees, or modernizing
+the storage engine to better exploit modern NVMe solid-state drives.
+
+I chose to review this paper because it serves as the cornerstone of the entire NoSQL
+movement that reshaped modern software engineering. My interest in distributed systems is
+driven by the practical realities of scaling infrastructure to support millions of users. Reading the
+Dynamo paper provides invaluable insight into how massive technology companies deliberately
+balance theoretical trade-offs--like choosing eventual consistency over immediate
+consistency--to build resilient, real-world services.
+

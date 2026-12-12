@@ -1,0 +1,62 @@
+Name: Tsung-Wei Chin
+Today Date: Jun 05, 2026
+Author(s): Mingchen Zhuge, Changsheng Zhao, Dylan Ashley, Wenyi Wang, Dmitrii
+Khizbullin, Yunyang Xiong, Zechun Liu, Ernie Chang, Raghuraman Krishnamoorthi,
+Yuandong Tian, Yangyang Shi, Vikas Chandra, and Jürgen Schmidhuber
+Paper title: Agent-as-a-Judge: Evaluate Agents with Agents
+Journal or conference proceeding: Proceedings of the 42nd International Conference
+on Machine Learning (ICML)
+Release Date: Oct 14, 2024
+Page numbers: N/A
+DOI: arXiv:2410.10934
+
+Agent-as-a-Judge
+
+The paper "Agent-as-a-Judge: Evaluate Agents with Agents" addresses a critical
+bottleneck in the development of autonomous systems, which is the lack of scalable and
+reliable evaluation methods. Traditional approaches often rely on human evaluation or
+"LLM-as-a-Judge" techniques that focus exclusively on final outcomes. These prior
+methods ignore the intermediate reasoning and step-by-step execution required in
+complex agent workflows. To resolve this, the authors introduce the Agent-as-a-Judge
+framework. This system employs an autonomous agent to observe, provide fine-grained
+intermediate feedback, and assess the entire task-solving process of another agent.
+Furthermore, the paper contributes the DevAI benchmark, a novel dataset containing 55
+realistic AI development tasks with 365 hierarchical requirements specifically designed
+to test agent evaluators. By applying this framework to code generation tasks, the
+researchers demonstrated that Agent-as-a-Judge achieves approximately 90 percent
+agreement with human expert evaluations. This significantly outperforms the 70 percent
+agreement rate of traditional LLM-as-a-Judge models. Additionally, this methodology
+reduces evaluation time and cost by roughly 97 percent, dropping the expense from
+1,297 USD and 86 hours of human labor to just 31 USD and two hours.
+
+The practical applications of this work are substantial, particularly for software
+development and automated AI testing. By providing continuous step-by-step feedback
+during task execution, Agent-as-a-Judge can be integrated into development pipelines
+to monitor autonomous coding assistants in real time. It allows companies to
+dynamically evaluate multi-agent systems without bottlenecking their workflows with
+expensive human reviews. This framework is uniquely suited for complex engineering
+tasks where intermediate logic is just as important as the final output. The system can
+provide rich reward signals that enable AI systems to engage in dynamic and scalable
+self-improvement. Ultimately, this opens the door to creating self-correcting agents that
+refine their behavior based on automated expert-level feedback.
+
+While the current iteration of Agent-as-a-Judge is highly effective for code generation,
+there are multiple promising avenues for future extension. One immediate direction is
+generalizing the framework beyond software development into other professional
+domains, such as legal analysis, medical diagnostics, or customer service automation.
+Because the current implementation is tailored to the DevAI benchmark, its versatility
+across different task distributions remains an open research question. Future research
+could also explore optimizing the judge agent itself to avoid biases or hallucinations
+during the intermediate feedback stages. Additionally, researchers might investigate
+multi-agent judge panels where several specialized agents collaborate to evaluate a
+single complex task, thereby increasing the robustness and depth of the overall
+assessment.
+
+I chose this paper because the rapid proliferation of autonomous systems demands
+equally sophisticated methods for auditing their behavior. Living and working in the
+Seattle tech ecosystem, I see firsthand the growing reliance on AI software engineering
+tools. Ensuring that these AI assistants produce safe, logical, and reliable code is
+essential for the future of the local and global software industry. This framework offers a
+pragmatic and cost-effective solution to one of the most pressing challenges in AI
+alignment and scalability.
+

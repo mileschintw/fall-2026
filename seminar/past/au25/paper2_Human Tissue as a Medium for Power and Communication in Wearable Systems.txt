@@ -1,0 +1,47 @@
+Name: Tsung-Wei Chin
+Date: Nov 30, 2025
+Speaker: Jeremy Gummeson
+Title: Human Tissue as a Medium for Power and Communication in Wearable Systems
+Date of Talk: Oct 14, 2025
+
+Dr. Jeremy Gummeson's colloquium presented a decade-long research program that converts the body
+to an essential component of the system. The key contribution is the systematic treat human tissue as a
+conductive and capacitive medium capable of both power transfer and data exchange. His team models
+the body as an electrical element and injects signals at appropriate frequencies, allowing current to flow
+through skin and tissue. This concept creates a viable physical layer for intra-body communication and
+power supply, allowing small, battery-free devices to be charged and networked using the wearer's own
+body.
+
+The research progressed through a series of validation and refinement. Early experiment "Skinny
+Power" demonstrated that a wrist-worn transmitter could dependably power a battery-free finger-worn
+accelerometer, gathering enough energy to drive sensing and telemetry. Later, "Charging from
+Instrumented Objects" expanded the concept by embedding transmitters in common objects, like desks
+and driving wheels, proving milliwatt-scale power transfer and exposing how body composition, such as
+greater amounts of body fat, might affect efficiency. A significant valuable part of the processes is the
+team's forthright re-examination of its own measurements. After discovering how test equipment
+accidentally formed parasitic return channels, the team reconfigured their setup using isolation
+components and battery-powered instruments, then confirmed the results using a layered anatomical
+modeling of a human leg. With this more accurate model in place, they progressed from pure power
+transfer to practical data communication via intra-body backscatter.
+
+The potential uses of this technology are countless and exciting, particularly in health and
+human-computer interaction. In stroke therapy, for example, ultra-small, battery-free fingertip sensors
+can fuss-freely monitor patients' fine activity at home, providing doctors sufficient data in between clinic
+visits. More broadly, the paper proposes an innovative concept for wearable ecosystems in which a
+single powered hub, provides energy to a network of passive sensors spread across the body. This
+approach would significantly reduce the difficulty of managing and charging multiple devices. The
+necessity for physical touch to complete the circuit sends a strong signal of user intent to engage with
+objects, while the limitation of communications to the body provides inherent security benefits over
+typical wireless connectivity. Spying becomes far more difficult, which is more critical as wearables deal
+with sensitive health and private data. Together, these examples demonstrate how physical layer
+innovations may lead to substantial benefits in usability, accessibility, and privacy.
+
+The main takeaway for the future is that we still need to design a proper technology stack to built a
+thorough system. The speaker stressed the need for improved how devices discover and talk with each
+other. The potential integration with machine learning is another exciting direction in the future, for
+example: by analyzing data from these on-body sensors, we can analyze sophisticated muscle
+coordination, which will assist athletes and physical therapy patients greatly.
+This research resonated personally because of a interest in wearable and implantable devices, and the
+talk provided a rare, honest view into how careful measurement, intellectual humility, and iterative
+reframing of failures can drive truly original systems research.
+

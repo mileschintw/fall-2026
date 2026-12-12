@@ -1,0 +1,66 @@
+Name: Tsung-Wei Chin
+Today Date: Jun 05, 2026
+Author(s): Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab,
+Chelsea Finn
+Paper title: Meta-Harness: End-to-End Optimization of Model Harnesses
+Journal or conference proceeding: arXiv preprint (Stanford, MIT, KRAFTON)
+Release Date: Mar 30, 2026
+Page numbers: N/A
+DOI: arXiv:2603.28052
+
+Meta Harness Optimization
+
+I selected this paper because the rapid advancement of artificial intelligence has often
+focused solely on scaling model parameters, which is computationally expensive and
+inaccessible for many developers. I have a strong interest in AI engineering and agentic
+systems, specifically in how we can extract maximum performance from existing models
+by refining the software architecture that surrounds them. The concept that the code
+wrapping a large language model is just as important as the model itself represents a
+profound shift in perspective that resonates with practical deployment challenges in the
+tech industry today.
+
+The main technical contributions of this research center on treating the model "harness"
+as a strict optimization problem over code rather than model parameters. The authors
+define the harness as every piece of code that manages the storage, retrieval, and
+presentation of context to the underlying model. This includes retrieval-augmented
+generation pipelines, memory systems, skill files, and context assembly mechanisms.
+To improve this codebase, the researchers developed a systematic, end-to-end
+optimization method where an outer agent, specifically Opus 4.6, reads execution logs
+from previous harness candidates. This powerful outer agent analyzes failure modes
+and proposes discrete code modifications, writing the results and modified source code
+back to a filesystem to form a persistent experimental history. This iterative loop
+continues autonomously until the task performance plateaus. The empirical results of
+this approach are highly significant across multiple domains. The optimized harnesses
+achieved a 7.7-point accuracy increase over the state-of-the-art on text classification
+tasks and a 4.7-point average increase on advanced math problems like the American
+Invitational Mathematics Examination. Furthermore, the system outperformed
+hand-engineered baselines on the TerminalBench-2 agentic coding benchmark.
+Remarkably, the optimized text-classification harness also resulted in a 75% reduction
+in token usage, heavily offsetting production costs for deployment.
+There are numerous possible applications for this work across the software engineering
+and artificial intelligence industries. The most immediate application is in enterprise
+production environments where token costs and processing latency are critical
+bottlenecks. By utilizing meta-harness optimization, engineering teams can achieve
+massive token reductions while simultaneously improving accuracy, which significantly
+lowers the financial barrier for deploying complex agentic workflows. Additionally, this
+framework can be applied to custom multi-agent systems, as seen in community
+implementations like the QUY harness optimizer, to automatically improve agent
+components without requiring manual developer intervention. It also offers a viable
+alternative to traditional fine-tuning, allowing companies to upgrade their system
+capabilities using their current foundational models rather than undertaking blind and
+expensive model upgrades.
+
+Regarding possible future extensions of the work, the paper and subsequent community
+discussions highlight several promising directions for researchers. Currently, the outer
+proposer requires a massive, Opus-class model, as weaker models fail significantly
+when attempting to conduct harness analysis. A major future extension would involve
+developing techniques to allow smaller, more efficient open-weights models to
+successfully perform this outer optimization loop, democratizing the process. Further
+research is also expected to explore broader cross-domain portability, ensuring that a
+harness optimized for one specific task domain can generalize to completely different
+fields without starting the expensive optimization process from scratch. Finally,
+engineers are beginning to look into applying meta-harness optimization to autonomous
+reinforcement learning systems and reward model engineering. This integration could
+eventually automate the generation of highly complex reward structures that human
+engineers currently struggle to design manually.
+

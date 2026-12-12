@@ -29,7 +29,7 @@
 | **GPU** | `1917398` | EE P 524 A Au 26: Applied High-Performance GPU Computing | MS Teams（含 SharePoint 上的錄影與逐字稿） |
 | **DSA** | `1917417` | EE P 590 A Au 26: Advanced Topics In Digital Computers（實際內容是 Data Structures, Algorithms & Python） | Piazza、GitHub、Panopto |
 
-Canvas 選課清單裡還有 Graduate Seminar、舊課、非課程項目，**全部忽略**，只處理上面兩個 ID。
+Canvas 選課清單裡還有舊課和非課程項目，**全部忽略**，只處理上面兩個 ID。例外：Graduate Seminar（EE P 500，Au26 B `1917385`）只在使用者要求時處理，資料和格式說明在 `seminar/`（`seminar/FORMAT.md`），不進晨報和排程。
 
 | 項目 | 值 |
 |---|---|

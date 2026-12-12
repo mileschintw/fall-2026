@@ -1,0 +1,71 @@
+Name: Tsung-Wei Chin
+Today Date: Jun 05, 2026
+Author(s): Harvey and Fireworks AI
+Paper title: Hybrid legal agents using selective routing to a frontier advisor
+Journal or conference proceeding: N/A
+Release Date: Jun 03, 2026
+Page numbers: N/A
+DOI: N/A
+
+Review
+
+The main technical contribution of this work is its argument that an AI agent does not
+need to rely on a frontier model for every subtask in order to achieve frontier-level
+quality. The system instead uses a hybrid design in which GLM 5.1 acts as the primary
+worker and calls Opus 4.7 only when higher-end advisory help is needed, which means
+the expensive model is treated as a selective expert rather than the default engine. That
+architecture matters because it reframes agent design as a routing and systems
+problem, not just a raw model-capability contest.
+
+The empirical result that makes the idea interesting is the reported benchmark outcome.
+In the 100-task evaluation described in the source, the hybrid setup invoked Opus only
+0.83 times per task on average, yet still outperformed Opus alone on all-pass quality,
+scoring 18 percent versus 14 percent, while also lowering total cost from $954 to $368
+across the same tasks. The same post also reports that supervised fine-tuning pushed
+Kimi 2.6 from 11 percent to 15 percent all-pass, which slightly exceeded Opus's 14
+percent result while costing $84 rather than $954 on that benchmark slice. Together,
+these findings suggest that workflow design, task routing, and domain tuning may now
+be as important as choosing the single strongest general model.
+
+A second contribution is more conceptual than numerical. The work implies that
+domain-specialized agents can gain an advantage when they combine narrow
+expertise, cost-aware orchestration, and occasional consultation with a stronger adviser
+model. That idea fits broader research on AI agents, which has emphasized that
+complex tasks often require systems that understand context, personalize assistance,
+and support multi-step completion rather than simple one-shot answers. It also lines up
+with industry deployments such as Microsoft's Legal Agent in Word, which relies on
+structured workflows, clause-by-clause review, citations back to source language,
+tracked changes, and playbook-based checking rather than unconstrained text
+generation alone.
+The clearest application is legal work, especially contract review, negotiation support,
+redlining, and compliance checking against internal playbooks. Microsoft's deployed
+Legal Agent shows how this style of system can analyze full agreements, compare
+versions, generate tracked edits, attach supporting citations, and review documents
+against a converted playbook "skill" inside Word. That makes the frontier-advisor pattern
+highly relevant for law firms and in-house legal teams that need auditability,
+repeatability, and cost control.
+
+The same architecture could extend beyond law into any high-stakes document
+workflow where precision matters more than fluent prose alone. Finance, procurement,
+healthcare administration, and regulated enterprise review all involve long documents,
+internal policies, and a need to keep humans in control, which are exactly the kinds of
+settings where structured agents have advantages. The broader AI-agent literature also
+supports this direction by arguing that assistive agents are especially useful for complex
+information tasks that unfold across multiple steps and representations.
+
+Possible future extensions are easy to see, even though the currently available source
+is brief. First, the benchmark should be expanded beyond a 100-task slice so readers
+can judge robustness across contract types, jurisdictions, and failure modes. Second,
+the routing policy itself deserves deeper study, since the most important scientific
+question is not merely whether a frontier advisor helps, but when it should be called and
+how much evidence is needed before escalation. Third, future work should report
+security, citation fidelity, and error analysis, because legal agents must be trustworthy,
+auditable, and safe enough for sensitive workflows.
+
+I chose this work because it captures an important shift in AI systems thinking. Instead
+of assuming that progress comes only from ever-larger general models, it suggests that
+carefully designed agents can combine cheaper workers, stronger advisers, and
+domain-specific structure to outperform a frontier model used alone. That is a
+compelling idea for seminar discussion because it links technical design, practical
+deployment, and economic efficiency in a single framework.
+

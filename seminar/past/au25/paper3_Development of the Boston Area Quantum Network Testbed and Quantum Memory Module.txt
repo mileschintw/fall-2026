@@ -1,0 +1,50 @@
+Name: Tsung-Wei Chin
+Date: Nov 29, 2025
+Speaker: P. Ben Dixon
+Title: Development of the Boston Area Quantum Network Testbed and Quantum Memory Module
+Date of Talk: Sep 30, 2025
+
+The key technological achievement described in Dr. Ben Dixon's colloquium is the successful transfer of
+quantum networking hardware from theoretical design to a functional, scalable system deployed in a
+real-world setting. The core idea of this breakthrough is the creation of a cryogenic quantum memory
+module based on Silicon-Vacancy centers in diamond. The engineering team overcome substantial
+fabrication challenges using a revolutionary "stamp" solution. They used a polymer stamp to precisely
+glue nanoscale diamond waveguides onto a photonic integrated circuit with positional accuracy more
+than 100 nanometers. To maintain this precision under harsh temperatures, the team developed a
+dual-epoxy packaging approach that combines slow-curing structural adhesives with fast-curing UV
+"spot welds." This breakthrough maintained optical alignment from room temperature to 4 Kelvin,
+allowing the detection of unambiguous Rabi oscillations. The talk also illustrated the integration of this
+memory module into the Boston Area Quantum Network, a 43-kilometer fiber testbed. To maintain this
+precision under harsh temperatures, the team developed a dual-epoxy packaging approach that
+combines slow-curing structural adhesives with fast-curing UV "spot welds." This breakthrough
+maintained optical alignment from room temperature down to 4 Kelvin, allowing for the detection of
+distinct Rabi oscillations. The talk also illustrated the integration of this memory module into the Boston
+Area Quantum Network, a 43-kilometer fiber testbed.
+
+The applications of this study stretch well beyond the common use case of quantum key distribution for
+secure communications, Instead, the researchers hope to establish three distinct domains: networked
+quantum sensors, quantum-enhanced communication, and networked quantum computation. Distributed
+nodes might collaborate to obtain higher accuracy, such as improved angular resolution in imaging
+systems. The most transformative use is networked quantum computing, which connects smaller
+quantum computers to construct a bigger system. Because quantum transmission is probabilistic, the
+memory module transmits a definitive signal indicating that a qubit was successfully captured, allowing
+the dispersed system to undertake operations only when a connection is verified, resulting in high-fidelity
+performance across the network.
+
+The next improvements to this work will take a parallel route of component optimization and network
+development. At the component level, the group plans to switch to multi-layer integrated photonics to
+boost performance and is actively studying alternative materials. This includes collaborating with MIT
+and the University of Cambridge to study tin-vacancy centers, as well as undertaking internal research
+on alternate silicon isotopes like Silicon-28 and Silicon-29 to reduce magnetic noise. The systems-level
+expansion includes adding more nodes to the Boston Area Quantum Network while also enhancing the
+fiber infrastructure. The primary goal is to push this technology from lab to real world and become a
+flexible quantum internet research platform.
+
+I selected this colloquium for review because it fills the gap between abstract quantum physics and
+rigorous systems engineering. The detailed description of actual implementation issues captured my
+interest. The presentation emphasized that developing a quantum internet necessitates not only
+theoretical advances, but also the resolution of "classical" technical issues such as adhesive thermal
+expansion and fiber optic stability. This practical viewpoint on the intersection of hardware and network
+design gave me a good understanding of the complexities of developing next-generation communication
+infrastructure.
+

@@ -1,0 +1,71 @@
+Tsung-Wei Chin
+
+March 9, 2026
+
+Citation: Chang, F., Dean, J., Ghemawat, S., Hsieh, W. C., Wallach, D. A., Burrows, M., Chandra,
+T., Fikes, A., & Gruber, R. E. (2006). Bigtable: A Distributed Storage System for Structured Data.
+Proceedings of the 7th USENIX Symposium on Operating Systems Design and Implementation
+(OSDI '06), 205-218.
+
+Author(s): Fay Chang, Jeffrey Dean, Sanjay Ghemawat, Wilson C. Hsieh, Deborah A. Wallach,
+Mike Burrows, Tushar Chandra, Andrew Fikes, Robert E. Gruber
+
+Paper title: Bigtable: A Distributed Storage System for Structured Data
+
+Journal or conference proceeding: 7th USENIX Symposium on Operating Systems Design
+and Implementation (OSDI '06)
+
+Date: November 2006
+
+Page numbers: 1-26
+
+DOI: 10.1145/1365815.1365816
+
+Bigtable represents a seminal breakthrough in the realm of distributed storage systems,
+addressing the pressing need for a scalable, high-performance database capable of managing
+petabytes of structured and semi-structured data across thousands of commodity servers.
+The main technical contribution of this paper lies in its introduction of a simple, highly flexible
+data model: a sparse, distributed, persistent multi-dimensional sorted map. Unlike traditional
+relational databases, Bigtable indexes data by row key, column key, and a timestamp,
+represented effectively as (row:string, column:string, time:int64)  string. This allows clients to
+exercise dynamic control over data layout and format, optimizing for specific read and write
+access patterns through the abstraction of column families. Furthermore, the architecture
+brilliantly leverages existing distributed infrastructure, utilizing the Google File System (GFS) for
+the persistent storage of log and data files (SSTables), and Chubby for distributed lock
+management and master election. The design elegantly scales by dynamically partitioning row
+ranges into "tablets," which are assigned, split, and rebalanced across a cluster of tablet servers
+by a centralized master.
+
+The applications for Bigtable are vast, as evidenced by its successful deployment across a
+diverse array of demanding Google products with highly variable workloads. Because it
+seamlessly handles both backend bulk batch processing and real-time data serving, it is the
+ideal storage backend for web indexing pipelines, where crawlers continuously update massive
+repositories of web pages. It is also exceptionally well-suited for applications requiring
+time-series data storage, such as Google Analytics, which records highly sparse and varied
+user interaction metrics over time. Geographic information systems like Google Earth similarly
+benefit from Bigtable's ability to efficiently serve raw satellite imagery and metadata. Beyond
+these specific use cases, the system provides a robust blueprint for modern NoSQL
+column-family stores, making it applicable to any enterprise dealing with large-scale data
+requiring low-latency lookups.
+
+Looking toward the future, the foundational work on Bigtable naturally sets the stage for
+several critical extensions. While the system provides strict single-row linearizability, it
+deliberately omits support for multi-row distributed transactions to prioritize raw performance
+and architectural simplicity. A vital future extension--which was later realized through the
+development of systems like Google Spanner--is the incorporation of globally consistent,
+non-blocking distributed transactions via Two-Phase Commit over Paxos. Additionally,
+implementing native secondary indices would allow developers to query data efficiently across
+non-primary keys, a feature that currently requires manual and error-prone management by
+the application layer. Further evolution of the system could also explore enhanced
+cross-datacenter active-active replication, improving availability and fault tolerance against
+severe regional network partitions.
+
+I chose to review this paper because it represents a foundational pillar of modern distributed
+systems and "NoSQL" databases. My interest stems from learning about scalable key-value
+stores in distributed systems coursework and seeing how many contemporary open-source
+databases--like Apache HBase and Cassandra--draw direct inspiration from Bigtable's
+architecture. Understanding the deliberate design trade-offs made by its engineers, especially
+the decision to abandon the full relational model to achieve unprecedented scalability, offers
+invaluable insights into the practical realities of building fault-tolerant systems at a petabyte
+scale.
+
