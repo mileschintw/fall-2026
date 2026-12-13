@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-13T08:09:26-08:00",
+  "task": "截止提醒",
+  "status": "ok",
+  "summary": "沒有新東西（最近：GPU leaderboard freeze 12/15 5 PM，約 57h）",
+  "output": ""
+ },
+ {
+  "at": "2026-12-13T08:09:26-08:00",
+  "task": "截止提醒",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在（截止提醒沒有新東西）",
+  "output": ""
+ },
+ {
   "at": "2026-12-13T07:46:02-08:00",
   "task": "作業說明",
   "status": "warn",
