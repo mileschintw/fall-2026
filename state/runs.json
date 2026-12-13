@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-13T07:08:57-08:00",
+  "task": "晨報",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在；GPU 新作業 2 個；Panopto 需要重新登入",
+  "output": "digests/2026-12-13.md"
+ },
+ {
+  "at": "2026-12-13T07:08:53-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "GPU 新作業：Team Presentations、Final Report（12/17）；Spec、A6 已評分；Panopto 需要重新登入",
+  "output": "digests/2026-12-13.md"
+ },
+ {
   "at": "2026-12-12T18:09:19-08:00",
   "task": "截止提醒",
   "status": "warn",

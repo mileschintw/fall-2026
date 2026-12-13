@@ -163,9 +163,9 @@
   "due": "2026-12-06T23:59:59-08:00",
   "due_label": "12/6（日） 11:59 PM PST",
   "points": 15,
-  "status": "已交",
+  "status": "已評分",
   "done": true,
-  "note": "11/25 晨報：Canvas 發布（id 11810630，due_at 2026-12-05T07:59:59Z，lock 12/15 11:59 PM PST，21 pts）。L7 講義 p53 寫 12/2 11:59 PM，依可信度規則 Canvas due_at > 投影片，改採 12/4；10/6 syllabus 的 12/1 5:59 PM 作廢；12/2 晨報：Canvas due_at 改成 2026-12-07T07:59:59Z（12/6 日 11:59 PM PST），points 21→15，lock 改 2026-12-15T07:59:59Z（12/14 11:59 PM PST）；12/3 晨報：Canvas sub=submitted（12/2 9:29 PM PST 小組提交）",
+  "note": "11/25 晨報：Canvas 發布（id 11810630，due_at 2026-12-05T07:59:59Z，lock 12/15 11:59 PM PST，21 pts）。L7 講義 p53 寫 12/2 11:59 PM，依可信度規則 Canvas due_at > 投影片，改採 12/4；10/6 syllabus 的 12/1 5:59 PM 作廢；12/2 晨報：Canvas due_at 改成 2026-12-07T07:59:59Z（12/6 日 11:59 PM PST），points 21→15，lock 改 2026-12-15T07:59:59Z（12/14 11:59 PM PST）；12/3 晨報：Canvas sub=submitted（12/2 9:29 PM PST 小組提交）；12/13 晨報：Canvas sub=graded",
   "canvas_id": 11810630
  },
  {
@@ -208,17 +208,30 @@
   "canvas_id": null
  },
  {
+  "key": "gpu-present-canvas",
+  "course": "GPU",
+  "item": "Final Project - Team Presentations（Canvas）",
+  "kind": "專題",
+  "due": "2026-12-17T21:00:00-08:00",
+  "due_label": "12/17（四） 9:00 PM PST",
+  "points": 25,
+  "status": "未交",
+  "done": false,
+  "note": "12/13 晨報：Canvas 新作業（id 11965448，25 pts，due_at 2026-12-18T05:00:00Z，lock 同時）＝發表週最後一晚 9 PM；Canvas 沒有作業說明欄位可看（canvas.js 只抓 metadata），要交什麼（投影片？）請到 Canvas 確認。發表本身見 gpu-present",
+  "canvas_id": 11965448
+ },
+ {
   "key": "gpu-final",
   "course": "GPU",
   "item": "Project Final Report",
   "kind": "專題",
   "due": "2026-12-17T23:59:59-08:00",
   "due_label": "12/17（四） 11:59 PM PST",
-  "points": null,
-  "status": "未發布",
+  "points": 25,
+  "status": "未交",
   "done": false,
-  "note": "不能用 late day；code 另在 12/15 5 PM 隨 leaderboard freeze 交。原記「Final Report + Code、60%」是 10/6 舊說法；課堂說 code／presentation／report 比重相同（11/10）。來源：L7（11/17）講義 p53 時程表＋口述（gpu/lectures/2026-11-17/notes.md 第 14 點）",
-  "canvas_id": null
+  "note": "不能用 late day；code 另在 12/15 5 PM 隨 leaderboard freeze 交。原記「Final Report + Code、60%」是 10/6 舊說法；課堂說 code／presentation／report 比重相同（11/10）。來源：L7（11/17）講義 p53 時程表＋口述（gpu/lectures/2026-11-17/notes.md 第 14 點）；12/13 晨報：Canvas 發布「Class Project - Final Report」（id 11810633，25 pts，due_at 2026-12-18T07:59:59Z，lock 同時）",
+  "canvas_id": 11810633
  },
  {
   "key": "dsa-a1",
@@ -306,9 +319,9 @@
   "due": "2026-12-11T23:59:59-08:00",
   "due_label": "12/11（五）（Piazza @90；時間未明講）",
   "points": 100,
-  "status": "已交",
+  "status": "已評分",
   "done": true,
-  "note": "12/3 晨報：Piazza @90 老師公告 A6 延到學期最後一天 12/11（五）；Canvas due_at 仍是 2026-12-07T07:59:59Z（12/6 11:59 PM PST），依可信度規則採 Piazza，Canvas 未同步前保守仍可 12/6 交；12/6 晨報：Canvas sub=submitted",
+  "note": "12/3 晨報：Piazza @90 老師公告 A6 延到學期最後一天 12/11（五）；Canvas due_at 仍是 2026-12-07T07:59:59Z（12/6 11:59 PM PST），依可信度規則採 Piazza，Canvas 未同步前保守仍可 12/6 交；12/6 晨報：Canvas sub=submitted；12/13 晨報：Canvas due_at 已同步成 2026-12-12T07:59:59Z（12/11 11:59 PM PST），sub=graded",
   "canvas_id": 11814820
  },
  {
