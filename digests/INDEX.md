@@ -9,12 +9,14 @@
 - 週規劃：12/6 日 21:05 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在 → [2026-12-06-weekly.md](2026-12-06-weekly.md)
 - 截止提醒：12/12 六 18:09 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在（截止提醒沒有新東西） → —
 - 上課筆記：12/10 四 10:09 ⏭ DSA 12/09 是期末考，沒有上課錄影（Panopto 只有 56 秒 Zoom 碎片） → —
-- 作業說明：12/12 六 07:44 ✅ 沒有新東西 → —
+- 作業說明：12/13 日 07:46 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在；新：GPU 發表、Final Report 摘要 → [README.md](../gpu/hw/README.md)
 
 ## 紀錄
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/13 日 07:46 | 作業說明 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在；新：GPU 發表、Final Report 摘要 | [README.md](../gpu/hw/README.md) |
+| 12/13 日 07:45 | 作業說明 | 🆕 | 新：gpu/final-project-team-presentations、gpu/class-project-final-report | [README.md](../gpu/hw/README.md) |
 | 12/13 日 07:08 | 晨報 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在；GPU 新作業 2 個；Panopto 需要重新登入 | [2026-12-13.md](2026-12-13.md) |
 | 12/13 日 07:08 | 晨報 | 🆕 | GPU 新作業：Team Presentations、Final Report（12/17）；Spec、A6 已評分；Panopto 需要重新登入 | [2026-12-13.md](2026-12-13.md) |
 | 12/12 六 18:09 | 截止提醒 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（截止提醒沒有新東西） | — |

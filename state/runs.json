@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-13T07:46:02-08:00",
+  "task": "作業說明",
+  "status": "warn",
+  "summary": "dashboard 沒更新：Artifact/ArtifactData 工具不存在；新：GPU 發表、Final Report 摘要",
+  "output": "gpu/hw/README.md"
+ },
+ {
+  "at": "2026-12-13T07:45:57-08:00",
+  "task": "作業說明",
+  "status": "new",
+  "summary": "新：gpu/final-project-team-presentations、gpu/class-project-final-report",
+  "output": "gpu/hw/README.md"
+ },
+ {
   "at": "2026-12-13T07:08:57-08:00",
   "task": "晨報",
   "status": "warn",

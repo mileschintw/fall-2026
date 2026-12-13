@@ -741,5 +741,67 @@
     ]
    }
   ]
+ },
+ "11965448": {
+  "course": "gpu",
+  "slug": "final-project-team-presentations",
+  "dir": "gpu/hw/final-project-team-presentations",
+  "name": "Final Project - Team Presentations",
+  "due_at": "2026-12-18T05:00:00Z",
+  "fp": {
+   "text": "61f1ad66e85b0ee2",
+   "links": [],
+   "files": {},
+   "readme": null,
+   "repo_files": {},
+   "due_at": "2026-12-18T05:00:00Z"
+  },
+  "files": [
+   "spec.md"
+  ],
+  "archived_at": "2026-12-13T07:43:41-08:00",
+  "summary_done": true,
+  "changes": [
+   "new"
+  ],
+  "history": [
+   {
+    "at": "2026-12-13T07:43:41-08:00",
+    "changes": [
+     "new"
+    ]
+   }
+  ]
+ },
+ "11810633": {
+  "course": "gpu",
+  "slug": "class-project-final-report",
+  "dir": "gpu/hw/class-project-final-report",
+  "name": "Class Project - Final Report ",
+  "due_at": "2026-12-18T07:59:59Z",
+  "fp": {
+   "text": "2eeb58e31a1518bd",
+   "links": [],
+   "files": {},
+   "readme": null,
+   "repo_files": {},
+   "due_at": "2026-12-18T07:59:59Z"
+  },
+  "files": [
+   "spec.md"
+  ],
+  "archived_at": "2026-12-13T07:43:41-08:00",
+  "summary_done": true,
+  "changes": [
+   "new"
+  ],
+  "history": [
+   {
+    "at": "2026-12-13T07:43:41-08:00",
+    "changes": [
+     "new"
+    ]
+   }
+  ]
  }
 }
