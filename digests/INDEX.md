@@ -7,7 +7,7 @@
 ## 最新狀態
 - 晨報：12/13 日 12:31 ⚠️ Panopto 重新登入後補抓：沒有新錄影；dashboard 仍沒更新（工具不存在） → [2026-12-13.md](2026-12-13.md)
 - 週規劃：12/6 日 21:05 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在 → [2026-12-06-weekly.md](2026-12-06-weekly.md)
-- 截止提醒：12/13 日 08:09 ✅ 沒有新東西（最近：GPU leaderboard freeze 12/15 5 PM，約 57h） → —
+- 截止提醒：12/13 日 18:09 🆕 GPU Tier Submissions/code freeze 12/15 5PM 剩47h；發表 12/15 6PM 起 → —
 - 上課筆記：12/10 四 10:09 ⏭ DSA 12/09 是期末考，沒有上課錄影（Panopto 只有 56 秒 Zoom 碎片） → —
 - 作業說明：12/13 日 07:46 ⚠️ dashboard 沒更新：Artifact/ArtifactData 工具不存在；新：GPU 發表、Final Report 摘要 → [README.md](../gpu/hw/README.md)
 
@@ -15,6 +15,7 @@
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/13 日 18:09 | 截止提醒 | 🆕 | GPU Tier Submissions/code freeze 12/15 5PM 剩47h；發表 12/15 6PM 起 | — |
 | 12/13 日 12:31 | 晨報 | ⚠️ | Panopto 重新登入後補抓：沒有新錄影；dashboard 仍沒更新（工具不存在） | [2026-12-13.md](2026-12-13.md) |
 | 12/13 日 08:09 | 截止提醒 | ✅ | 沒有新東西（最近：GPU leaderboard freeze 12/15 5 PM，約 57h） | — |
 | 12/13 日 08:09 | 截止提醒 | ⚠️ | dashboard 沒更新：Artifact/ArtifactData 工具不存在（截止提醒沒有新東西） | — |

@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-13T18:09:37-08:00",
+  "task": "截止提醒",
+  "status": "new",
+  "summary": "GPU Tier Submissions/code freeze 12/15 5PM 剩47h；發表 12/15 6PM 起",
+  "output": ""
+ },
+ {
   "at": "2026-12-13T12:31:34-08:00",
   "task": "晨報",
   "status": "warn",
