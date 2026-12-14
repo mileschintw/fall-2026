@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-06T21:03:58.305085-08:00",
+ "fetched_at": "2026-12-13T21:04:26.286131-08:00",
  "stats": {
   "GPU": {
-   "raw": 12,
-   "kept": 11
+   "raw": 13,
+   "kept": 13
   },
   "DSA": {
    "raw": 126,
@@ -478,6 +478,24 @@
    "location": null,
    "kind": "due",
    "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=12&year=2026#assignment_11909772"
+  },
+  {
+   "course": "GPU",
+   "summary": "Class Project - Final Report  [EE P 524 A]",
+   "start": "2026-12-17T00:00:00-08:00",
+   "all_day": true,
+   "location": null,
+   "kind": "due",
+   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=12&year=2026#assignment_11810633"
+  },
+  {
+   "course": "GPU",
+   "summary": "Final Project - Team Presentations [EE P 524 A]",
+   "start": "2026-12-17T21:00:00-08:00",
+   "all_day": false,
+   "location": null,
+   "kind": "due",
+   "url": "https://canvas.uw.edu/calendar?include_contexts=course_1917398&month=12&year=2026#assignment_11965448"
   }
  ]
 }
