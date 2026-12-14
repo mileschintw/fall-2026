@@ -25,6 +25,6 @@ Claude desktop app 的五個排程任務（app 的 Scheduled 頁面）都在這�
 ## 改 dashboard 頁面
 1. 改 [`dashboard/index.html`](dashboard/index.html)。
 2. 跑 `python scripts/dashboard_bundle.py --out <scratchpad> --page-only`。
-3. 用 ArtifactData 先 `get` `files/index.html`，記下 `version`，再用 `set` 把它換成 `<scratchpad>/index.html.json`，記得帶 `if_version`。
+3. 用 `mcp__claude-artifacts__db_get` 讀 `files/index.html`，記下 `version`，再用 `mcp__claude-artifacts__db_write`（`op: "set"`、`ifVersion`）把它換成 `<scratchpad>/index.html.json` 的內容。slug 用 `get_artifact` 從 dashboard 網址取得（見 `_finish.md` 第 2 步）。2026-12-13 改用新工具後這一步還沒實際跑過，第一次做時先確認這個 type 是否還讀 `files/index.html`（`list_files` 的說明會講）。
 
 dashboard 的資料（`state/runs.json`、`state/deadlines.json`）由排程收尾自動上傳，不用手動處理。

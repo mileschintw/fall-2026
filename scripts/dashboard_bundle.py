@@ -1,4 +1,4 @@
-"""Build the dashboard's store documents as local JSON files, so ArtifactData can send them with `file_path`.
+"""Build the dashboard's store documents as local JSON files, to send with mcp__claude-artifacts__db_write (see automation/MIGRATION.md).
 
 The dashboard (a "Dashboard" Artifact type, URL in courses.yaml hub.dashboard_url) holds four documents:
   dash/meta               {title}

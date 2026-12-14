@@ -18,14 +18,19 @@ python scripts/log_run.py --task <晨報|週規劃|截止提醒|上課筆記|作
 - 這個指令會寫進 `state/runs.json`，並重新產生 `digests/INDEX.md`。**不要手改 INDEX.md。**
 
 ## 2. 更新 dashboard（必做；失敗不影響第 1 步）
-dashboard 的資料是兩個檔案：`state/runs.json` 和 `state/deadlines.json`（晨報會先把 Canvas 的變動寫進 `state/deadlines.json`）。
-下面每一步對 `runs` 做一次；這次有改 `state/deadlines.json` 的話，對 `deadlines` 也做一次（兩個資料集各自上傳、各自更新、各自刪舊檔）。
-1. 上傳。用 Artifact 工具：`action: "publish"`、`url: "<DASHBOARD_URL>"`、`file_path: "D:\Repos\fall-2026\state\<runs|deadlines>.json"`、`asset: true`。JSON 檔一次只能上傳一個，所以兩個要分兩次呼叫。記下回傳的 `/_blob/<id>`。
-2. 用 ArtifactData（沒有載入就先用 ToolSearch 載入）指向同一個 url，`get` collection `datasets` 的 `runs`（和 `deadlines`）。記下各自的 `version`，以及舊的 `source.url`。
-3. 用一個 `batch` 做 `update`，每筆都帶自己的 `if_version`，更新：`source: {kind: "file", url: "<這個資料集新的 /_blob/...>", name: "<runs|deadlines>.json"}` 和 `updated: {at: "<現在的 ISO 時間>", by: "排程：<任務名>"}`。
-4. 用 Artifact 工具刪掉每個資料集舊的 asset：`action: "delete"`、`url` 同上、`path: "<舊 source.url 去掉 /_blob/ 的 id>"`。刪除失敗就略過。
-5. 不要動 dashboard 的 `files/index.html` 和 `dash/meta`。
-6. 如果 Artifact 或 ArtifactData 工具不存在或呼叫失敗，或者回傳 artifact 不存在／沒有權限（例如換了 claude.ai 帳號，見 `automation/MIGRATION.md`）：不重試，把第 1 步重跑一次，`--status warn`，`--summary` 寫「dashboard 沒更新：<原因>」。這一列會取代原本那列成為最新紀錄，原本那列保留。
+dashboard 的資料是兩個檔案：`state/runs.json` 和 `state/deadlines.json`（晨報會先把 Canvas 的變動寫進 `state/deadlines.json`）。dashboard 是用「Dashboard」artifact type 建的，內容存在它的資料庫裡（`datasets/runs`、`datasets/deadlines` 等文件），每個資料集的 `source.url` 指向一個上傳的 JSON asset。
+這次有改 `state/deadlines.json` 才需要處理 `deadlines`；`runs` 每次都要。
+
+工具是 `claude-artifacts` MCP server 的這幾個（2026-12-13 起；之前寫的 `Artifact`／`ArtifactData` 工具已經不存在）。它們通常是 deferred，先用 ToolSearch 一次載入：
+`select:mcp__claude-artifacts__get_artifact,mcp__claude-artifacts__upload_asset,mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_write,mcp__claude-artifacts__delete_asset`
+
+1. 取得 slug：`get_artifact`，`slug` 傳 `<DASHBOARD_URL>`（接受 claude.ai 連結）。記下回傳的 `slug`（UUID）和 `read`。`read` 不是 `owner` 的話，下面每個寫入工具都要帶 `shared_live: "<read 的值>"`。
+2. 上傳：`upload_asset`，`slug` 用上一步的 UUID，`files` 一次帶要更新的檔案，例如 `[{name: "runs.json", path: "D:\Repos\fall-2026\state\runs.json"}, {name: "deadlines.json", path: "D:\Repos\fall-2026\state\deadlines.json"}]`。記下每個的 `url`（`/_blob/<32 碼>`）。
+3. `db_get` 讀 `datasets/runs`（和 `datasets/deadlines`）。記下各自的 `version`，以及資料裡舊的 `source.url`。
+4. 用**一次** `db_write` 更新，每個資料集一筆 `{op: "update", path: "datasets/<runs|deadlines>", ifVersion: <第 3 步的 version>, data: {source: {kind: "file", url: "<新的 /_blob/...>", name: "<runs|deadlines>.json"}, updated: {at: "<現在的 ISO 時間，帶 -08:00/-07:00>", by: "排程：<任務名>"}}}`。被拒（version 不對）就重做第 3、4 步一次。
+5. 刪舊檔：每個資料集各一次 `delete_asset`，`id` = 舊 `source.url` 去掉 `/_blob/` 的 32 碼。刪除失敗就略過。不要刪別的 asset。
+6. 不要動 `files/index.html` 和 `dash/meta`。
+7. 如果 ToolSearch 找不到這些工具、呼叫失敗，或者回傳 artifact 不存在／沒有權限（例如換了 claude.ai 帳號，見 `automation/MIGRATION.md`）：不重試，把第 1 步重跑一次，`--status warn`，`--summary` 寫「dashboard 沒更新：<原因>」。這一列會取代原本那列成為最新紀錄，原本那列保留。第 2 步上傳成功、第 4 步失敗的話，把剛上傳的新 asset 刪掉，免得留下沒人用的檔案。
 
 ## 3. 推播
 狀態是 new、warn、fail 時，用 PushNotification 送一則：`[<任務名>] <一句話重點>`。截止提醒照它自己的規則推播，這一步不重複送。使用者正在用電腦時，推播可能送不出去，這沒關係，INDEX.md 和 dashboard 才是正本。

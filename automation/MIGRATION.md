@@ -35,21 +35,22 @@
 
 ## 第 2 步：重建 dashboard
 
-1. 用 Artifact 工具建立：`action: "publish"`、`type_url` = `python scripts/hub_config.py dashboard_type_url` 的值、`title: "Fall 2026 學期中樞"`、`auto_open: "after_first_write"`。記下回傳的新網址。
-   - 如果 type_url 失效，先跑 `action: "quickstart"`、`intent: "other"`，用它推薦的 Dashboard type。
-2. 上傳兩個資料檔。JSON 一次只能傳一個，所以分兩次呼叫：`action: "publish"`、`url` = 新網址、`asset: true`，`file_path` 分別是 `D:\Repos\fall-2026\state\deadlines.json` 和 `D:\Repos\fall-2026\state\runs.json`。記下兩個 asset id，也就是 `/_blob/` 後面那 32 碼。
+> 2026-12-13 起改用 `claude-artifacts` MCP server 的工具（舊的 `Artifact`／`ArtifactData` 工具已經不存在）。這一段用新工具重寫過，但還沒實際從頭跑過一次：每一步都以工具回傳的說明為準，對不上就停下來問使用者。工具通常是 deferred，先用 ToolSearch 載入（`+claude-artifacts`）。
+
+1. 建立：先 `guide`（`intent: "other"`），再 `list_types` 找「Dashboard」type（`hub.dashboard_type_url` 是舊帳號時的 type 網址，可以對照標題），`describe_type` 讀它的說明，照說明用 `create_from_type` 建立，title 用 `Fall 2026 學期中樞`。記下回傳的 slug 和網址。
+2. 上傳兩個資料檔：一次 `upload_asset`，`files` = `[{name: "deadlines.json", path: "D:\\Repos\\fall-2026\\state\\deadlines.json"}, {name: "runs.json", path: "D:\\Repos\\fall-2026\\state\\runs.json"}]`。記下兩個 asset id，也就是 `/_blob/` 後面那 32 碼。
 3. 產生 store 文件，輸出到 scratchpad（傳 id 就好，不要傳 `/_blob/...`，Git Bash 會把開頭的斜線改寫成路徑）：
    ```
    python scripts/dashboard_bundle.py --out <scratchpad>/bundle --deadlines-blob <id> --runs-blob <id> --by "Claude（遷移）"
    ```
-4. 用 ArtifactData `batch` 一次寫入四份文件，全部用 `op: "set"`，新建立的文件不用帶 `if_version`：
+4. 用一次 `db_write` 寫入（新文件不用帶 `ifVersion`；`create_from_type` 已經建好的文件要先 `db_get` 拿 version）：
    - `dash/meta` ← `meta.json`
    - `datasets/deadlines` ← `deadlines.json`
    - `datasets/runs` ← `runs.json`
-   - `files/index.html` ← `index.html.json`
+   - `files/index.html` ← `index.html.json`（type 的說明如果說頁面不讀這份文件，就跳過這一份，告訴使用者）
 5. 把 `courses.yaml` 的 `hub.dashboard_url` 改成新網址。如果 type 換了，`hub.dashboard_type_url` 也一起改。然後跑 `python scripts/log_run.py --rebuild`，讓 INDEX.md 的連結也更新。
    接著馬上 commit 這兩個檔案：`git -C D:\Repos\fall-2026 add -- courses.yaml digests/INDEX.md`，再 commit。一定要在第 7 步之前做：排程任務收尾時會自己 commit 並 push，但只 stage 它自己的檔案和 INDEX.md。如果 `courses.yaml` 還沒 commit，GitHub 上的 INDEX.md 會是新網址，`courses.yaml` 卻還是舊網址。
-6. 用 Artifact `action: "pin"` 把新 dashboard pin 到側欄，再 `action: "open"` 給使用者看一次。
+6. 用 `pin_artifact` 把新 dashboard pin 到側欄，再把網址給使用者打開看一次。
 7. 回到第 1 步的驗證，再跑一次截止提醒，這次應該是 ✅ 或 🆕，不會是 ⚠️。這次執行會把第 5 步的 commit 一起 push 上去。
 8. 確認 repo 裡沒有其他地方寫著舊網址：`grep -rn "claude.ai/artifact/" --exclude-dir=.git .`。只有 `courses.yaml` 和自動產生的 `digests/INDEX.md` 會出現網址，其他地方都用 `hub_config.py` 讀。
 9. 第 8 步如果有修改，commit 並 push（`git -C D:\Repos\fall-2026 push origin master`）。排程任務每次收尾本來就會 push master，所以不需要另外問使用者。
