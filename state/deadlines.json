@@ -176,9 +176,9 @@
   "due": "2026-12-15T17:00:00-08:00",
   "due_label": "12/15（二） 5:00 PM PST",
   "points": null,
-  "status": "未交",
-  "done": false,
-  "note": "T1–Tn 提交期間 11/22–12/15；不能用 late day。最後一筆 submit.py ZIP 交到 Canvas 11909772「Final Project Tier Submissions」（Canvas due_at 同為 12/15 5:00 PM，lock 同時，見 gpu-tier-submissions）。spec §8／§10 說 freeze 前最後一筆有效提交就是 final code，L7 口述說法略有不同（gpu/hw/final-project-tier-submissions/README.md）。來源：L7（11/17）講義 p53、專題 spec §1/§8/§10。canvas_id 留 null，由使用者手動標已交",
+  "status": "已交",
+  "done": true,
+  "note": "T1–Tn 提交期間 11/22–12/15；不能用 late day。最後一筆 submit.py ZIP 交到 Canvas 11909772「Final Project Tier Submissions」（Canvas due_at 同為 12/15 5:00 PM，lock 同時，見 gpu-tier-submissions）。spec §8／§10 說 freeze 前最後一筆有效提交就是 final code，L7 口述說法略有不同（gpu/hw/final-project-tier-submissions/README.md）。來源：L7（11/17）講義 p53、專題 spec §1/§8/§10。canvas_id 留 null，由使用者手動標已交；12/14 使用者確認 code 已交：最後一筆是 12/7 5:05 AM PST 的 T5 重交（attempt 7，engine code f67616f），freeze 前不再交",
   "canvas_id": null
  },
  {
@@ -189,9 +189,9 @@
   "due": "2026-12-15T17:00:00-08:00",
   "due_label": "12/15（二） 5:00 PM PST",
   "points": 1,
-  "status": "未交",
-  "done": false,
-  "note": "11/20 晨報：Canvas 新作業（due_at 2026-12-16T01:00:00Z，lock 同時）；時間和 leaderboard freeze 相同。T0–T5 的 submit.py ZIP 都交這裡（spec §8＋作業原文）。Canvas submitted 只代表交過某個 tier，不可據此標 done（morning-brief 例外）；freeze 後手動標",
+  "status": "已交",
+  "done": true,
+  "note": "11/20 晨報：Canvas 新作業（due_at 2026-12-16T01:00:00Z，lock 同時）；時間和 leaderboard freeze 相同。T0–T5 的 submit.py ZIP 都交這裡（spec §8＋作業原文）。Canvas submitted 只代表交過某個 tier，不可據此標 done（morning-brief 例外）；freeze 後手動標；12/14 使用者確認 code 已交：最後一筆是 12/7 5:05 AM PST 的 T5 重交（attempt 7，engine code f67616f），freeze 前不再交",
   "canvas_id": 11909772
  },
  {
