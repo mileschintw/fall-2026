@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-15T07:09:19-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "GPU 本組 Day 2 發表＝12/16 6:30PM；freeze 今天 5PM；board 新一輪本組 T3/T5 皆第1",
+  "output": "digests/2026-12-15.md"
+ },
+ {
   "at": "2026-12-14T18:09:47-08:00",
   "task": "截止提醒",
   "status": "new",
