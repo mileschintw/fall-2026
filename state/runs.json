@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-16T07:05:24-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "本組今晚 6:30PM 發表 Day 2；Final Report 12/17 11:59PM；新錄影 Day 1；board 新一輪 FP32 T3 掉到第4",
+  "output": "digests/2026-12-16.md"
+ },
+ {
   "at": "2026-12-15T18:10:00-08:00",
   "task": "截止提醒",
   "status": "ok",
