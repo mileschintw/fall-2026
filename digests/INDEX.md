@@ -5,7 +5,7 @@
 > 🆕 有新東西　✅ 正常　⏭ 跳過　⚠️ 部分來源失敗／需要重新登入　❌ 失敗
 
 ## 最新狀態
-- 晨報：12/16 三 07:05 🆕 本組今晚 6:30PM 發表 Day 2；Final Report 12/17 11:59PM；新錄影 Day 1；board 新一輪 FP32 T3 掉到第4 → [2026-12-16.md](2026-12-16.md)
+- 晨報：12/17 四 07:08 🆕 GPU Final Report Canvas 已交（今晚11:59PM截止）；Day2錄影上架；FP16 T5掉到第2；Eric 在 Teams 答應補 tile 細節 → [2026-12-17.md](2026-12-17.md)
 - 週規劃：12/13 日 21:05 ✅ 最後一週：12/15 5PM freeze、12/15–17 發表、12/17 Final Report；本組發表 slot 待確認 → [2026-12-13-weekly.md](2026-12-13-weekly.md)
 - 截止提醒：12/16 三 18:09 ✅ 沒有新提醒：GPU 發表 Canvas 12/17 9PM 剩27h、Final Report 12/17 11:59PM 剩30h，未進 24h → —
 - 上課筆記：12/16 三 10:12 🆕 GPU 12/15 專題發表 Day 1 筆記：8 組；老師強調 hotspot/ROI、WMMA 過時 → [notes.md](../gpu/lectures/2026-12-15/notes.md)
@@ -15,6 +15,7 @@
 
 | 時間（Pacific） | 任務 | 狀態 | 重點 | 輸出 |
 |---|---|---|---|---|
+| 12/17 四 07:08 | 晨報 | 🆕 | GPU Final Report Canvas 已交（今晚11:59PM截止）；Day2錄影上架；FP16 T5掉到第2；Eric 在 Teams 答應補 tile 細節 | [2026-12-17.md](2026-12-17.md) |
 | 12/16 三 18:09 | 截止提醒 | ✅ | 沒有新提醒：GPU 發表 Canvas 12/17 9PM 剩27h、Final Report 12/17 11:59PM 剩30h，未進 24h | — |
 | 12/16 三 10:12 | 上課筆記 | 🆕 | GPU 12/15 專題發表 Day 1 筆記：8 組；老師強調 hotspot/ROI、WMMA 過時 | [notes.md](../gpu/lectures/2026-12-15/notes.md) |
 | 12/16 三 08:09 | 截止提醒 | 🆕 | GPU 發表 Canvas 12/17 9PM 剩37h、Final Report 12/17 11:59PM 剩40h（48h 提醒） | — |

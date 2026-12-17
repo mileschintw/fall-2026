@@ -1,6 +1,6 @@
 {
- "updated_utc": "2026-12-15T18:46:00Z",
- "summary": "112 valid runs from 25 teams; 8 invalid submissions.",
+ "updated_utc": "2026-12-17T02:00:00Z",
+ "summary": "123 valid runs from 25 teams; 8 invalid submissions.",
  "ours": [
   {
    "category": "FP32",
@@ -19,8 +19,8 @@
   {
    "category": "FP16 reduced precision",
    "tier": "Tier 5: Fusion and tuning",
-   "# in tier": "1",
-   "# overall": "1",
+   "# in tier": "2",
+   "# overall": "2",
    "Team": "Project-Team-13",
    "images/s": "6,573.7",
    "% roofline": "36.71",
@@ -34,12 +34,12 @@
  "invalid_ours": [],
  "leaders": [
   "FP32 Tier 5: Fusion and tuning：Project-Team-16 1,042.2 images/s（2 隊）",
-  "FP32 Tier 4: Tensor cores：project-group-5 418.2 images/s（1 隊）",
-  "FP32 Tier 3: Register tiling：Team7 1,123.0 images/s（17 隊）",
-  "FP32 Tier 2: Implicit GEMM：Team-1 317.1 images/s（3 隊）",
-  "FP32 Tier 1: Batched GEMM path：TEAM-14 140.6 images/s（2 隊）",
-  "FP16 reduced precision Tier 5: Fusion and tuning：Project-Team-13 6,573.7 images/s（4 隊）",
-  "FP16 reduced precision Tier 4: Tensor cores：XV 2,942.7 images/s（10 隊）"
+  "FP32 Tier 4: Tensor cores：project-group-5 438.8 images/s（1 隊）",
+  "FP32 Tier 3: Register tiling：Team7 1,123.0 images/s（20 隊）",
+  "FP32 Tier 2: Implicit GEMM：Project-Team-14 260.9 images/s（1 隊）",
+  "FP32 Tier 1: Batched GEMM path：your-team 133.1 images/s（1 隊）",
+  "FP16 reduced precision Tier 5: Fusion and tuning：Team7 7,151.8 images/s（6 隊）",
+  "FP16 reduced precision Tier 4: Tensor cores：JDT 4,579.2 images/s（11 隊）"
  ],
- "saved_at": "2026-12-16T15:04:52+00:00"
+ "saved_at": "2026-12-17T15:07:06+00:00"
 }

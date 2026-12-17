@@ -228,8 +228,8 @@
   "due": "2026-12-17T23:59:59-08:00",
   "due_label": "12/17（四） 11:59 PM PST",
   "points": 25,
-  "status": "未交",
-  "done": false,
+  "status": "已交",
+  "done": true,
   "note": "不能用 late day；code 另在 12/15 5 PM 隨 leaderboard freeze 交。原記「Final Report + Code、60%」是 10/6 舊說法；課堂說 code／presentation／report 比重相同（11/10）。來源：L7（11/17）講義 p53 時程表＋口述（gpu/lectures/2026-11-17/notes.md 第 14 點）；12/13 晨報：Canvas 發布「Class Project - Final Report」（id 11810633，25 pts，due_at 2026-12-18T07:59:59Z，lock 同時）",
   "canvas_id": 11810633
  },
