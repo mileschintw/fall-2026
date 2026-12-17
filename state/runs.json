@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-17T08:09:27-08:00",
+  "task": "截止提醒",
+  "status": "new",
+  "summary": "GPU 發表 Canvas 今晚 9PM 剩 12.8h（24h 提醒）；Final Report 已交略過",
+  "output": ""
+ },
+ {
   "at": "2026-12-17T07:44:23-08:00",
   "task": "作業說明",
   "status": "ok",
