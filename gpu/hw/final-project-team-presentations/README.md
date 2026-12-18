@@ -6,7 +6,7 @@
 |---|---|
 | 截止 | **2026-12-17（四）9:00 PM PST**（Canvas `due_at` 2026-12-18T05:00:00Z，lock 同時）；`gpu/assignments.md` 一致。這是發表週最後一晚結束的時間，**實際要在本組的發表時段現場講**（12/15–12/17 其中一晚，每天 6:30–8:45 PM，見「還不確定的地方」第 1 點）。spec §1 標 *，**不能用 late day** |
 | 分數 | 25 pts（Canvas）。和 Final Report（25）一樣，符合 11/10 說的 code／presentation／report 比重相同（`gpu/assignments.md`） |
-| 繳交方式 | **線上現場發表**（Teams，用上課的連結或另行公告的連結，任何人都可以旁聽；L10 [00:09:01]–[00:10:06]）。Canvas 作業原文沒寫要不要上傳東西，見「還不確定的地方」第 2 點 |
+| 繳交方式 | **線上現場發表**（Teams，用上課的連結或另行公告的連結，任何人都可以旁聽；L10 [00:09:01]–[00:10:06]）。**Canvas 上不用交東西**：12/17 查 Canvas API，`submission_types` 是 `["none"]`，沒有上傳按鈕，這個作業只是讓老師登發表分數 |
 | 要交的東西 | 一場 **10 分鐘的團隊發表＋5 分鐘 Q&A**（每組 15 分鐘 slot；spec §10、L10 [00:04:05]–[00:05:03]）。投影片原文沒要求上傳，但發表要秀 code 和 NCU 結果，實際上需要準備投影片 |
 
 ## 學習目標
@@ -50,7 +50,7 @@
 
 ## 還不確定的地方
 1. **本組的發表日期和時段**：L9 講義 p4 的時段表文字擷取不到，repo 裡沒有記本組（Project Team 13）是哪一天哪個 slot。12/13 晨報只寫了 12/15 6:30 PM 是發表開始時間。要打開 L9 講義 PDF 或 sign-up Google Sheet 確認。另外每天的時間：L8 口述 6:30–8:45 PM（[00:14:18]），spec §1 寫 6–9 PM，依可信度規則採口述。
-2. **Canvas 上要不要交東西**：這個作業的原文只列發表主題，沒寫 submission type，也沒說要不要上傳投影片（`canvas.js` 只抓 metadata，`state/deadlines.json` 也記「要交什麼請到 Canvas 確認」）。截止設在最後一晚 9 PM，可能只是讓老師在 Canvas 登分，也可能要上傳投影片。建議到 Canvas 作業頁看有沒有上傳按鈕；保險起見，發表完把投影片 PDF 傳上去。
+2. ~~**Canvas 上要不要交東西**~~（12/17 已確認：`submission_types=["none"]`，不用交，發表完就好）：這個作業的原文只列發表主題，沒寫 submission type，也沒說要不要上傳投影片（`canvas.js` 只抓 metadata，`state/deadlines.json` 也記「要交什麼請到 Canvas 確認」）。截止設在最後一晚 9 PM，可能只是讓老師在 Canvas 登分，也可能要上傳投影片。建議到 Canvas 作業頁看有沒有上傳按鈕；保險起見，發表完把投影片 PDF 傳上去。
 3. **「Confirm your intended goals and using measured results」**：Canvas 原文這句文法不完整；L10 講義 p3 的版本是「Confirm your measured results」。照意思理解成「用量測結果確認原本設定的目標有沒有達到」（例如 design spec 預測的 roofline 位置 vs 實測）。
 4. **評分方式**：原文沒有 rubric；spec 開頭只說 presentation 是評分項目之一。Leaderboard 名次的 bonus 怎麼算也還沒公布（L6 [00:47:03]）。
 
@@ -58,5 +58,6 @@
 | 日期 | 變動 |
 |---|---|
 | 2026-12-13 | 第一次整理 |
+| 2026-12-17 | 確認 Canvas submission type 是 none，不用上傳投影片 |
 
 GPU 課禁止用 AI 產生作業解答

@@ -215,9 +215,9 @@
   "due": "2026-12-17T21:00:00-08:00",
   "due_label": "12/17（四） 9:00 PM PST",
   "points": 25,
-  "status": "未交",
-  "done": false,
-  "note": "12/13 晨報：Canvas 新作業（id 11965448，25 pts，due_at 2026-12-18T05:00:00Z，lock 同時）＝發表週最後一晚 9 PM；Canvas 沒有作業說明欄位可看（canvas.js 只抓 metadata），要交什麼（投影片？）請到 Canvas 確認。發表本身見 gpu-present",
+  "status": "不用交（已發表）",
+  "done": true,
+  "note": "12/13 晨報：Canvas 新作業（id 11965448，25 pts，due_at 2026-12-18T05:00:00Z，lock 同時）＝發表週最後一晚 9 PM；Canvas 沒有作業說明欄位可看（canvas.js 只抓 metadata），要交什麼（投影片？）請到 Canvas 確認。發表本身見 gpu-present；12/17 查 Canvas API：submission_types=[\"none\"]，Canvas 上沒有上傳按鈕，這列只是老師登發表分數用；本組 12/16 Day 2 已發表，不用另外交東西",
   "canvas_id": 11965448
  },
  {
