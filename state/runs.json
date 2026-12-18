@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-17T18:09:29-08:00",
+  "task": "截止提醒",
+  "status": "ok",
+  "summary": "沒有新東西：48h 內只剩 GPU Final Report 與發表，都已標 done",
+  "output": ""
+ },
+ {
   "at": "2026-12-17T10:09:53-08:00",
   "task": "上課筆記",
   "status": "skip",
