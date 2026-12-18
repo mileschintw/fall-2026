@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-18T13:21:08-08:00",
+  "task": "晨報",
+  "status": "new",
+  "summary": "GPU Final Report、發表已評分；SharePoint 新 Day 3 發表錄影；leaderboard 新一輪，本組名次不變",
+  "output": "digests/2026-12-18.md"
+ },
+ {
   "at": "2026-12-18T13:20:42-08:00",
   "task": "截止提醒",
   "status": "ok",

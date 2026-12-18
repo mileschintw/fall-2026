@@ -215,9 +215,9 @@
   "due": "2026-12-17T21:00:00-08:00",
   "due_label": "12/17（四） 9:00 PM PST",
   "points": 25,
-  "status": "不用交（已發表）",
+  "status": "已評分",
   "done": true,
-  "note": "12/13 晨報：Canvas 新作業（id 11965448，25 pts，due_at 2026-12-18T05:00:00Z，lock 同時）＝發表週最後一晚 9 PM；Canvas 沒有作業說明欄位可看（canvas.js 只抓 metadata），要交什麼（投影片？）請到 Canvas 確認。發表本身見 gpu-present；12/17 查 Canvas API：submission_types=[\"none\"]，Canvas 上沒有上傳按鈕，這列只是老師登發表分數用；本組 12/16 Day 2 已發表，不用另外交東西",
+  "note": "12/13 晨報：Canvas 新作業（id 11965448，25 pts，due_at 2026-12-18T05:00:00Z，lock 同時）＝發表週最後一晚 9 PM；Canvas 沒有作業說明欄位可看（canvas.js 只抓 metadata），要交什麼（投影片？）請到 Canvas 確認。發表本身見 gpu-present；12/17 查 Canvas API：submission_types=[\"none\"]，Canvas 上沒有上傳按鈕，這列只是老師登發表分數用；本組 12/16 Day 2 已發表，不用另外交東西；12/18 晨報：Canvas `graded`",
   "canvas_id": 11965448
  },
  {
@@ -228,9 +228,9 @@
   "due": "2026-12-17T23:59:59-08:00",
   "due_label": "12/17（四） 11:59 PM PST",
   "points": 25,
-  "status": "已交",
+  "status": "已評分",
   "done": true,
-  "note": "不能用 late day；code 另在 12/15 5 PM 隨 leaderboard freeze 交。原記「Final Report + Code、60%」是 10/6 舊說法；課堂說 code／presentation／report 比重相同（11/10）。來源：L7（11/17）講義 p53 時程表＋口述（gpu/lectures/2026-11-17/notes.md 第 14 點）；12/13 晨報：Canvas 發布「Class Project - Final Report」（id 11810633，25 pts，due_at 2026-12-18T07:59:59Z，lock 同時）",
+  "note": "不能用 late day；code 另在 12/15 5 PM 隨 leaderboard freeze 交。原記「Final Report + Code、60%」是 10/6 舊說法；課堂說 code／presentation／report 比重相同（11/10）。來源：L7（11/17）講義 p53 時程表＋口述（gpu/lectures/2026-11-17/notes.md 第 14 點）；12/13 晨報：Canvas 發布「Class Project - Final Report」（id 11810633，25 pts，due_at 2026-12-18T07:59:59Z，lock 同時）；12/18 晨報：Canvas `graded`",
   "canvas_id": 11810633
  },
  {
