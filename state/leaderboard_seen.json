@@ -41,5 +41,5 @@
   "FP16 reduced precision Tier 5: Fusion and tuning：Team7 7,151.8 images/s（6 隊）",
   "FP16 reduced precision Tier 4: Tensor cores：JDT 4,579.2 images/s（11 隊）"
  ],
- "saved_at": "2026-12-18T21:20:49+00:00"
+ "saved_at": "2026-12-19T15:08:23+00:00"
 }
