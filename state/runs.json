@@ -1,5 +1,12 @@
 [
  {
+  "at": "2026-12-19T07:44:05-08:00",
+  "task": "作業說明",
+  "status": "fail",
+  "summary": "canvas_specs.js: HTTP 403 /api/v1/courses/1917398/assignments（學期結束權限可能被收）",
+  "output": ""
+ },
+ {
   "at": "2026-12-19T07:08:45-08:00",
   "task": "晨報",
   "status": "warn",
